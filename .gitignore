@@ -1,0 +1,17 @@
+# Bytecode e cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos temporarios, travas e configuracoes locais
+*.tmp
+*.lock
+settings.json
+.env
+.env.*
+work/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
