@@ -1,8 +1,8 @@
-# EVA Fóton — Evidência Algorítmica para Imagens
+# EVA Foton — Evidência Algorítmica para Imagens
 
 **Licença:** [Apache 2.0](LICENSE) · **Ecossistema:** [EVA — Evidence Algorithm](https://github.com/alexandredovale/eva)
 
-O **EVA Fóton** (`eva-foton`) é um aplicativo e skill white label de **evidência algorítmica aplicada a imagens**. Assim como o [EVA](https://github.com/alexandredovale/eva) constrói memória cognitiva documental verificável sobre textos — controlando como o contexto primário é estruturado, selecionado e comprovado —, o **EVA Fóton** aplica o mesmo rigor probatório à fotografia e à síntese visual em estúdio: **a fotografia original é tratada como evidência primária literal**, e nenhuma saída é aprovada sem comprovação contra as fontes físicas do objeto.
+O **EVA Foton** (`eva-foton`) é um aplicativo e skill white label de **evidência algorítmica aplicada a imagens**. Assim como o [EVA](https://github.com/alexandredovale/eva) constrói memória cognitiva documental verificável sobre textos — controlando como o contexto primário é estruturado, selecionado e comprovado —, o **EVA Foton** aplica o mesmo rigor probatório à fotografia e à síntese visual em estúdio: **a fotografia original é tratada como evidência primária literal**, e nenhuma saída é aprovada sem comprovação contra as fontes físicas do objeto.
 
 > **Uso imediato (sem chave de API e sem `INSTALAR.cmd`):** basta copiar ou importar a pasta `eva-foton` para o diretório de skills do seu assistente/IDE e usar na hora com o **gerador de imagem local/nativo do seu próprio ambiente**. O executável `INSTALAR.cmd` (`scripts/instalar.py`) **não é obrigatório** — ele é um recurso opcional (**Modo API**) apenas para quem desejar conectar uma chave da API Gemini / Nano Banana (`1K` a `8K`).
 
@@ -10,7 +10,7 @@ O **EVA Fóton** (`eva-foton`) é um aplicativo e skill white label de **evidên
 
 Geradores de imagem convencionais operam por aproximação estatística de prompt: simplificam geometrias construtivas (como dobras de encaixe em grades ou o perfil plano de um puxador), inventam logotipos em superfícies inexistentes, truncam escalas numéricas e misturam características de produtos similares. Quando uma característica aparece nítida em apenas uma foto do conjunto, abordagens isoladas por imagem perdem esse vínculo nas demais vistas.
 
-O **EVA Fóton** resolve essa vulnerabilidade desacoplando a **extração e reconciliação da evidência visual** da **inferência generativa raster**:
+O **EVA Foton** resolve essa vulnerabilidade desacoplando a **extração e reconciliação da evidência visual** da **inferência generativa raster**:
 
 ```text
 Fotografias originais (evidência primária literal, SHA-256)
@@ -22,7 +22,7 @@ Fotografias originais (evidência primária literal, SHA-256)
   → seleção comprovada no manifesto incremental
 ```
 
-Enquanto o gerador produz os pixels, o **EVA Fóton** governa **como a evidência visual do objeto é formada, reconciliada entre vistas e auditada após cada tentativa**.
+Enquanto o gerador produz os pixels, o **EVA Foton** governa **como a evidência visual do objeto é formada, reconciliada entre vistas e auditada após cada tentativa**.
 
 ## Como o EVA Fóton funciona
 
