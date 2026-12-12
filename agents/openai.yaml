@@ -1,4 +1,4 @@
 interface:
-  display_name: "EVA Fóton"
+  display_name: "EVA Foton"
   short_description: "Fotografia fiel com gerador nativo ou Modo API opcional"
   default_prompt: "Use $eva-foton para extrair evidência visual verificável das fotos originais, consolidar a verdade global sem redundância e gerar fotografias de estúdio auditadas sem alucinações."
