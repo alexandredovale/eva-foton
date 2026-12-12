@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use EVA Foton in your work, please cite it using this metadata."
+type: software
+title: "EVA Foton — Evidência Algorítmica para Imagens"
+authors:
+  - given-names: Alexandre do Vale
+    family-names: Brostel
+license: Apache-2.0
+repository-code: "https://github.com/alexandredovale/eva-foton"
+abstract: >-
+  EVA Foton is an application and white-label skill for algorithmic
+  evidence applied to images. It treats original photographs as
+  primary visual evidence, extracts and reconciles descriptive
+  information across multiple views, and audits generated images
+  against the original physical object. It supports native image
+  generation environments and an optional Gemini API integration.
+keywords:
+  - Artificial Intelligence
+  - Computer Vision
+  - Image Generation
+  - Algorithmic Evidence
+  - Software
+  - Image Fidelity
+  - Product Photography
+  - Visual Audit
