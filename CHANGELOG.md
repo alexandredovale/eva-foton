@@ -2,7 +2,7 @@
 
 All notable changes to EVA Foton are documented here.
 
-## [1.0.0] - 2026-12-12
+## [Unreleased]
 
 ### Added
 - Initial public release.
