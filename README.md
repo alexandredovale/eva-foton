@@ -1,5 +1,7 @@
 # EVA Foton — Evidência Algorítmica para Imagens
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129444.svg)](https://doi.org/10.5281/zenodo.25129444)
+
 **Licença:** [Apache 2.0](LICENSE) · **Ecossistema:** [EVA — Evidence Algorithm](https://github.com/alexandredovale/eva)
 
 O **EVA Foton** (`eva-foton`) é um aplicativo e skill white label de **evidência algorítmica aplicada a imagens**. Assim como o [EVA](https://github.com/alexandredovale/eva) constrói memória cognitiva documental verificável sobre textos — controlando como o contexto primário é estruturado, selecionado e comprovado —, o **EVA Foton** aplica o mesmo rigor probatório à fotografia e à síntese visual em estúdio: **a fotografia original é tratada como evidência primária literal**, e nenhuma saída é aprovada sem comprovação contra as fontes físicas do objeto.
