@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+version: 1.0.0
 message: "If you use EVA Foton in your work, please cite it using this metadata."
 type: software
 title: "EVA Foton — Evidência Algorítmica para Imagens"
