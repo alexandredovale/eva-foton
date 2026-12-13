@@ -8,7 +8,7 @@ O **EVA Foton** (`eva-foton`) é um aplicativo e skill white label de **evidênc
 
 > **Uso imediato (sem chave de API e sem `INSTALAR.cmd`):** basta copiar ou importar a pasta `eva-foton` para o diretório de skills do seu assistente/IDE e usar na hora com o **gerador de imagem local/nativo do seu próprio ambiente**. O executável `INSTALAR.cmd` (`scripts/instalar.py`) **não é obrigatório** — ele é um recurso opcional (**Modo API**) apenas para quem desejar conectar uma chave da API Gemini / Nano Banana (`1K` a `8K`).
 
-## Por que EVA Fóton
+## Por que EVA Foton
 
 Geradores de imagem convencionais operam por aproximação estatística de prompt: simplificam geometrias construtivas (como dobras de encaixe em grades ou o perfil plano de um puxador), inventam logotipos em superfícies inexistentes, truncam escalas numéricas e misturam características de produtos similares. Quando uma característica aparece nítida em apenas uma foto do conjunto, abordagens isoladas por imagem perdem esse vínculo nas demais vistas.
 
@@ -74,7 +74,7 @@ Consulte [`COMO_USAR.md`](COMO_USAR.md) para exemplos detalhados dos dois modos 
 ## Relação com o projeto EVA
 
 - **[EVA (`alexandredovale/eva`)](https://github.com/alexandredovale/eva):** arquitetura de evidência algorítmica para memória cognitiva documental e RAG rastreável sobre documentos textuais.
-- **EVA Fóton (`eva-foton`):** arquitetura de evidência algorítmica para extração descritiva, reconciliação multi-vista e síntese fotográfica verificável sobre imagens.
+- **EVA Foton (`eva-foton`):** arquitetura de evidência algorítmica para extração descritiva, reconciliação multi-vista e síntese fotográfica verificável sobre imagens.
 
 ## Licença
 
