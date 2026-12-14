@@ -1,9 +1,9 @@
-# Bytecode e cache Python
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Arquivos temporarios, travas e configuracoes locais
+# Temporary files, locks, and local configuration
 *.tmp
 *.lock
 settings.json
@@ -11,7 +11,7 @@ settings.json
 .env.*
 work/
 
-# Sistema operacional
+# Operating system files
 .DS_Store
 Thumbs.db
 Desktop.ini

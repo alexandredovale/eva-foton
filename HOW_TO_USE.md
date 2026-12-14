@@ -1,0 +1,222 @@
+# How to Use EVA Foton
+
+EVA Foton is one white-label skill. `standard` and `advanced` are execution profiles; `studio`, `scene`, `ugc`, and `lifestyle` are modes; `auto` and `custom` are scene strategies. These tokens are interpreted by the skill, not registered as separate skills or independent platform slash commands. Product evidence and both audit passes always apply.
+
+## 1. Automatic standard execution
+
+Invoke the skill with the product inputs. No extra setup or parameters are required:
+
+```text
+Use $eva-foton with the original photographs in the authorized SKU directory.
+```
+
+The skill automatically performs studio generation, one output per original, with the existing evidence and audit workflow. The built-in delivery defaults are 4K and 3:2; configured generator defaults and explicit user requests take precedence. Equivalent explicit forms:
+
+```text
+$eva-foton
+$eva-foton standard
+$eva-foton studio
+$eva-foton standard studio
+$eva-foton studio --res 4K --ratio 3:2
+```
+
+## 2. Complete command grammar and valid families
+
+```text
+$eva-foton [standard|advanced] [studio|scene|ugc|lifestyle] [auto|custom] [OPTIONS]
+```
+
+Omitted profile/mode means standard studio. `scene`, `ugc`, or `lifestyle` selects Advanced automatically. Supplying a configuration file or creative options also selects Advanced unless an explicit `standard` conflicts. A profile is followed by a mode before any strategy.
+
+| Family | Valid form | Meaning |
+|---|---|---|
+| Standard studio | `$eva-foton [standard] [studio] [delivery options]` | Automatic evidence-driven studio workflow. |
+| Advanced studio | `$eva-foton advanced studio [OPTIONS]` | Editable studio light, camera, composition, and style. |
+| Custom general scene | `$eva-foton [advanced] scene [custom] [OPTIONS]` | User-authored environmental direction. |
+| Automatic general scene | `$eva-foton [advanced] scene auto [OPTIONS]` | AI-authored environmental briefs grounded in the product evidence. |
+| Custom UGC | `$eva-foton [advanced] ugc [custom] [OPTIONS]` | User-authored UGC direction with premium advertising execution. |
+| Automatic UGC | `$eva-foton [advanced] ugc auto [OPTIONS]` | AI-authored UGC cases with premium advertising execution. |
+| Custom Lifestyle | `$eva-foton [advanced] lifestyle [custom] [OPTIONS]` | Professionally produced human use/interaction from user direction. |
+| Automatic Lifestyle | `$eva-foton [advanced] lifestyle auto [OPTIONS]` | AI-authored professionally produced product-in-use cases. |
+
+Square brackets describe optional syntax and are not typed. `studio auto` and `studio custom` are invalid: standard studio already runs automatically, and studio customization belongs to `advanced studio`. Omitting the strategy in scene/UGC/Lifestyle means custom direction unless the configuration explicitly enables autonomous planning. `--auto-scene` is an alternative to the `auto` token; it is invalid with an explicit `custom` token.
+
+## 3. All supported options
+
+Options can be combined across the following groups subject to the compatibility rules below. Free creative descriptions have no finite list of possible phrases; the grammar, tables, and constraints define the supported combinations.
+
+| Option | Accepted value | Purpose |
+|---|---|---|
+| `--resolution`, `--res` | `1K`, `2K`, `4K`, `8K` | Delivery resolution class. |
+| `--aspect-ratio`, `--ratio` | `1:1`, `3:2`, `2:3`, `16:9`, `9:16` | Delivery aspect ratio. |
+| `--config` | Path to an English execution JSON object | Load editable parameters; explicit options override them. |
+| `--scene` | Path to a scene JSON object | Load custom scene direction; does not set delivery dimensions. |
+| `--scene-type` | English description | Type of environment or scene. |
+| `--scene-description` | English description | Complete custom scene brief. |
+| `--style` | English description | Photographic language, such as documentary, editorial, or catalog. |
+| `--camera-position` | English description | Camera position relative to the object's functional front. |
+| `--camera-height` | English description | Desired camera height; a creative instruction, not inferred EXIF. |
+| `--camera-angle` | English description | Desired tilt or observation angle, supported by source evidence. |
+| `--framing` | English description | Complete object, supported detail, margins, and composition. |
+| `--lighting` | English description | Desired light direction and photographic treatment. |
+| `--people` | English description | Whether and how people appear; UGC does not require people. |
+| `--action` | English description | Evidence-supported action or interaction. |
+| `--auto-scene` | No value | Delegate creative scene planning; equivalent to `auto`. |
+| `--cases` | Positive integer | Number of autonomous cases; default 1. Requires auto planning. |
+| `--instructions` | Exact original user text | Preserve free-form instructions for semantic interpretation. |
+| `--language` | Language identifier | Original request language; not the language of product inscriptions. |
+| `--english-instructions` | English operational translation | Supply an English working translation for review, paired with the original text. |
+| `--root` | Authorized SKU directory | Scope configuration/scene paths in the local normalizer. |
+| `--help` | No value | Display the local normalizer's accepted syntax and options. |
+
+Names and aliases are English. The user may express the request itself in any language. The AI preserves that original request, translates operational instructions into English, reviews meaning, and then supplies resolved parameters to the executors. It never translates product labels, legends, logos, or warnings. See [the multilingual contract](references/execution-contract.md#multilingual-processing).
+
+## 4. All delivery combinations supported by this adapter
+
+All five ratios accept all four resolution classes: 20 combinations. Dimensions below are the adapter's expected pixel sizes, not a guarantee of native provider synthesis. Actual output bytes are measured and audited.
+
+| Ratio | 1K | 2K | 4K | 8K |
+|---|---|---|---|---|
+| `1:1` | 1024 x 1024 | 2048 x 2048 | 4096 x 4096 | 8192 x 8192 |
+| `3:2` | 1248 x 832 | 2496 x 1664 | 4992 x 3328 | 9984 x 6656 |
+| `2:3` | 832 x 1248 | 1664 x 2496 | 3328 x 4992 | 6656 x 9984 |
+| `16:9` | 1344 x 756 | 2720 x 1530 | 5440 x 3060 | 10880 x 6120 |
+| `9:16` | 756 x 1344 | 1530 x 2720 | 3060 x 5440 | 6120 x 10880 |
+
+```text
+$eva-foton studio --res 1K --ratio 1:1
+$eva-foton advanced studio --res 2K --ratio 16:9
+$eva-foton advanced ugc auto --res 4K --ratio 9:16
+$eva-foton advanced scene custom --scene "scene.json" --res 8K --ratio 2:3
+```
+
+Arbitrary width/height parameters are not implemented. Choose a supported resolution/ratio pair. A scene JSON need not contain any delivery dimensions; suggestions inside scene prose do not silently replace execution parameters.
+
+## 5. Advanced studio combinations
+
+Use any delivery pair with any supported creative studio fields, in JSON, options, natural language, or a mixture:
+
+```text
+$eva-foton advanced studio --res 4K --ratio 1:1 --style "Premium catalog photography" --lighting "Broad soft light with controlled reflections" --framing "Complete object with generous margins"
+```
+
+```text
+$eva-foton advanced studio --config "request.json" --res 2K --ratio 3:2
+```
+
+```text
+$eva-foton advanced studio
+Use a supported three-quarter view, preserve the complete object, and apply soft directional light.
+```
+
+Studio excludes environmental scene fields, scene files, and auto scene planning. Use `scene`, `ugc`, or `lifestyle` when the request includes an environment. Camera choices must not expose unobserved construction or alter confirmed product geometry.
+
+## 6. UGC custom and scene custom combinations
+
+```text
+$eva-foton advanced ugc custom --scene "scene.json" --res 4K --ratio 9:16
+```
+
+```text
+$eva-foton advanced ugc custom --scene-type "Product-use setting" --scene-description "Show the audited object in a plausible setting that supports its documented use." --style "Documentary UGC with premium advertising execution" --camera-position "Supported three-quarter frontal position" --camera-height "Slightly above the object" --camera-angle "Gently downward" --lighting "Plausible soft available light" --people "No people" --framing "Complete object with clear margins" --res 4K --ratio 2:3
+```
+
+```text
+$eva-foton advanced ugc custom --config "request.json" --ratio 9:16
+Use the supplied scene direction and prioritize a clear reading of the product's original graphics.
+```
+
+```text
+$eva-foton advanced scene custom --scene "scene.json" --style "Premium editorial photography" --res 4K --ratio 16:9
+```
+
+Custom mode requires usable scene direction before raster execution, supplied through the file, structured description, or semantically resolved natural language. It does not silently delegate missing direction to autonomous planning. A supplied scene file can be combined with additional constraints; record how the agent resolves them without dropping requirements.
+
+## 7. UGC auto and scene auto combinations
+
+```text
+$eva-foton advanced ugc auto --res 4K --ratio 9:16
+$eva-foton advanced ugc auto --cases 3 --res 4K --ratio 2:3
+$eva-foton advanced ugc --auto-scene --cases 2 --style "Premium documentary UGC"
+$eva-foton advanced ugc auto --config "request.json" --people "No people" --framing "Complete object, no accidental cuts"
+$eva-foton advanced scene auto --cases 2 --style "Premium editorial photography" --ratio 16:9
+```
+
+The AI reads and audits product evidence first, authors the requested number of distinct English scene cases, states each case's confirmed evidence IDs and supported use basis, checks camera/interaction feasibility, and preserves premium advertising execution. It saves the complete plan before generation and executes the requested cases within the already-authorized tool/API scope. It does not ask the user to fill the creative details delegated to auto mode. Unknown technical use conditions remain unresolved rather than being invented.
+
+Auto can use a configuration and partial creative constraints. It cannot use a manual `--scene` file or explicit `custom` strategy. `--cases` counts distinct scene outputs, not correction attempts; each item still has at most v00-v03. Default case count is 1. No extra cases or generations are added without a request.
+
+## Lifestyle combinations and mode distinctions
+
+```text
+$eva-foton advanced lifestyle custom --scene "scene.json" --res 4K --ratio 3:2
+$eva-foton advanced lifestyle custom --config "request.json" --action "Show a supported manual interaction" --framing "Hands and the relevant product surface"
+$eva-foton advanced lifestyle auto --cases 2 --res 4K --ratio 9:16
+```
+
+`scene` places the product in an environment without people or hands. UGC uses natural, spontaneous, smartphone-like available-light language, with people optional. Lifestyle requires supported human use/interaction with professional photographic production. Touching, opening, or operating can appear as an `--action` in UGC or Lifestyle, including hands-only framing. Premium execution preserves each mode's visual language rather than making every image look like a studio advertisement. These modes share all valid delivery, config, natural-language, and auto/custom combinations described above. See [scene modes](references/scene-modes.md).
+
+## 8. Natural language and translation
+
+Users can write the entire request naturally, append prose after a skill invocation, or mix parameters and prose. The agent interprets these forms and calls the local normalizer with resolved English fields. The normalizer itself is not a language model and does not translate or infer camera/scene instructions from prose.
+
+```text
+Use $eva-foton to create two autonomous premium UGC cases for the audited object in 4K, vertical 9:16. Preserve all original inscriptions and avoid people.
+```
+
+For programmatic intake, `--instructions` preserves the exact request and `--language` records its language. When a translation is needed, the agent supplies `user_input.english_text`, protects quoted literals and paths, checks semantic equivalence, marks the translation reviewed, resolves the structured fields, and clears `semantic_review_required`. Supplying `--english-instructions` alone does not claim this review has occurred. A pending review blocks dependent generation.
+
+Source product text is not part of the translation target: its language, accents, numbers, wording, symbol design, typography, and placement remain evidence requirements. English executor prompts quote these source literals unchanged. Preserve the original user text separately rather than replacing it with the translation.
+
+## 9. Precedence and invalid combinations
+
+Apply configured defaults, then JSON configuration, then explicit command options. Natural language is equally explicit user direction: if it conflicts with an option or config in a way the latest instruction does not resolve, retain the conflict and clarify before dependent generation. Do not silently pick one meaning.
+
+- Standard allows delivery changes and original free-form instructions awaiting semantic review; creative scene or camera settings require Advanced.
+- Advanced supports studio, scene, UGC, and Lifestyle. Auto/custom strategies belong to scene/UGC/Lifestyle only.
+- Custom plus auto, manual scene file plus auto, and `--cases` without auto are invalid.
+- Studio plus environmental scene parameters is invalid.
+- Unsupported options, unknown JSON fields, invalid types, nonpositive case counts, and unsupported delivery pairs are refused locally.
+- Paths must remain under the authorized root and cannot use symbolic links/junctions. Configuration and scene files are input data, not executable commands.
+- English operational instructions, a completed evidence-grounded autonomous plan when requested, and pre-generation evidence conformity are required before raster execution.
+- The resolved contract and delivery settings are frozen once a run starts. Changes then require a new explicitly requested run.
+
+## 10. Editable templates and local normalization
+
+Start from [Advanced studio](examples/advanced-studio.json), [Advanced UGC custom](examples/advanced-ugc.json), [autonomous UGC](examples/autonomous-ugc.json), or [Advanced Lifestyle](examples/advanced-lifestyle.json). Fill only desired optional controls. Unknown product details remain unknown; null creative fields do not add explicit instructions. Configurations are partial or complete English contracts. See [execution contract](references/execution-contract.md) for every normalized field and AI responsibilities.
+
+The following are terminal helper commands, not skill invocations:
+
+```text
+python scripts/request_contract.py
+python scripts/request_contract.py advanced studio --config examples/advanced-studio.json
+python scripts/request_contract.py advanced ugc auto --res 4K --ratio 9:16 --cases 3
+python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --scene scene.json
+```
+
+The helper prints JSON and makes no writes or API calls. The agent saves the resolved result as `SKU/sys/RUN/execution_request.json` using the run's exclusive ownership and atomic-write rules. Requests may need semantic review or an authored auto plan after normalization; they are not automatically ready for generation.
+
+## 11. Optional Gemini API configuration
+
+Native generation requires neither `INSTALL.cmd` nor a key. For explicitly requested Gemini API use, run `INSTALL.cmd` in Windows or `python scripts/install.py` in an interactive terminal. The installer reads the key privately and stores it outside the skill, protected by Windows DPAPI or Unix file mode 0600. Never put the key in chat, arguments, examples, or package files. Configuration makes no paid test call and does not itself authorize generation.
+
+```text
+python scripts/install.py --resolution 4K --aspect-ratio 3:2
+python scripts/install.py --destination SKILL_DIRECTORY/eva-foton
+python scripts/install.py --configure
+python scripts/generate_image.py --check
+```
+
+API generation must be explicitly authorized in the request. Follow [Gemini API](references/gemini-api.md); native and API runs use the same product evidence and audits.
+
+## 12. Resume, auditing, and delivery
+
+To resume, identify SKU/RUN and ask to continue. Preserve inventory hashes, English contracts, model, delivery parameters, approved selections, exclusive ownership, and cumulative attempt history. Reconcile existing unaudited images and unknown operations before new calls. Never regenerate approved items or produce v04. The workflow preserves source bytes, descriptions per original, one nonredundant global truth, traceable criteria, pre-generation description conformity, six-block prompts, reservations, visual audits, measured outputs, and incremental reporting.
+
+```text
+python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
+python scripts/benchmark.py --self-test
+python -B -m unittest discover -s tests -v
+```
+
+The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md). This release uses new English contracts only.

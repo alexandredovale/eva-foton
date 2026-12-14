@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Configuracao pessoal; credenciais nunca sao impressas ou exportadas."""
+'Personal configuration; credentials are never printed or exported.'
 from __future__ import annotations
 
 import base64
@@ -11,6 +11,7 @@ import re
 import secrets
 
 NAME = "eva-foton"
+VERSION = "2.0.0"
 MODEL = "gemini-nano-banana-3"
 SIZES = {
     "1:1": ((1024, 1024), (2048, 2048), (4096, 4096), (8192, 8192)),
@@ -28,18 +29,18 @@ def config_directory() -> Path:
 
 def dimensions(resolution: str, ratio: str) -> tuple[int, int]:
     if resolution not in RESOLUTIONS or ratio not in SIZES:
-        raise ValueError("Resolucao ou proporcao nao suportada.")
+        raise ValueError('Unsupported resolution or aspect ratio.')
     return SIZES[ratio][RESOLUTIONS.index(resolution)]
 
 
 def valid_key(key: str) -> str:
     if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{16,512}", key):
-        raise ValueError("Formato de chave invalido; use uma chave da API Gemini.")
+        raise ValueError('Invalid key format; use a Gemini API key.')
     return key
 
 
 def dpapi(data: bytes, decrypt: bool = False) -> bytes:
-    """Protecao por usuario do Windows, sem dependencias externas."""
+    """Windows user-bound credential protection without external dependencies."""
     from ctypes import wintypes
 
     class Blob(ctypes.Structure):
@@ -56,7 +57,7 @@ def dpapi(data: bytes, decrypt: bool = False) -> bytes:
     kernel.LocalFree.argtypes = [ctypes.c_void_p]
     kernel.LocalFree.restype = ctypes.c_void_p
     if not function(ctypes.byref(incoming), None, None, None, None, 1, ctypes.byref(outgoing)):
-        raise ValueError("Nao foi possivel acessar a credencial protegida do Windows.")
+        raise ValueError('Could not access the Windows-protected credential.')
     try:
         return ctypes.string_at(outgoing.data, outgoing.length)
     finally:
@@ -66,7 +67,7 @@ def dpapi(data: bytes, decrypt: bool = False) -> bytes:
 def no_links(path: Path) -> None:
     for part in (path, *path.parents):
         if part.is_symlink() or getattr(part, "is_junction", lambda: False)():
-            raise ValueError("Configuracao nao pode usar links ou juncoes.")
+            raise ValueError('Configuration cannot use links or junctions.')
 
 
 def atomic_json(path: Path, value: dict, private: bool = False) -> None:
@@ -109,14 +110,14 @@ def load(directory: Path, credentials: bool = True) -> tuple[dict, str | None]:
     path = directory / "settings.json"
     no_links(path)
     if os.name != "nt" and path.stat().st_mode & 0o077:
-        raise ValueError("Restrinja settings.json ao usuario antes de usar a API.")
+        raise ValueError('Restrict settings.json to its owner before using the API.')
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != 1 or data.get("provider") != "gemini" or data.get("model") != MODEL:
-        raise ValueError("Configuracao de provedor/modelo nao suportada.")
+        raise ValueError('Unsupported provider or model configuration.')
     dimensions(data.get("resolution"), data.get("aspect_ratio"))
     timeout = data.get("timeout_seconds", 600)
     if type(timeout) is not int or not 300 <= timeout <= 1800:
-        raise ValueError("Timeout deve ser de 300 a 1800 segundos.")
+        raise ValueError('Timeout must be between 300 and 1800 seconds.')
     public = {k: data[k] for k in ("provider", "model", "resolution", "aspect_ratio")}
     public["timeout_seconds"] = timeout
     public["credential_configured"] = bool(data.get("credential", {}).get("data"))
@@ -128,5 +129,5 @@ def load(directory: Path, credentials: bool = True) -> tuple[dict, str | None]:
     elif credential.get("method") == "private-file" and os.name != "nt":
         key = credential["data"]
     else:
-        raise ValueError("Credencial pertence a outro ambiente; reconfigure localmente.")
+        raise ValueError('Credential belongs to another environment; configure it locally again.')
     return public, valid_key(key)

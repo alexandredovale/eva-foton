@@ -1,0 +1,58 @@
+# Optional Gemini API Integration
+
+Native/local generation is the default and requires neither `INSTALL.cmd` nor a key. This optional path applies only when Gemini API use and transmission of the supplied references are explicitly authorized. Personal configuration alone is not authorization for spending or uploading photos. Keep provider/model fixed within a started run; quota, authentication, or service failures do not authorize automatic provider switching or retries.
+
+## Installation and secrets
+
+Run `INSTALL.cmd` in Windows, or `python scripts/install.py` in an interactive terminal. Options are `--destination`, `--resolution`, `--aspect-ratio`, `--configure`, and `--config-dir`. The installer copies a self-contained English package exclusively; it refuses to overwrite another installation. `--configure` updates only personal settings. Importing a skill does not run its installer automatically.
+
+The key is entered privately with hidden terminal input and stored outside the package in `~/.config/eva-foton/settings.json`, protected by Windows user DPAPI or Unix file mode 0600. Never place it in chat, arguments, examples, source files, or reports. Do not read project `.env` files or expose arbitrary provider errors. Saving configuration makes no paid call. Python 3.11+ standard library is sufficient; no SDK or PyYAML is required.
+
+```text
+python scripts/install.py --resolution 4K --aspect-ratio 3:2
+python scripts/install.py --destination SKILL_DIRECTORY/eva-foton
+python scripts/install.py --configure
+python scripts/generate_image.py --check
+```
+
+`--check` reads only public settings and reports whether a credential is configured; it does not decrypt/display the key or call the API. In an environment without appropriate private terminal/storage, use the available native image tool instead of requesting a secret in conversation.
+
+## Delivery
+
+The adapter uses the configured official Gemini model/endpoint and account quota. Built-in classes are `1K`, `2K`, `4K`, `8K`; ratios are `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. See the complete 20-pair table in [HOW_TO_USE.md](../HOW_TO_USE.md#4-all-delivery-combinations-supported-by-this-adapter). These are adapter capabilities; do not assert a broader provider capability list without verifying it before a separate integration change.
+
+Explicit run parameters override defaults. Resolution in prompt prose alone does not configure the API; use structured `resolution` and `aspect_ratio` matching the resolved execution contract. Settings freeze after the first attempt. Measure actual output bytes; do not apply a local upscale or claim provider-native synthesis merely because a class was requested.
+
+## One reserved raster attempt
+
+Prepare inventory, all source descriptions, global truth, description audit, English prompt, source/graphic references, planned manifest, and the resolved execution request first. All runs require current English evidence fields and `evidence_version=1`; progress and the description audit must both have `descriptions_conform=true`. There is no previous-format bypass. Pending/unknown reservations block subsequent versions until reconciled.
+
+Save a raster operation request in `SKU/sys/RUN/requests/studio_001_v00.json`; its paths are relative to the authorized parent root:
+
+```json
+{
+  "sku_dir": "SKU",
+  "run": "RUN",
+  "item_id": "studio_001",
+  "version": 0,
+  "execution_request": "SKU/sys/RUN/execution_request.json",
+  "prompt_file": "SKU/sys/RUN/prompts/studio_001_v00.txt",
+  "references": ["SKU/original.jpg"],
+  "resolution": "4K",
+  "aspect_ratio": "3:2"
+}
+```
+
+```text
+python scripts/generate_image.py --root AUTHORIZED_ROOT --request SKU/sys/RUN/requests/studio_001_v00.json
+```
+
+Advanced item prefixes/types additionally support `scene`, `ugc`, and `lifestyle`. All generation, including automatic standard studio, requires a ready execution contract prepared by the agent without extra user setup. Autonomous operations include `scene_case_id`; the manifest's case IDs/count must match the authored plan, and referenced product attributes must be confirmed. Frozen contract hashes prevent silently changing direction during a run. Manual scene files are scoped to the SKU, parsed as objects, and hashed for stability.
+
+The adapter sends the English prompt with unchanged source-language product literals and one to five PNG/JPEG/WEBP references, at most 20 MB total. At least one reference must be an inventoried original. References cannot come from generated output directories. Convert supplied SVG artwork faithfully in support before attaching, preserving provenance and limits. Match attachment indices in the prompt to the actual reference order.
+
+Under an exclusive per-SKU raster lock the adapter validates history/evidence, reserves `attempts/ITEM_vNN.json` exclusively, and makes one POST. It uses the official HTTPS endpoint, an API-key header, the configured revision, and structured response format parameters; no redirects, raw responses, headers, keys, or provider error bodies are recorded. Asynchronous polling follows the same operation ID, never a second generation call.
+
+Received PNG bytes are saved exclusively to `img/RUN/ITEM_vNN.png`; another returned format is preserved in support without relabeling it PNG. Metadata includes measured dimensions/hash, actual parameters and reference hashes, prompt/request/global/contract/payload hashes, evidence validation, times, and operation ID when available. Seed is unsupported and rejected; it is recorded as null, never claimed as used. Traceability does not guarantee exact reproduction.
+
+The result is `generated_requires_visual_audit` or a delivery rejection, never visual approval. Open the image, perform both audit passes, and update audit/manifest atomically. Errors preserve and consume their reservation; uncertain outcomes require operation/file reconciliation before proceeding. No automatic retries or v04 are permitted. Follow [output contract](output-contract.md) for ownership, resume, delivery, and full-resolution graphic/text inspection.
