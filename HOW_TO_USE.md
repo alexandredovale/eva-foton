@@ -22,6 +22,8 @@ $eva-foton studio --res 4K --ratio 3:2
 
 ## 2. Complete command grammar and valid families
 
+Generation backend is a separate choice in every command family: without `--api`, use the native generator; with `--api`, use the configured Gemini API. This also applies to standard studio and both auto/custom strategies. `--api` alone does not select Advanced. A saved key or JSON backend value cannot activate the API without the flag in the current invocation.
+
 ```text
 $eva-foton [standard|advanced] [studio|scene|ugc|lifestyle] [auto|custom] [OPTIONS]
 ```
@@ -30,7 +32,7 @@ Omitted profile/mode means standard studio. `scene`, `ugc`, or `lifestyle` selec
 
 | Family | Valid form | Meaning |
 |---|---|---|
-| Standard studio | `$eva-foton [standard] [studio] [delivery options]` | Automatic evidence-driven studio workflow. |
+| Standard studio | `$eva-foton [standard] [studio] [--api] [delivery options]` | Automatic evidence-driven studio workflow. |
 | Advanced studio | `$eva-foton advanced studio [OPTIONS]` | Editable studio light, camera, composition, and style. |
 | Custom general scene | `$eva-foton [advanced] scene [custom] [OPTIONS]` | User-authored environmental direction. |
 | Automatic general scene | `$eva-foton [advanced] scene auto [OPTIONS]` | AI-authored environmental briefs grounded in the product evidence. |
@@ -47,6 +49,7 @@ Options can be combined across the following groups subject to the compatibility
 
 | Option | Accepted value | Purpose |
 |---|---|---|
+| `--api` | No value | Select and authorize the configured Gemini API for this request, including reference uploads. Without it, use the native generator. |
 | `--resolution`, `--res` | `1K`, `2K`, `4K`, `8K` | Delivery resolution class. |
 | `--aspect-ratio`, `--ratio` | `1:1`, `3:2`, `2:3`, `16:9`, `9:16` | Delivery aspect ratio. |
 | `--config` | Path to an English execution JSON object | Load editable parameters; explicit options override them. |
@@ -170,6 +173,8 @@ Source product text is not part of the translation target: its language, accents
 
 ## 9. Precedence and invalid combinations
 
+The generation backend is derived only from the current invocation's `--api` flag and overrides any backend value in configuration. Natural-language creative direction remains supported; it does not replace the backend flag. If the selected generator is unavailable or the API is unconfigured, report the blocker without switching providers. Backend choice is frozen with the run; resume an API run with `--api` again, or report the mismatch before further generation.
+
 Apply configured defaults, then JSON configuration, then explicit command options. Natural language is equally explicit user direction: if it conflicts with an option or config in a way the latest instruction does not resolve, retain the conflict and clarify before dependent generation. Do not silently pick one meaning.
 
 - Standard allows delivery changes and original free-form instructions awaiting semantic review; creative scene or camera settings require Advanced.
@@ -189,6 +194,7 @@ The following are terminal helper commands, not skill invocations:
 
 ```text
 python scripts/request_contract.py
+python scripts/request_contract.py studio --api --res 4K --ratio 3:2
 python scripts/request_contract.py advanced studio --config examples/advanced-studio.json
 python scripts/request_contract.py advanced ugc auto --res 4K --ratio 9:16 --cases 3
 python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --scene scene.json
@@ -207,7 +213,21 @@ python scripts/install.py --configure
 python scripts/generate_image.py --check
 ```
 
-API generation must be explicitly authorized in the request. Follow [Gemini API](references/gemini-api.md); native and API runs use the same product evidence and audits.
+The terminal commands above are setup alternatives and diagnostics, not a sequence users must run after installation. Once the key is configured, supply the product inputs and use a skill invocation in your assistant or IDE:
+
+```text
+$eva-foton --api
+$eva-foton studio --api --res 4K --ratio 3:2
+$eva-foton advanced studio --api --res 4K --ratio 1:1 --lighting "Soft directional studio light"
+$eva-foton advanced scene custom --api --scene "scene.json" --res 4K --ratio 16:9
+$eva-foton advanced scene auto --api --cases 2 --res 4K --ratio 3:2
+$eva-foton advanced ugc custom --api --scene "scene.json" --res 4K --ratio 9:16
+$eva-foton advanced ugc auto --api --cases 3 --res 4K --ratio 9:16
+$eva-foton advanced lifestyle custom --api --scene "scene.json" --res 4K --ratio 3:2
+$eva-foton advanced lifestyle auto --api --cases 2 --res 4K --ratio 9:16
+```
+
+`--api` is sufficient authorization for the configured API and reference uploads for that request; no additional authorization phrase is needed. The agent prepares and runs the internal commands automatically. Remove `--api` from any example to use native generation instead, even if a key is saved. `--check` confirms saved configuration presence, not API access or successful 4K generation. Follow [Gemini API](references/gemini-api.md); both backends use the same product evidence, actual output measurements, and audits.
 
 ## 12. Resume, auditing, and delivery
 

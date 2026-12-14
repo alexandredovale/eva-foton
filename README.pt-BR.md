@@ -14,7 +14,13 @@ Acione `$eva-foton` com o diretório do produto ou as fotografias originais. O p
 $eva-foton studio --res 4K --ratio 3:2
 ```
 
-Use, por padrão, o gerador de imagens nativo do ambiente. A [integração opcional com a API Gemini](references/gemini-api.md) é configurada por `INSTALL.cmd` ou `scripts/install.py` somente quando desejada. Os padrões iniciais de entrega são 4K e 3:2; solicitações explícitas e configurações do gerador têm prioridade.
+Sem `--api`, use o gerador de imagens nativo do ambiente, mesmo quando uma chave de API estiver salva. Para a [integração opcional com a API Gemini](references/gemini-api.md), configure a chave uma vez com `INSTALL.cmd` ou `scripts/install.py` e depois acione:
+
+```text
+$eva-foton studio --api --res 4K --ratio 3:2
+```
+
+`--api` seleciona e autoriza a API Gemini configurada para aquela solicitação; não são necessárias uma frase adicional de autorização nem a execução manual de comandos. Funciona no standard e em todos os modos Advanced, incluindo as estratégias auto/custom. Os padrões iniciais de entrega são 4K e 3:2; solicitações explícitas e configurações do gerador têm prioridade. A resolução solicitada é verificada nos bytes reais da saída.
 
 ## Execução Advanced
 

@@ -14,7 +14,13 @@ Invoke `$eva-foton` with the product directory or original photographs. Standard
 $eva-foton studio --res 4K --ratio 3:2
 ```
 
-Use the environment's native image generator by default. The optional [Gemini API path](references/gemini-api.md) is configured with `INSTALL.cmd` or `scripts/install.py` only when wanted. The initial delivery defaults are 4K and 3:2; explicit requests and configured generator settings take precedence.
+Without `--api`, use the environment's native image generator, even when an API key is saved. For the optional [Gemini API path](references/gemini-api.md), configure the key once with `INSTALL.cmd` or `scripts/install.py`, then invoke:
+
+```text
+$eva-foton studio --api --res 4K --ratio 3:2
+```
+
+`--api` selects and authorizes the configured Gemini API for that request; no additional authorization phrase or manual execution commands are needed. It works with standard and all Advanced modes, including auto/custom strategies. The initial delivery defaults are 4K and 3:2; explicit requests and configured generator settings take precedence. Requested resolution is checked against the actual output bytes.
 
 ## Advanced execution
 

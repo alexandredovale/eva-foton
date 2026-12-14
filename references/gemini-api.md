@@ -1,6 +1,6 @@
 # Optional Gemini API Integration
 
-Native/local generation is the default and requires neither `INSTALL.cmd` nor a key. This optional path applies only when Gemini API use and transmission of the supplied references are explicitly authorized. Personal configuration alone is not authorization for spending or uploading photos. Keep provider/model fixed within a started run; quota, authentication, or service failures do not authorize automatic provider switching or retries.
+Native/local generation is selected whenever the current skill invocation omits `--api` and requires neither `INSTALL.cmd` nor a key. Adding `--api` selects the configured Gemini API and authorizes its calls and transmission of the supplied references for that request. No additional natural-language authorization phrase is required. Personal configuration or a saved request JSON alone cannot select the API. Keep backend/provider/model fixed within a started run; quota, authentication, or service failures do not authorize automatic provider switching or retries.
 
 ## Installation and secrets
 
@@ -15,7 +15,14 @@ python scripts/install.py --configure
 python scripts/generate_image.py --check
 ```
 
-`--check` reads only public settings and reports whether a credential is configured; it does not decrypt/display the key or call the API. In an environment without appropriate private terminal/storage, use the available native image tool instead of requesting a secret in conversation.
+These terminal commands are setup alternatives and diagnostics, not a mandatory sequence after installation. After one-time configuration, the user supplies the product inputs and invokes the skill in their assistant or IDE:
+
+```text
+$eva-foton studio --api --res 4K --ratio 3:2
+$eva-foton advanced ugc auto --api --res 4K --ratio 9:16 --cases 3
+```
+
+The agent prepares the evidence, resolved contract, and operation files and runs the internal executor automatically. `--api` works with standard and every Advanced mode/strategy and does not imply Advanced. `--check` reads only public settings and reports whether a credential is configured; it does not decrypt/display the key, test account/model access, or generate an image. If private configuration is unavailable, report the API setup blocker without requesting a secret in conversation or switching the selected backend.
 
 ## Delivery
 
@@ -25,7 +32,7 @@ Explicit run parameters override defaults. Resolution in prompt prose alone does
 
 ## One reserved raster attempt
 
-Prepare inventory, all source descriptions, global truth, description audit, English prompt, source/graphic references, planned manifest, and the resolved execution request first. All runs require current English evidence fields and `evidence_version=1`; progress and the description audit must both have `descriptions_conform=true`. There is no previous-format bypass. Pending/unknown reservations block subsequent versions until reconciled.
+Prepare inventory, all source descriptions, global truth, description audit, English prompt, source/graphic references, planned manifest, and the resolved execution request first. The latter must contain `generation_backend="gemini_api"`, resolved from `--api`. The API adapter refuses a native contract before loading personal configuration or decrypting a credential. All runs require current English evidence fields and `evidence_version=1`; progress and the description audit must both have `descriptions_conform=true`. There is no previous-format bypass. Pending/unknown reservations block subsequent versions until reconciled.
 
 Save a raster operation request in `SKU/sys/RUN/requests/studio_001_v00.json`; its paths are relative to the authorized parent root:
 

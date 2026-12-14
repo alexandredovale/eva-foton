@@ -108,7 +108,7 @@ Versions are contiguous integers 0-3, filenames v00-v03. A prepared prompt/reque
 
 ## Frozen settings and resume
 
-`image_settings.json` freezes resolution, ratio, model, the resolved execution contract hash, and external direction input hashes once a run starts. Native generation follows the same rule as the API. Delivery or creative changes require a new explicitly requested run; never create one just to hide pending work.
+`image_settings.json` freezes generation backend, resolution, ratio, model, the resolved execution contract hash, and external direction input hashes once a run starts. Native generation follows the same rule as the API. `--api` selects the Gemini backend; its absence selects native generation, regardless of configured credentials. Resume an API run with `--api` again; an invocation without it cannot switch that existing run to native. Backend, delivery, or creative changes require a new explicitly requested run; never create one just to hide pending work. Record the selected backend in attempt metadata and the delivery report.
 
 On resume, preserve the same SKU/RUN, mode, sources/hashes, model, settings, IDs, reservations, reviewed translation, scene plan, and all selections. Save a support checkpoint of existing artifact hashes and the manifest before new writes. Reconcile outputs without audits before calling again; count versions across manifest, output files, reservations, and audit records. Verify frozen source hashes and keep finalized history as a prefix. Do not regenerate approved items. Report history separately by presentation mode.
 

@@ -5,6 +5,8 @@ All notable changes to EVA Foton are documented here.
 ## [2.0.0] - 2026-12-14
 
 ### Added
+- `--api` selects and authorizes the configured Gemini API for the current request across standard and all Advanced modes/strategies; without it, generation uses the native tool even when a key is saved.
+- A derived `generation_backend` execution field, frozen backend records, API routing examples in both reading languages, and installer guidance for the next skill invocation.
 - Brazilian Portuguese reading mirrors of README and HOW_TO_USE, with explanations translated and command/code content preserved.
 - English execution contracts and a local normalizer for one skill with automatic standard studio and Advanced studio, scene, UGC, and Lifestyle modes.
 - Auto/custom scene strategies, premium advertising scene planning grounded in product evidence, and short --res/--ratio aliases.
@@ -28,6 +30,7 @@ All notable changes to EVA Foton are documented here.
 - Clarified SHA-256 integrity verification versus storage immutability.
 
 ### Fixed
+- Refused native requests in the API executor before reading personal configuration or decrypting credentials; checked configuration stability before reserving a call.
 - Excluded maintainer-only test directories from the published repository tree and user download, and removed their commands from user guides.
 - Frozen external scene direction hashes for the full run, preventing silent brief changes between attempts.
 - Completed the English runtime documentation and release metadata.

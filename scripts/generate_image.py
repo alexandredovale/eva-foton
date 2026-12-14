@@ -59,7 +59,7 @@ def api_call(key: str, payload: dict | None, timeout: int, interaction: str | No
         raise ValueError('API connection or response failure. Outcome may be unknown; do not resend the reservation.') from None
 
 
-def resolve_job(root: Path, request_path: Path, defaults: dict) -> dict:
+def resolve_job(root: Path, request_path: Path) -> dict:
     request_path = confined(root, request_path)
     request_data = stable_bytes(request_path)
     request = json.loads(request_data.decode("utf-8-sig"))
@@ -84,6 +84,8 @@ def resolve_job(root: Path, request_path: Path, defaults: dict) -> dict:
             raise ValueError("Execution contract must belong to this run.")
         execution_data = stable_bytes(execution_path)
         execution = validate_contract(json.loads(execution_data.decode("utf-8-sig")), require_ready=True)
+        if execution["generation_backend"] != "gemini_api":
+            raise ValueError("This request selects the native generator. Use --api to select the Gemini API.")
         if execution["mode"] != mode:
             raise ValueError("Item mode does not match the execution contract.")
         execution_hash = hashlib.sha256(execution_data).hexdigest()
@@ -122,7 +124,7 @@ def resolve_job(root: Path, request_path: Path, defaults: dict) -> dict:
     if sum(path.stat().st_size for path in refs) > 20 * 1024 * 1024:
         raise ValueError('References exceed 20 MB.')
     # Explicit run parameters override personal installation defaults.
-    delivery = execution["delivery"] if execution else defaults
+    delivery = execution["delivery"]
     resolution = request.get("resolution", delivery["resolution"])
     ratio = request.get("aspect_ratio", delivery["aspect_ratio"])
     if execution and (resolution != delivery["resolution"] or ratio != delivery["aspect_ratio"]):
@@ -218,6 +220,7 @@ def verify_history(job: dict, model: str) -> None:
     if versions != set(range(job["version"])):
         raise ValueError('Version does not match cumulative history; reconcile reservations and files.')
     frozen = {"resolution": job["resolution"], "aspect_ratio": job["aspect_ratio"], "model": model,
+              "generation_backend": job["execution"]["generation_backend"],
               "execution_sha256": job["execution_sha256"],
               "direction_input_hashes": job["extra_hashes"]}
     path = support / "image_settings.json"
@@ -241,8 +244,10 @@ def image_part(result: dict) -> dict:
 
 
 def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> dict:
-    public, key = config.load(directory)
-    job = resolve_job(root, request_path, public)
+    # Resolve backend intent before reading configuration or decrypting a credential.
+    job = resolve_job(root, request_path)
+    public, _ = config.load(directory, credentials=False)
+    key = None
     lock = job["sku"] / "sys" / "raster-api.lock"
     config.no_links(lock)
     with lock.open("x", encoding="ascii") as stream:
@@ -269,6 +274,9 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
         for source, digest in job["evidence_hashes"].items():
             if hashlib.sha256(stable_bytes(confined(job["sku"], source))).hexdigest() != digest:
                 raise ValueError('Documentary evidence changed before reservation.')
+        authenticated_settings, key = config.load(directory)
+        if authenticated_settings != public:
+            raise ValueError("API configuration changed during preparation; no call was reserved.")
         payload = {
             "model": public["model"],
             "input": [{"type": "text", "text": job["prompt"]}] + payload_images,
@@ -276,6 +284,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
         }
         info = {
             "provider": "gemini", "model": public["model"], "version": job["version"],
+            "generation_backend": job["execution"]["generation_backend"],
             "item_id": job["item_id"], "resolution": job["resolution"], "aspect_ratio": job["aspect_ratio"],
             "minimum_width": job["minimum_width"], "minimum_height": job["minimum_height"],
             "prompt_file": job["prompt_file"].relative_to(job["sku"]).as_posix(),

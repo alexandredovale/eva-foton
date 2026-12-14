@@ -103,7 +103,8 @@ def main() -> int:
                 resolution=args.resolution, ratio=args.aspect_ratio)
         print('Skill installed/configured: ' + str(destination))
         print('Default: ' + args.resolution + ', aspect ratio ' + args.aspect_ratio + '. Credential not tested with a paid call.')
-        print('In Codex, use $eva-foton in your next message.')
+        print('In your assistant or IDE, use $eva-foton studio --api --res 4K --ratio 3:2 for Gemini API generation.')
+        print('Without --api, the skill uses the native image generator.')
         return 0
     except (OSError, ValueError, getpass.GetPassWarning, EOFError):
         print('Installation incomplete. Check the destination and configuration and use an interactive terminal; no secret was displayed.')

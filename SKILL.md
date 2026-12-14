@@ -4,7 +4,7 @@ license: Apache-2.0
 metadata:
   version: "2.0.0"
 description: >-
-  White-label visual evidence workflow for faithful product photography. Extract and reconcile original-photo evidence, propagate details across views, generate audited studio images by default, or use Advanced parameters for custom scenes and autonomous premium advertising UGC. Understand user requests in any language through a reviewed English operational layer while preserving product text literally. Use the environment's native image generator or an explicitly authorized optional Gemini API.
+  White-label visual evidence workflow for faithful product photography. Extract and reconcile original-photo evidence, propagate details across views, generate audited studio images by default, or use Advanced parameters for custom scenes and autonomous premium advertising UGC. Understand user requests in any language through a reviewed English operational layer while preserving product text literally. Use the native image generator by default or the configured Gemini API when --api is present.
 ---
 
 # EVA Foton: Algorithmic Evidence for Images
@@ -43,9 +43,11 @@ Translate instructions ABOUT the product, never the product's literal content. L
 
 ## Generation environment and delivery
 
-Prefer the native/local image generation tool already available in the user's environment. No installer or API key is required for this path. Gemini API use is optional and must be explicitly requested/authorized; see [Gemini API](references/gemini-api.md). Configuration alone does not authorize spending or uploading photographs. Never ask for keys in chat, inspect personal secret files, print credentials, install dependencies automatically, switch providers on failure, or resend an uncertain operation.
+Without `--api` in the current invocation, use the native/local image generation tool available in the user's environment. No installer or API key is required for this path. With `--api`, use the configured Gemini API; the flag authorizes its calls and transmission of the supplied references for this request without an additional natural-language authorization phrase. For example: `$eva-foton studio --api --res 4K --ratio 3:2`. The flag works with standard and every Advanced mode/strategy and does not itself select Advanced. Resolve `generation_backend="gemini_api"` only from the current flag; otherwise resolve `"native"`, even when a key is configured or a saved JSON requests the API. See [Gemini API](references/gemini-api.md).
 
-Resolution classes: `1K`, `2K`, `4K`, `8K`. Adapter ratios: `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. The execution request, not scene prose, controls delivery. Scene JSON needs no delivery dimensions. Resolve defaults, configuration, and explicit user choices before the call. Pass structured parameters to the executor and measure actual output dimensions/hash. Do not claim local upscaling or native resolution without evidence. Keep model, resolution, ratio, and resolved execution contract fixed within a started run; requested changes require a new authorized run.
+After one-time private API configuration, the agent prepares and executes the internal scripts automatically; users need only invoke the skill with `--api` and product inputs. Check public configuration before starting API work. Missing configuration or an unavailable selected generator is a blocker, never a reason to switch providers. Configuration alone does not authorize spending or uploading photographs. Never ask for keys in chat, inspect personal secret files, print credentials, install dependencies automatically, switch providers on failure, or resend an uncertain operation.
+
+Resolution classes: `1K`, `2K`, `4K`, `8K`. Adapter ratios: `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. The execution request, not scene prose, controls delivery. Scene JSON needs no delivery dimensions. Resolve defaults, configuration, and explicit user choices before the call. Pass structured parameters to the executor and measure actual output dimensions/hash. Do not claim local upscaling or native resolution without evidence. Keep backend, model, resolution, ratio, and resolved execution contract fixed within a started run; requested changes require a new authorized run. Resuming an API run requires `--api` again; omitting it cannot switch that run to native generation.
 
 ## Evidence workflow
 

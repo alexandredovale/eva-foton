@@ -22,6 +22,8 @@ $eva-foton studio --res 4K --ratio 3:2
 
 ## 2. Gramática completa dos comandos e famílias válidas
 
+O gerador é uma escolha independente em todas as famílias de comandos: sem `--api`, use o gerador nativo; com `--api`, use a API Gemini configurada. Isso também se aplica ao estúdio standard e às duas estratégias auto/custom. `--api` sozinho não seleciona Advanced. Uma chave salva ou um valor de gerador no JSON não ativa a API sem a opção na chamada atual.
+
 ```text
 $eva-foton [standard|advanced] [studio|scene|ugc|lifestyle] [auto|custom] [OPTIONS]
 ```
@@ -30,7 +32,7 @@ A omissão de perfil e modo seleciona o estúdio standard. `scene`, `ugc` ou `li
 
 | Família | Forma válida | Significado |
 |---|---|---|
-| Estúdio standard | `$eva-foton [standard] [studio] [delivery options]` | Fluxo de trabalho automático no estúdio, baseado em evidências. |
+| Estúdio standard | `$eva-foton [standard] [studio] [--api] [delivery options]` | Fluxo de trabalho automático no estúdio, baseado em evidências. |
 | Estúdio Advanced | `$eva-foton advanced studio [OPTIONS]` | Luz, câmera, composição e estilo de estúdio editáveis. |
 | Cenário geral personalizado | `$eva-foton [advanced] scene [custom] [OPTIONS]` | Direção de ambientação elaborada pelo usuário. |
 | Cenário geral automático | `$eva-foton [advanced] scene auto [OPTIONS]` | Descrições de ambientação elaboradas pela IA com base nas evidências do produto. |
@@ -47,6 +49,7 @@ As opções podem ser combinadas entre os grupos a seguir, respeitando as regras
 
 | Opção | Valor aceito | Finalidade |
 |---|---|---|
+| `--api` | Sem valor | Seleciona e autoriza a API Gemini configurada para esta solicitação, incluindo o envio das referências. Sem ela, usa o gerador nativo. |
 | `--resolution`, `--res` | `1K`, `2K`, `4K`, `8K` | Classe de resolução de entrega. |
 | `--aspect-ratio`, `--ratio` | `1:1`, `3:2`, `2:3`, `16:9`, `9:16` | Proporção de entrega. |
 | `--config` | Caminho para um objeto JSON de execução em inglês | Carrega parâmetros editáveis; opções explícitas os substituem. |
@@ -170,6 +173,8 @@ O texto do produto nas fontes não faz parte do conteúdo a ser traduzido: idiom
 
 ## 9. Prioridade e combinações inválidas
 
+O gerador é definido somente pela opção `--api` da chamada atual e substitui qualquer valor de gerador na configuração. A direção criativa em linguagem natural continua aceita; ela não substitui a opção de seleção do gerador. Se o gerador selecionado estiver indisponível ou a API não estiver configurada, informe o impedimento sem trocar de provedor. A escolha do gerador fica fixa no lote; retome um lote por API usando `--api` novamente ou informe a divergência antes de continuar a geração.
+
 Aplique os padrões configurados, depois a configuração JSON e então as opções explícitas do comando. A linguagem natural também é direção explícita do usuário: se ela conflitar com uma opção ou configuração de uma forma que a instrução mais recente não resolva, mantenha o conflito registrado e esclareça-o antes da geração dependente. Não escolha silenciosamente um significado.
 
 - Standard permite mudanças de entrega e instruções originais livres que aguardam revisão semântica; configurações criativas de cenário ou câmera exigem Advanced.
@@ -189,6 +194,7 @@ Os comandos a seguir são auxiliares de terminal, não acionamentos da skill:
 
 ```text
 python scripts/request_contract.py
+python scripts/request_contract.py studio --api --res 4K --ratio 3:2
 python scripts/request_contract.py advanced studio --config examples/advanced-studio.json
 python scripts/request_contract.py advanced ugc auto --res 4K --ratio 9:16 --cases 3
 python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --scene scene.json
@@ -207,7 +213,21 @@ python scripts/install.py --configure
 python scripts/generate_image.py --check
 ```
 
-A geração por API precisa ser explicitamente autorizada na solicitação. Siga a referência [API Gemini](references/gemini-api.md); os lotes nativos e por API usam as mesmas evidências do produto e auditorias.
+Os comandos de terminal acima são alternativas de configuração e diagnóstico, não uma sequência que o usuário deva executar após a instalação. Depois de configurar a chave, forneça as entradas do produto e acione a skill no assistente ou IDE:
+
+```text
+$eva-foton --api
+$eva-foton studio --api --res 4K --ratio 3:2
+$eva-foton advanced studio --api --res 4K --ratio 1:1 --lighting "Soft directional studio light"
+$eva-foton advanced scene custom --api --scene "scene.json" --res 4K --ratio 16:9
+$eva-foton advanced scene auto --api --cases 2 --res 4K --ratio 3:2
+$eva-foton advanced ugc custom --api --scene "scene.json" --res 4K --ratio 9:16
+$eva-foton advanced ugc auto --api --cases 3 --res 4K --ratio 9:16
+$eva-foton advanced lifestyle custom --api --scene "scene.json" --res 4K --ratio 3:2
+$eva-foton advanced lifestyle auto --api --cases 2 --res 4K --ratio 9:16
+```
+
+`--api` é autorização suficiente para a API configurada e o envio das referências naquela solicitação; não é necessária uma frase adicional de autorização. O agente prepara e executa os comandos internos automaticamente. Remova `--api` de qualquer exemplo para usar a geração nativa, mesmo se houver uma chave salva. `--check` confirma a presença da configuração salva, não o acesso à API ou uma geração 4K bem-sucedida. Siga a referência [API Gemini](references/gemini-api.md); os dois geradores usam as mesmas evidências do produto, medições reais da saída e auditorias.
 
 ## 12. Retomada, auditoria e entrega
 

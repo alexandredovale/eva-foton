@@ -2,6 +2,7 @@
   "contract_version": 1,
   "profile": "advanced",
   "mode": "lifestyle",
+  "generation_backend": "native",
   "delivery": {
     "resolution": "4K",
     "aspect_ratio": "3:2"

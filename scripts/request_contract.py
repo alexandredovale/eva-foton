@@ -35,6 +35,7 @@ def default_contract(defaults: dict | None = None) -> dict:
     defaults = defaults or {}
     return {
         "contract_version": 1, "profile": "standard", "mode": "studio",
+        "generation_backend": "native",
         "delivery": {"resolution": defaults.get("resolution", "4K"),
                      "aspect_ratio": defaults.get("aspect_ratio", "3:2")},
         "direction": copy.deepcopy(DEFAULT_DIRECTION), "scene_file": None,
@@ -85,6 +86,8 @@ def validate_contract(contract: dict, *, require_ready: bool = False) -> dict:
         raise ValueError("Unsupported execution contract version.")
     if result["profile"] not in {"standard", "advanced"} or result["mode"] not in MODES:
         raise ValueError("Invalid profile or mode.")
+    if result["generation_backend"] not in {"native", "gemini_api"}:
+        raise ValueError("Invalid generation backend.")
     delivery = result["delivery"]
     dimensions(delivery["resolution"], delivery["aspect_ratio"])
     validate_direction(result["direction"])
@@ -166,6 +169,7 @@ def parse_request(argv: list[str] | None = None) -> dict:
     parser.add_argument("strategy", nargs="?", choices=("auto", "custom"))
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--config")
+    parser.add_argument("--api", action="store_true", help="Select the configured Gemini API for this request")
     parser.add_argument("--resolution", "--res", choices=RESOLUTIONS, action=ConsistentOption)
     parser.add_argument("--aspect-ratio", "--ratio", choices=tuple(SIZES), action=ConsistentOption)
     parser.add_argument("--scene")
@@ -190,6 +194,8 @@ def parse_request(argv: list[str] | None = None) -> dict:
         content = json.loads(confined(args.root, args.config).read_text(encoding="utf-8-sig"))
         contract = merge_contract(contract, content)
         contract["profile"] = "advanced"
+    # Only the current invocation flag selects the paid API, never a saved config.
+    contract["generation_backend"] = "gemini_api" if args.api else "native"
     selection = args.profile_or_mode
     strategy = None
     if selection in {"standard", "advanced"}:

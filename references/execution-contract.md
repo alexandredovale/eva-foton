@@ -10,11 +10,14 @@ The agent handles natural language, translation, reference inspection, scene aut
 
 ## Normalized fields
 
+Backend selection is independent of profile, mode, strategy, and delivery: `--api` in the current invocation resolves `generation_backend="gemini_api"`; its absence resolves `"native"`. A configured key, saved JSON, or natural-language scene instruction cannot activate the API. The flag itself authorizes this request's Gemini calls/reference uploads; no extra authorization sentence is required. The agent must carry that resolved field into the saved contract and route to the selected executor.
+
 | Field | Contract |
 |---|---|
 | `contract_version` | Integer `1`. |
 | `profile` | `standard` or `advanced`. |
 | `mode` | `studio`, `scene`, `ugc`, or `lifestyle`. |
+| `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`. Derived at intake, overriding any saved configuration value. |
 | `delivery.resolution` | `1K`, `2K`, `4K`, or `8K`. |
 | `delivery.aspect_ratio` | `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`. |
 | `direction.scene.type`, `description` | Optional English scene direction. Not product truth. |
@@ -69,7 +72,7 @@ For every requested case, author exactly this object:
 
 This is a generic shape, not a completed plan for every object. Replace placeholders with actually confirmed IDs and authored direction. Preserve partial user constraints and make cases meaningfully distinct without changing the object's identity. Plan exactly `case_count` cases, save the plan before generation, and audit supported use, framing, anatomy/contact when relevant, light, reflections, occlusions, and original inscriptions. An empty/unresolved plan blocks auto generation.
 
-Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Existing API authorization is still required.
+Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning; only `--api` selects and authorizes the Gemini backend.
 
 ## Execution artifacts and invariants
 
