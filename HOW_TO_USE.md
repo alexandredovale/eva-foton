@@ -216,7 +216,6 @@ To resume, identify SKU/RUN and ask to continue. Preserve inventory hashes, Engl
 ```text
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
 python scripts/benchmark.py --self-test
-python -B -m unittest discover -s tests -v
 ```
 
 The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md). This release uses new English contracts only.

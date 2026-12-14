@@ -18,7 +18,7 @@ All notable changes to EVA Foton are documented here.
 - Selective local controlled RGB color and aligned region checks, with explicit unverified outcomes outside their validity conditions.
 - Seven-case synthetic benchmark and scoring of repeated external audits, including sensitivity, false positives/negatives, coverage and agreement.
 - Failure taxonomy and actual generation parameter/hash records; no universal seed requirement, OCR or C2PA integration.
-- Local regression tests and documented limits of synthetic validation and auditor independence.
+- Local-only regression validation and documented limits of synthetic validation and auditor independence.
 
 ### Changed
 - Converted the complete current package, filenames, commands, messages, examples, and machine-readable fields to English for new runs only; removed previous-format bypasses without adding compatibility or migration.
@@ -28,6 +28,7 @@ All notable changes to EVA Foton are documented here.
 - Clarified SHA-256 integrity verification versus storage immutability.
 
 ### Fixed
+- Excluded maintainer-only test directories from the published repository tree and user download, and removed their commands from user guides.
 - Frozen external scene direction hashes for the full run, preventing silent brief changes between attempts.
 - Completed the English runtime documentation and release metadata.
 

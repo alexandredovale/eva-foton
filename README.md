@@ -67,7 +67,7 @@ An audited object was inserted into a JSON-directed scene with human interaction
 - `scripts/audit_regions.py`, `scripts/benchmark.py`: optional Pillow region comparisons and seven-case synthetic checks. No automatic dependency installation, OCR, or C2PA.
 - `examples/`: English Advanced request templates. Their null creative fields are intentionally editable.
 
-Run `python -B -m unittest discover -s tests -v` for local regression checks. Tests use isolated workspace directories, mocked calls, and no personal credentials or external APIs. The synthetic comparator benchmark does not measure performance on real photographs. The evaluation reference describes real-photo cases, repeated blinded audits, coverage, false positives/negatives, and agreement.
+Maintainer regression checks are run locally with isolated directories, mocked calls, and no personal credentials or external APIs; their test directory is excluded from the published version. The user-facing synthetic comparator benchmark does not measure performance on real photographs. The evaluation reference describes real-photo cases, repeated blinded audits, coverage, false positives/negatives, and agreement.
 
 The canonical package, public contracts, filenames, and operational documentation are English; Brazilian Portuguese reading editions [README.pt-BR.md](README.pt-BR.md) and [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) mirror README and HOW_TO_USE while preserving executable commands. Product literals and original multilingual user inputs remain unchanged as evidence. This version applies to new runs only and includes no previous-format compatibility or migration layer.
 

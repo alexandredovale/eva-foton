@@ -216,7 +216,6 @@ Para retomar, identifique SKU/RUN e peça para continuar. Preserve os hashes do 
 ```text
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
 python scripts/benchmark.py --self-test
-python -B -m unittest discover -s tests -v
 ```
 
 O benchmark opcional com Pillow verifica defeitos sintéticos controlados; ele não comprova a qualidade da geração com fotografias reais. A auditoria de regiões na resolução integral e a propagação existente de geometria, peças, contagens, texturas, textos e grafismos continuam obrigatórias em todos os modos. Consulte [contrato de saídas](references/output-contract.md), [auditoria verificável](references/verifiable-audit.md) e [consistência entre vistas](references/cross-view-consistency.md). Esta versão usa somente novos contratos em inglês.
