@@ -1,0 +1,50 @@
+{
+  "contract_version": 1,
+  "profile": "advanced",
+  "mode": "scene",
+  "generation_backend": "gemini_api",
+  "delivery": {
+    "resolution": "8K",
+    "aspect_ratio": "2:3"
+  },
+  "direction": {
+    "scene": {
+      "type": "Custom scenes defined in scene.json",
+      "description": "Two custom product scenes without people: case_001 Obsidian Acoustic Monolith and case_002 Pro Esports Battlestation Desk."
+    },
+    "photographic_style": "Premium commercial gaming hardware advertising photography",
+    "camera": {
+      "position": "Per-case three-quarter hero angles defined in scene.json",
+      "reference_frame": "object_functional_front",
+      "height": null,
+      "angle": null,
+      "framing": "2:3 vertical editorial hero framing"
+    },
+    "lighting": "Per-case directional softbox and rim lighting defined in scene.json",
+    "people": null,
+    "action": null,
+    "visual_restrictions": [
+      "No people, no human hands, no text overlays, no watermarks"
+    ]
+  },
+  "scene_file": "scene.json",
+  "autonomous_scene": {
+    "enabled": false,
+    "case_count": 1,
+    "quality": "premium_advertising",
+    "plan": []
+  },
+  "user_input": {
+    "original_text": "/eva-foton advanced scene custom --api --scene \"scene.json\" --res 8K --ratio 2:3 em AUTHORIZED_ROOT/DEMO_001",
+    "original_language": "pt",
+    "english_text": "Execute eva-foton in advanced scene custom mode using the Gemini API (--api), custom scene definitions from scene.json, 8K resolution, and 2:3 aspect ratio in AUTHORIZED_ROOT/DEMO_001.",
+    "translation_status": "reviewed",
+    "protected_literals": [
+      "scene.json",
+      "8K",
+      "2:3",
+      "DEMO_001"
+    ]
+  },
+  "semantic_review_required": false
+}

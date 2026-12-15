@@ -1,0 +1,84 @@
+{
+  "sku": "DEMO_001",
+  "run": "run_001",
+  "model": "gemini-nano-banana-3",
+  "reasoning_effort": null,
+  "image_tool": "gemini_api",
+  "raster_model": "gemini-nano-banana-3",
+  "source_descriptions": [
+    {
+      "source": "original_001.jpeg",
+      "source_json": "sys/run_001/json/original_001.json"
+    },
+    {
+      "source": "original_002.jpeg",
+      "source_json": "sys/run_001/json/original_002.json"
+    },
+    {
+      "source": "original_003.jpeg",
+      "source_json": "sys/run_001/json/original_003.json"
+    },
+    {
+      "source": "original_004.jpeg",
+      "source_json": "sys/run_001/json/original_004.json"
+    },
+    {
+      "source": "original_005.jpeg",
+      "source_json": "sys/run_001/json/original_005.json"
+    }
+  ],
+  "items": [
+    {
+      "id": "scene_001",
+      "type": "scene",
+      "scene_case_id": "case_001",
+      "source": "original_001.jpeg",
+      "source_json": "sys/run_001/json/original_001.json",
+      "status": "approved",
+      "selected": "img/run_001/scene_001_v00.png",
+      "attempts": [
+        {
+          "version": 0,
+          "image": "img/run_001/scene_001_v00.png",
+          "sha256": "9230bfe2831cbafab676297ca877cdb0637256b4c8a9bbddf08fd4359310bd8d",
+          "width": 6656,
+          "height": 9984,
+          "prompt": "sys/run_001/prompts/scene_001_v00.txt",
+          "audit": "sys/run_001/audit/scene_001_v00.json",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "id": "scene_002",
+      "type": "scene",
+      "scene_case_id": "case_002",
+      "source": "original_002.jpeg",
+      "source_json": "sys/run_001/json/original_002.json",
+      "status": "approved",
+      "selected": "img/run_001/scene_002_v01.png",
+      "attempts": [
+        {
+          "version": 0,
+          "image": "img/run_001/scene_002_v00.png",
+          "sha256": "0fb01c134c925221b9ae20464e87062b2d076a4fdd8913765eadc1101fcf3012",
+          "width": 6656,
+          "height": 9984,
+          "prompt": "sys/run_001/prompts/scene_002_v00.txt",
+          "audit": "sys/run_001/audit/scene_002_v00.json",
+          "status": "rejected"
+        },
+        {
+          "version": 1,
+          "image": "img/run_001/scene_002_v01.png",
+          "sha256": "7a3be6b49a0937d9233c426a6e6c10818e18a2b1e40a47e6524bbb5776636940",
+          "width": 6656,
+          "height": 9984,
+          "prompt": "sys/run_001/prompts/scene_002_v01.txt",
+          "audit": "sys/run_001/audit/scene_002_v01.json",
+          "status": "approved"
+        }
+      ]
+    }
+  ]
+}

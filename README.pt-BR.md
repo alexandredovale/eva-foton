@@ -2,9 +2,22 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129444.svg)](https://doi.org/10.5281/zenodo.25129444)
 
-**Versão:** 2.0.0. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 2.0.1. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
-EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. O pacote não contém marca ou modelo fixo de produto, fotografias de clientes ou credenciais incorporadas.
+EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
+
+**Veja o fluxo antes de instalar: fotografias originais, cenários personalizados e uma correção documentada.**
+
+<table>
+  <tr><th>Fotografia original</th><th>Cenário 001 / v00</th><th>Cenário 002 / v01</th></tr>
+  <tr>
+    <td width="25%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/original_001.jpeg" alt="Uma das cinco fotografias originais fornecidas" width="180"></a></td>
+    <td width="37%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_001_v00.jpg" alt="Cenário personalizado selecionado sobre uma base arquitetônica de pedra" width="265"></a></td>
+    <td width="38%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_002_v01.jpg" alt="Cenário personalizado selecionado sobre um suporte de mesa após corrigir a posição do cabo" width="265"></a></td>
+  </tr>
+</table>
+
+Cinco originais. Dois cenários selecionados. Três tentativas registradas, incluindo uma versão rejeitada e sua correção. JPEGs de exibição: **6656 × 9984 pixels**. O briefing também solicita restauração cosmética do revestimento desgastado. [Leia o caso completo e examine as evidências](docs/showcase/case-001/README.pt-BR.md), incluindo o resultado rejeitado, todos os prompts e auditorias, os arquivos medidos e as limitações. Este caso isolado não representa uma taxa geral de sucesso.
 
 ## Operação standard automática
 
@@ -21,6 +34,18 @@ $eva-foton studio --api --res 4K --ratio 3:2
 ```
 
 `--api` seleciona e autoriza a API Gemini configurada para aquela solicitação; não são necessárias uma frase adicional de autorização nem a execução manual de comandos. Funciona no standard e em todos os modos Advanced, incluindo as estratégias auto/custom. Os padrões iniciais de entrega são 4K e 3:2; solicitações explícitas e configurações do gerador têm prioridade. A resolução solicitada é verificada nos bytes reais da saída.
+
+## Escolha do modelo de imagens Gemini
+
+`--api` usa **`--nano3`** automaticamente. Escolha `--nano2.1`, outro atalho do catálogo editável ou `--model ID_OFICIAL` quando necessário:
+
+```text
+$eva-foton studio --api --nano3 --res 8K --ratio 2:3
+$eva-foton studio --api --nano2.1 --res 4K --ratio 2:3
+$eva-foton studio --api --model gemini-3-pro-image --res 4K
+```
+
+O modelo fica fixo durante o lote. Combinações conhecidas como incompatíveis são recusadas, sem troca de modelo nem redução de resolução. O [catálogo editável e o guia de modelos](references/gemini-model-selection.md) explicam os IDs oficiais, as classes aceitas e como acrescentar modelos futuros compatíveis sem editar Python. As opções de modelo exigem `--api` e funcionam no standard e em todos os modos Advanced.
 
 ## Execução Advanced
 
@@ -57,9 +82,9 @@ Preserve contagens por conjunto e por instância visível, geometria, articulaç
 
 Toda saída exige inspeção visual. A v00 permite até três correções, v01-v03, com histórico completo. Reservas e erros consomem tentativas. JSON válido, uma indicação de alta resolução, hashes correspondentes ou uma prévia convincente não comprovam isoladamente a fidelidade do produto.
 
-## Observação de cenário white label
+## Caso white label documentado
 
-Um objeto auditado foi inserido em um cenário orientado por JSON, com interação humana e linguagem fotográfica UGC. Seu relatório de execução registra uma saída aprovada em v00, na classe 4K e proporção 2:3; as dimensões do PNG foram verificadas de forma independente como 3328 x 4992 pixels. Esse é um resultado observado naquele caso, não uma taxa geral de sucesso. A comparação com as fontes não foi repetida durante a revisão da documentação. Consulte [cenários e UGC](references/scene-modes.md). O registro público não inclui categoria, marca, modelo, caminho identificável ou data de execução do produto.
+A [demonstração da versão 2.0.1](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, três resultados JPEG e uma edição normalizada de todos os artefatos textuais do lote. O manifesto final seleciona `scene_001_v00` e `scene_002_v01`; `scene_002_v00` foi rejeitada pelo posicionamento do cabo. Os hashes e as dimensões dos PNGs nativos foram verificados localmente; os PNGs pesados ficam fora da distribuição. A documentação distingue o modelo do agente informado pelo usuário, o modelo raster registrado, a restauração solicitada, os JPEGs derivados e os julgamentos históricos das auditorias. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
 
 ## Pacote e verificação
 
@@ -72,6 +97,7 @@ Um objeto auditado foi inserido em um cenário orientado por JSON, com interaç�
 - `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: integração opcional com a API Gemini e configuração pessoal protegida.
 - `scripts/audit_regions.py`, `scripts/benchmark.py`: comparação opcional de regiões com Pillow e verificações de sete casos sintéticos. Sem instalação automática de dependências, OCR ou C2PA.
 - `examples/`: modelos de solicitações Advanced em inglês. Seus campos criativos nulos são intencionalmente editáveis.
+- [Demonstração documentada](docs/showcase/case-001/README.pt-BR.md): JPEGs autorizados de originais/resultados, registros completos normalizados, verificações de arquivos e histórico de correção; documentação, não um lote retomável.
 
 As verificações de regressão dos mantenedores são executadas localmente com diretórios isolados, chamadas simuladas e nenhuma credencial pessoal ou API externa; seu diretório de testes é excluído da versão publicada. O benchmark do comparador sintético disponível ao usuário não mede desempenho em fotografias reais. A referência de avaliação descreve casos com fotos reais, auditorias repetidas sem identificação da condição de geração, cobertura, falsos positivos e negativos e concordância.
 

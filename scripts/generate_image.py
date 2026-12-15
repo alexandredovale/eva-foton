@@ -20,7 +20,7 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import configuration as config
 from inspect_files import confined, png_dimensions
-from evidence import read_json, stable_bytes, validate_evidence
+from evidence import audit_complete, audit_ready, read_json, stable_bytes, validate_evidence
 from request_contract import validate_contract
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -69,6 +69,9 @@ def resolve_job(root: Path, request_path: Path) -> dict:
     if not sku.is_dir():
         raise ValueError('Invalid SKU.')
     run, item, version = request["run"], request["item_id"], request["version"]
+    owner = request.get("owner")
+    if not isinstance(owner, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", owner):
+        raise ValueError('Provide the owner/session ID of the SKU orchestration lock.')
     if not isinstance(run, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", run):
         raise ValueError('Invalid RUN.')
     if not isinstance(item, str) or not re.fullmatch(r"(?:studio|scene|ugc|lifestyle)_[0-9]{3,}", item):
@@ -129,10 +132,13 @@ def resolve_job(root: Path, request_path: Path) -> dict:
     ratio = request.get("aspect_ratio", delivery["aspect_ratio"])
     if execution and (resolution != delivery["resolution"] or ratio != delivery["aspect_ratio"]):
         raise ValueError("Raster parameters conflict with the execution contract.")
+    if request.get('model', execution['generation_model']) != execution['generation_model']:
+        raise ValueError('Raster model conflicts with the resolved execution contract.')
     width, height = config.dimensions(resolution, ratio)
     tag = item + "_v" + f"{version:02d}"
     return {
-        "sku": sku, "support": support, "run": run, "item_id": item, "mode": mode,
+        "sku": sku, "support": support, "run": run, "owner": owner,
+        "item_id": item, "mode": mode,
         "execution": execution, "execution_sha256": execution_hash,
         "extra_hashes": extra_hashes, "scene_case_id": request.get("scene_case_id"),
         "version": version, "tag": tag, "prompt": prompt, "prompt_file": prompt_file,
@@ -145,7 +151,98 @@ def resolve_job(root: Path, request_path: Path) -> dict:
     }
 
 
+def verify_ownership(job: dict) -> None:
+    'The adapter borrows orchestration ownership; it never creates or releases it.'
+    path = confined(job["sku"], job["sku"] / "sys" / "eva-foton.skill.lock")
+    data = stable_bytes(path)
+    owner = json.loads(data.decode("utf-8-sig"))
+    if (not isinstance(owner, dict) or owner.get("owner") != job["owner"] or
+            owner.get("run") != job["run"]):
+        raise ValueError('The SKU orchestration lock belongs to another owner or run.')
+    digest = hashlib.sha256(data).hexdigest()
+    if job.get("ownership_sha256", digest) != digest:
+        raise ValueError('SKU ownership changed during generation preparation.')
+    job["ownership_sha256"] = digest
+
+
+def verify_prior_audits(job: dict, manifest: dict) -> tuple[set[int], bool]:
+    'Reconcile every existing output in this run before spending another attempt.'
+    support, sku = job["support"], job["sku"]
+    known = {entry["id"]: entry for entry in manifest["items"]}
+    versions = {identifier: set() for identifier in known}
+    records, files = {}, {}
+    pattern = re.compile(r"((?:studio|scene|ugc|lifestyle)_[0-9]{3,})_v([0-9]{2})\.(png|json)")
+    for folder in (job["output"].parent, support / 'attempts', support / 'audit'):
+        if not folder.is_dir():
+            continue
+        config.no_links(folder)
+        for path in folder.iterdir():
+            match = pattern.fullmatch(path.name)
+            if not match:
+                continue
+            identifier, version = match[1], int(match[2])
+            if identifier not in known or version > 3:
+                raise ValueError('Unplanned item or version in run history; reconcile it first.')
+            versions[identifier].add(version)
+            files[path] = hashlib.sha256(stable_bytes(confined(sku, path))).hexdigest()
+            if folder == support / 'attempts':
+                records[(identifier, version)] = read_json(path)
+    for identifier, item in known.items():
+        attempts = item.get("attempts", [])
+        if not isinstance(attempts, list):
+            raise ValueError('Invalid manifest attempt history.')
+        listed = {}
+        for attempt in attempts:
+            version = attempt.get("version")
+            if type(version) is not int or not 0 <= version <= 3 or version in listed:
+                raise ValueError('Invalid or duplicate attempt version.')
+            listed[version] = attempt
+            versions[identifier].add(version)
+        for version in versions[identifier]:
+            tag = identifier + '_v' + f'{version:02d}'
+            metadata = records.get((identifier, version), {})
+            entry = listed.get(version, {})
+            for record in (metadata, entry):
+                if record.get('status') == 'reserved' or record.get('outcome_unknown'):
+                    raise ValueError('Reconcile the pending attempt before another generation.')
+            image = job["output"].parent / (tag + '.png')
+            audit_path = support / 'audit' / (tag + '.json')
+            if not image.exists():
+                if (metadata.get('image') or entry.get('image') or audit_path.exists() or
+                        not (metadata or entry) or
+                        any(record and record.get('status') != 'error' for record in (metadata, entry))):
+                    raise ValueError('Missing generated image or unresolved attempt history.')
+                continue
+            image = confined(sku, image)
+            digest = files[image]
+            relative = image.relative_to(sku).as_posix()
+            if not metadata and not entry:
+                raise ValueError('Reconcile the output with its attempt record first.')
+            for record in (metadata, entry):
+                if record and (record.get('image') != relative or record.get('sha256') != digest):
+                    raise ValueError('Generated image differs from its recorded attempt.')
+            audit = read_json(confined(sku, audit_path))
+            descriptor = read_json(confined(sku, item['source_json']))
+            required = {criterion['id'] for criterion in descriptor['critical_features']}
+            if (audit.get('image') != relative or audit.get('sha256') != digest or
+                    audit.get('status') not in {'approved', 'rejected', 'rejected_at_limit'} or
+                    not audit_complete(audit, required)):
+                raise ValueError('Complete both visual audit passes for every existing image first.')
+            if audit['status'] == 'approved':
+                if (not audit_ready(audit, required) or item.get('selected') != relative or
+                        entry.get('status') != 'approved' or metadata.get('status') == 'rejected_resolution'):
+                    raise ValueError('Reconcile approved audit, delivery, and manifest selection first.')
+            elif item.get('selected') == relative or entry.get('status') == 'approved':
+                raise ValueError('Rejected audit conflicts with the manifest selection.')
+    job['evidence_hashes'].update({path.relative_to(sku).as_posix(): digest
+                                   for path, digest in files.items()})
+    return versions[job['item_id']], any(versions.values())
+
+
 def verify_history(job: dict, model: str) -> None:
+    verify_ownership(job)
+    if model != job['execution']['generation_model']:
+        raise ValueError('Generation must use the resolved execution model.')
     support, item = job["support"], job["item_id"]
     progress_path = confined(job["sku"], support / "progress.json")
     progress_data = stable_bytes(progress_path)
@@ -186,6 +283,8 @@ def verify_history(job: dict, model: str) -> None:
         if source.parent != job["sku"] or hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
             raise ValueError('Original source changed since inventory.')
         job["input_hashes"][entry["source"]] = entry["sha256"]
+    # Also recheck originals not attached to this particular raster operation.
+    job['evidence_hashes'].update(job['input_hashes'])
     originals = {entry["source"] for entry in inventory["photos"]}
     if not any(path.relative_to(job["sku"]).as_posix() in originals for path in job["refs"]):
         raise ValueError('Include at least one inventoried original photograph in the references.')
@@ -202,34 +301,36 @@ def verify_history(job: dict, model: str) -> None:
                 {entry.get("scene_case_id") for entry in planned} != expected_ids or
                 matches[0].get("scene_case_id") != job["scene_case_id"]):
             raise ValueError("Raster items must match the requested autonomous scene plan exactly.")
-    attempts = matches[0].get("attempts", [])
-    versions = {entry["version"] for entry in attempts}
-    pattern = re.compile(re.escape(item) + r"_v([0-9]{2})\.(png|json)")
-    for folder in (job["output"].parent, support / 'attempts', support / 'audit'):
-        if folder.is_dir():
-            config.no_links(folder)
-            for path in folder.iterdir():
-                match = pattern.fullmatch(path.name)
-                if match:
-                    versions.add(int(match[1]))
-                    if folder == support / 'attempts' and path.suffix == ".json":
-                        attempt_path = confined(job["sku"], path)
-                        attempt = json.loads(attempt_path.read_text(encoding="utf-8-sig"))
-                        if attempt.get("status") == "reserved" or attempt.get("outcome_unknown"):
-                            raise ValueError('Reconcile the pending attempt before starting another version.')
+    versions, has_history = verify_prior_audits(job, manifest)
     if versions != set(range(job["version"])):
         raise ValueError('Version does not match cumulative history; reconcile reservations and files.')
     frozen = {"resolution": job["resolution"], "aspect_ratio": job["aspect_ratio"], "model": model,
               "generation_backend": job["execution"]["generation_backend"],
               "execution_sha256": job["execution_sha256"],
-              "direction_input_hashes": job["extra_hashes"]}
+              "direction_input_hashes": job["extra_hashes"],
+              "source_hashes": job["input_hashes"],
+              "evidence_document_hashes": {
+                  path: digest for path, digest in evidence_result["document_hashes"].items()
+                  if path != (support / 'manifest.json').relative_to(job['sku']).as_posix()},
+              "description_audit_sha256": hashlib.sha256(audit_data).hexdigest(),
+              "planned_items": [{key: entry.get(key) for key in
+                                 ('id', 'type', 'source', 'source_json', 'scene_case_id')}
+                                for entry in manifest['items']]}
     path = support / "image_settings.json"
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8-sig"))
         if any(previous.get(key) != value for key, value in frozen.items()):
-            raise ValueError('Resume must preserve the run model, resolution, and aspect ratio.')
+            raise ValueError('Resume must preserve frozen settings, original sources, evidence, and planned items.')
     else:
+        if has_history:
+            raise ValueError('Existing attempts require their original frozen evidence baseline; do not recreate it.')
         config.atomic_json(path, frozen)
+    job['evidence_hashes'][path.relative_to(job['sku']).as_posix()] = hashlib.sha256(stable_bytes(path)).hexdigest()
+
+
+def save_attempt(job: dict, info: dict) -> None:
+    verify_ownership(job)
+    config.atomic_json(job['metadata'], info)
 
 
 def image_part(result: dict) -> dict:
@@ -246,15 +347,21 @@ def image_part(result: dict) -> dict:
 def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> dict:
     # Resolve backend intent before reading configuration or decrypting a credential.
     job = resolve_job(root, request_path)
+    verify_ownership(job)
     public, _ = config.load(directory, credentials=False)
+    model = job['execution']['generation_model']
     key = None
     lock = job["sku"] / "sys" / "raster-api.lock"
     config.no_links(lock)
-    with lock.open("x", encoding="ascii") as stream:
-        stream.write(json.dumps({"pid": os.getpid(), "run": job["run"]}))
+    lock_data = json.dumps({"pid": os.getpid(), "run": job["run"], "owner": job['owner']}).encode('ascii')
+    with lock.open("xb") as stream:
+        stream.write(lock_data)
+        stream.flush()
+        os.fsync(stream.fileno())
+        lock_identity = os.fstat(stream.fileno())
     info, reserved = {}, False
     try:
-        verify_history(job, public["model"])
+        verify_history(job, model)
         if job["output"].exists() or job["metadata"].exists():
             raise ValueError('Attempt already exists; resending is not allowed.')
         # Read references consistently before reservation and invocation.
@@ -277,13 +384,14 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
         authenticated_settings, key = config.load(directory)
         if authenticated_settings != public:
             raise ValueError("API configuration changed during preparation; no call was reserved.")
+        verify_ownership(job)
         payload = {
-            "model": public["model"],
+            "model": model,
             "input": [{"type": "text", "text": job["prompt"]}] + payload_images,
             "response_format": {"type": "image", "mime_type": "image/png", "image_size": job["resolution"], "aspect_ratio": job["aspect_ratio"]},
         }
         info = {
-            "provider": "gemini", "model": public["model"], "version": job["version"],
+            "provider": "gemini", "model": model, "version": job["version"],
             "generation_backend": job["execution"]["generation_backend"],
             "item_id": job["item_id"], "resolution": job["resolution"], "aspect_ratio": job["aspect_ratio"],
             "minimum_width": job["minimum_width"], "minimum_height": job["minimum_height"],
@@ -307,6 +415,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             stream.flush()
             os.fsync(stream.fileno())
         reserved = True
+        verify_ownership(job)
         deadline = time.monotonic() + public["timeout_seconds"]
         result = call(key, payload, public["timeout_seconds"])
         while True:
@@ -314,7 +423,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
                 if not re.fullmatch(r"[A-Za-z0-9_-]+", result["id"]):
                     raise ValueError('API returned an invalid identifier.')
                 info["interaction_id"] = result["id"]
-                config.atomic_json(job["metadata"], info)
+                save_attempt(job, info)
             status = result.get("status")
             if status not in {"in_progress", "requires_action"}:
                 break
@@ -324,7 +433,9 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             if time.monotonic() >= deadline:
                 raise ValueError('Timeout reached; reconcile the saved ID without a new POST.')
             remaining = max(1, int(deadline - time.monotonic()))
+            verify_ownership(job)
             result = call(key, None, remaining, info["interaction_id"])
+        verify_ownership(job)
         part = image_part(result)
         data = base64.b64decode(part["data"], validate=True)
         if not data.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -350,17 +461,23 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             "status": "generated_requires_visual_audit" if meets else "rejected_resolution",
             "completed_at": datetime.now(timezone.utc).isoformat(),
         })
-        config.atomic_json(job["metadata"], info)
+        save_attempt(job, info)
         return info
     except Exception:
         if reserved:
             # HTTP bodies, provider text, and arbitrary exceptions may contain secrets.
             info.update(status="error", error='Attempt consumed. Check authentication, quota, files, and operation ID; do not retry automatically.', outcome_unknown=True)
-            config.atomic_json(job["metadata"], info)
+            # If ownership was lost, leave the exclusive reservation untouched.
+            # It remains pending and must be reconciled rather than resent.
+            save_attempt(job, info)
         raise ValueError('Generation interrupted. Check configuration, history, lock, paths, and metadata; no retry was made.') from None
     finally:
         key = None
-        lock.unlink(missing_ok=True)
+        # Never remove a lock replaced by a different executor.
+        if lock.exists():
+            current = lock.stat()
+            if (current.st_dev, current.st_ino) == (lock_identity.st_dev, lock_identity.st_ino) and stable_bytes(lock) == lock_data:
+                lock.unlink()
 
 
 def main() -> int:

@@ -1,0 +1,92 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_004",
+  "original_file": {
+    "name": "original_004.jpeg",
+    "relative_path": "original_004.jpeg",
+    "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+    "width": 576,
+    "height": 1280
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Front view held by the headband with boom microphone rotated slightly upward",
+    "product_state": "Assembled, boom microphone raised slightly",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Earpad and headband PU trim show peeling in original"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Front-facing view of both earcups",
+    "operator_side": "Left earcup (viewer's right) hosts boom mic and cable",
+    "control_position": null,
+    "sources": [
+      "original_004.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [
+    {
+      "id": "left_earcup",
+      "description": "Left earcup with inner cushion, red outer accent, articulated boom mic, and braided cable"
+    },
+    {
+      "id": "right_earcup",
+      "description": "Right earcup with inner cushion and red outer accent"
+    },
+    {
+      "id": "headband",
+      "description": "Headband with metallic sliders on both sides"
+    }
+  ],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2,
+      "fully_visible": 2,
+      "partly_visible": 0,
+      "confirmed_hidden": 0
+    }
+  ],
+  "inscriptions_and_symbols": [],
+  "surfaces_and_textures": [
+    {
+      "surface": "earpad_cushions",
+      "finish": "Dark-grey/black oval cushions"
+    }
+  ],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "headset_form_factor",
+    "earcup_crimson_v_chevron",
+    "boom_microphone_left",
+    "braided_cable_black_red",
+    "ribbed_headband_and_sliders"
+  ],
+  "referenced_global_attributes": [
+    "headset_form_factor",
+    "earcup_crimson_v_chevron",
+    "boom_microphone_left",
+    "braided_cable_black_red",
+    "ribbed_headband_and_sliders"
+  ],
+  "critical_features": [
+    {
+      "id": "crit_004_boom_mic",
+      "global_attribute_id": "boom_microphone_left",
+      "scope": "boom_mic",
+      "sources": [
+        "original_004.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "rejection_condition": "Missing or non-articulated boom microphone"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Outer white W logo is not visible in this front-facing angle"
+  ]
+}

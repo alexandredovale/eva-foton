@@ -26,6 +26,8 @@ The agent prepares the evidence, resolved contract, and operation files and runs
 
 ## Delivery
 
+The automatic model with `--api` is `--nano3` (`gemini-nano-banana-3`). Select `--nano2.1`, another editable catalog flag, or `--model OFFICIAL_MODEL_ID` to choose explicitly, in any profile/mode. See [model selection](gemini-model-selection.md). Known restrictions are enforced before reservation; Nano Banana 2.1 does not accept 8K in this adapter. Future IDs are accepted syntactically without assuming provider access or compatibility. The run's `generation_model` controls the payload and frozen model; personal credential settings never override it. No automatic model fallback is performed.
+
 The adapter uses the configured official Gemini model/endpoint and account quota. Built-in classes are `1K`, `2K`, `4K`, `8K`; ratios are `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. See the complete 20-pair table in [HOW_TO_USE.md](../HOW_TO_USE.md#4-all-delivery-combinations-supported-by-this-adapter). These are adapter capabilities; do not assert a broader provider capability list without verifying it before a separate integration change.
 
 Explicit run parameters override defaults. Resolution in prompt prose alone does not configure the API; use structured `resolution` and `aspect_ratio` matching the resolved execution contract. Settings freeze after the first attempt. Measure actual output bytes; do not apply a local upscale or claim provider-native synthesis merely because a class was requested.
@@ -36,10 +38,13 @@ Prepare inventory, all source descriptions, global truth, description audit, Eng
 
 Save a raster operation request in `SKU/sys/RUN/requests/studio_001_v00.json`; its paths are relative to the authorized parent root:
 
+The agent first holds `sys/eva-foton.skill.lock` with matching `owner`, `run`, and `time` fields. Copy its owner/session ID into the operation's `owner` below. This is internal orchestration metadata; the user does not need to provide an extra parameter. The adapter verifies ownership before reading personal configuration and before reservation/call, keeps the orchestration lock untouched, and releases only its own raster lock.
+
 ```json
 {
   "sku_dir": "SKU",
   "run": "RUN",
+  "owner": "SESSION_ID",
   "item_id": "studio_001",
   "version": 0,
   "execution_request": "SKU/sys/RUN/execution_request.json",
@@ -63,3 +68,5 @@ Under an exclusive per-SKU raster lock the adapter validates history/evidence, r
 Received PNG bytes are saved exclusively to `img/RUN/ITEM_vNN.png`; another returned format is preserved in support without relabeling it PNG. Metadata includes measured dimensions/hash, actual parameters and reference hashes, prompt/request/global/contract/payload hashes, evidence validation, times, and operation ID when available. Seed is unsupported and rejected; it is recorded as null, never claimed as used. Traceability does not guarantee exact reproduction.
 
 The result is `generated_requires_visual_audit` or a delivery rejection, never visual approval. Open the image, perform both audit passes, and update audit/manifest atomically. Errors preserve and consume their reservation; uncertain outcomes require operation/file reconciliation before proceeding. No automatic retries or v04 are permitted. Follow [output contract](output-contract.md) for ownership, resume, delivery, and full-resolution graphic/text inspection.
+
+Before another call, every existing output in the run must have a completed audit at `audit/ITEM_vNN.json`, bound to its SKU-relative `image` path and measured `sha256`. A rejected audit permits a correction; an approved audit must agree with the manifest selection and prevents regeneration. Unknown outcomes or an unaudited output in another item also block calls. Frozen settings additionally preserve the initial source hashes, evidence documents, description-audit hash, and planned item links; never recreate this baseline over existing attempts.

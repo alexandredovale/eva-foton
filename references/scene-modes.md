@@ -42,4 +42,6 @@ Use local region comparisons only when their comparability conditions actually h
 
 ## White-label observed result
 
+For a complete distributable example, see [Case 001](../docs/showcase/case-001/README.md), added in 2.0.1: five original photographs, two custom scenes at measured 6656 × 9984 pixels, three recorded attempts, and one rejected cable-placement version followed by a selected correction. The JPEGs and all normalized text records are included. The brief explicitly requests cosmetic restoration; this is not a default permission for other products. The older observation below is a separate execution and does not describe Case 001.
+
 An audited object was inserted into a JSON-directed scene with human interaction and UGC photographic language. The execution report records five original photographic references and one result approved at v00, with `audit_ready=true`, class 4K, and ratio 2:3. The PNG dimensions were checked as **3328 x 4992 pixels**. Approval is reported from that execution; the full source audit was not repeated in the documentation review. This case demonstrates a possibility, not a general success rate. Public documentation includes no product category, brand, model, identifying path, or execution date.

@@ -1,0 +1,19 @@
+{
+  "sku_dir": "DEMO_001",
+  "run": "run_001",
+  "owner": "public_snapshot_owner",
+  "item_id": "scene_002",
+  "scene_case_id": "case_002",
+  "version": 1,
+  "execution_request": "DEMO_001/sys/run_001/execution_request.json",
+  "prompt_file": "DEMO_001/sys/run_001/prompts/scene_002_v01.txt",
+  "references": [
+    "DEMO_001/original_001.jpeg",
+    "DEMO_001/original_002.jpeg",
+    "DEMO_001/original_003.jpeg",
+    "DEMO_001/original_004.jpeg",
+    "DEMO_001/original_005.jpeg"
+  ],
+  "resolution": "8K",
+  "aspect_ratio": "2:3"
+}

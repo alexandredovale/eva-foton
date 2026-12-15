@@ -18,6 +18,7 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 | `profile` | `standard` or `advanced`. |
 | `mode` | `studio`, `scene`, `ugc`, or `lifestyle`. |
 | `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`. Derived at intake, overriding any saved configuration value. |
+| `generation_model` | Full Gemini API model ID when using `gemini_api`; default `gemini-nano-banana-3`. Null for native. Set through one catalog flag (`--nano3`, `--nano2.1`, etc.), `--model`, or execution JSON; explicit options override JSON. |
 | `delivery.resolution` | `1K`, `2K`, `4K`, or `8K`. |
 | `delivery.aspect_ratio` | `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`. |
 | `direction.scene.type`, `description` | Optional English scene direction. Not product truth. |
@@ -36,6 +37,8 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 Unknown fields and invalid types are refused. Null optional direction fields add no explicit instruction. Defaults are 4K/3:2; existing configured generator preferences are resolved by the agent and passed explicitly when different. JSON configuration overrides defaults; explicit options override JSON. Ambiguous contradictions involving prose remain pending rather than being silently overridden. Never use a scene's embedded delivery suggestions as an automatic settings override.
 
 ## Multilingual processing
+
+For model selection and future aliases read [Gemini model selection](gemini-model-selection.md). Model choice does not imply Advanced or authorize an API call without current `--api`. Known delivery restrictions are checked locally. The resolved full model ID, rather than an alias whose meaning can later change, is sent and frozen for the run.
 
 1. Capture the exact original request and identify its language in `user_input.original_text` and `original_language`.
 2. Prepare `user_input.english_text` for the operational layer. Translate instructions only; preserve identifiers, paths, filenames, exact quantities/units, negation, camera relationships, and quoted literals. This is an agent responsibility, not an automatic Python translation feature.

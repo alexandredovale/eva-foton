@@ -11,7 +11,7 @@ import re
 import secrets
 
 NAME = "eva-foton"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 MODEL = "gemini-nano-banana-3"
 SIZES = {
     "1:1": ((1024, 1024), (2048, 2048), (4096, 4096), (8192, 8192)),
@@ -21,6 +21,53 @@ SIZES = {
     "9:16": ((756, 1344), (1530, 2720), (3060, 5440), (6120, 10880)),
 }
 RESOLUTIONS = ("1K", "2K", "4K", "8K")
+
+
+def valid_model(model: str) -> str:
+    'Only a model identifier, never a URL, endpoint, path, or credential.'
+    if not isinstance(model, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", model):
+        raise ValueError('Invalid Gemini model identifier.')
+    return model
+
+
+def model_catalog() -> dict:
+    'Public editable aliases/capabilities; no account access or model calls.'
+    path = Path(__file__).resolve().parents[1] / 'references' / 'gemini-models.json'
+    no_links(path)
+    data = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data['schema_version'] != 1:
+        raise ValueError('Unsupported public model catalog.')
+    models = data.get('models')
+    if not isinstance(models, dict) or not models:
+        raise ValueError('Missing public Gemini model catalog.')
+    for alias, entry in models.items():
+        if (not re.fullmatch(r'nano[a-z0-9][a-z0-9.-]{0,31}', alias) or
+                not isinstance(entry, dict)):
+            raise ValueError('Invalid Nano Banana alias.')
+        valid_model(entry.get('model'))
+        resolutions = entry.get('resolutions')
+        if (not isinstance(resolutions, list) or not resolutions or
+                any(not isinstance(value, str) or value not in RESOLUTIONS for value in resolutions) or
+                len(resolutions) != len(set(resolutions))):
+            raise ValueError('Invalid model resolution capabilities.')
+    if models.get('nano3', {}).get('model') != MODEL:
+        raise ValueError('The default nano3 alias must preserve the default model.')
+    return models
+
+
+def resolve_model(value: str | None) -> str:
+    if value is None:
+        return MODEL
+    valid_model(value)
+    return model_catalog().get(value, {}).get('model', value)
+
+
+def validate_model_delivery(model: str, resolution: str, ratio: str) -> None:
+    valid_model(model)
+    dimensions(resolution, ratio)
+    for entry in model_catalog().values():
+        if entry['model'] == model and resolution not in entry['resolutions']:
+            raise ValueError('Requested resolution is unsupported by the selected Gemini model.')
 
 
 def config_directory() -> Path:
@@ -112,8 +159,9 @@ def load(directory: Path, credentials: bool = True) -> tuple[dict, str | None]:
     if os.name != "nt" and path.stat().st_mode & 0o077:
         raise ValueError('Restrict settings.json to its owner before using the API.')
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("schema") != 1 or data.get("provider") != "gemini" or data.get("model") != MODEL:
-        raise ValueError('Unsupported provider or model configuration.')
+    if data.get("schema") != 1 or data.get("provider") != "gemini":
+        raise ValueError('Unsupported provider configuration.')
+    valid_model(data.get('model'))
     dimensions(data.get("resolution"), data.get("aspect_ratio"))
     timeout = data.get("timeout_seconds", 600)
     if type(timeout) is not int or not 300 <= timeout <= 1800:

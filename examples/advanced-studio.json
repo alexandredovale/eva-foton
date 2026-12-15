@@ -3,6 +3,7 @@
   "profile": "advanced",
   "mode": "studio",
   "generation_backend": "native",
+  "generation_model": null,
   "delivery": {
     "resolution": "4K",
     "aspect_ratio": "3:2"

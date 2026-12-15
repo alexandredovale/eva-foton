@@ -1,0 +1,209 @@
+{
+  "evidence_conformant": true,
+  "evidence_errors": [],
+  "sources": [
+    {
+      "id": "original_001",
+      "width": 576,
+      "height": 1280,
+      "bytes": 26154,
+      "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+      "hash_matches_inventory": true,
+      "exif_tags": [],
+      "comment_present": false
+    },
+    {
+      "id": "original_002",
+      "width": 576,
+      "height": 1280,
+      "bytes": 35563,
+      "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+      "hash_matches_inventory": true,
+      "exif_tags": [],
+      "comment_present": false
+    },
+    {
+      "id": "original_003",
+      "width": 576,
+      "height": 1280,
+      "bytes": 36138,
+      "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+      "hash_matches_inventory": true,
+      "exif_tags": [],
+      "comment_present": false
+    },
+    {
+      "id": "original_004",
+      "width": 576,
+      "height": 1280,
+      "bytes": 32900,
+      "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+      "hash_matches_inventory": true,
+      "exif_tags": [],
+      "comment_present": false
+    },
+    {
+      "id": "original_005",
+      "width": 1280,
+      "height": 576,
+      "bytes": 68460,
+      "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+      "hash_matches_inventory": true,
+      "exif_tags": [],
+      "comment_present": false
+    }
+  ],
+  "attempts": [
+    {
+      "id": "scene_001_v00",
+      "recorded_status": "approved",
+      "png": {
+        "sha256": "9230bfe2831cbafab676297ca877cdb0637256b4c8a9bbddf08fd4359310bd8d",
+        "bytes": 79283498,
+        "width": 6656,
+        "height": 9984,
+        "hash_matches_manifest": true,
+        "hash_matches_audit": true
+      },
+      "jpeg": {
+        "sha256": "d15bdb601bafdc4c8f8537594bd3337e52024d25e360d9fef59ba53478129d41",
+        "bytes": 4625554,
+        "width": 6656,
+        "height": 9984,
+        "exif_tags": [
+          "ResolutionUnit",
+          "ExifOffset",
+          "Software",
+          "Orientation",
+          "DateTime",
+          "XResolution",
+          "YResolution"
+        ]
+      },
+      "audit_complete": true,
+      "audit_ready": true,
+      "recorded_call_interval_seconds": 102.968,
+      "recorded_model": "gemini-nano-banana-3",
+      "recorded_native_resolution_verified": false
+    },
+    {
+      "id": "scene_002_v00",
+      "recorded_status": "rejected",
+      "png": {
+        "sha256": "0fb01c134c925221b9ae20464e87062b2d076a4fdd8913765eadc1101fcf3012",
+        "bytes": 84961159,
+        "width": 6656,
+        "height": 9984,
+        "hash_matches_manifest": true,
+        "hash_matches_audit": true
+      },
+      "jpeg": {
+        "sha256": "2004455f4850d5934b6e112c771b776ea5ba59af5cd577581b54f01ff5bf0d5e",
+        "bytes": 4866608,
+        "width": 6656,
+        "height": 9984,
+        "exif_tags": [
+          "ResolutionUnit",
+          "ExifOffset",
+          "Software",
+          "Orientation",
+          "DateTime",
+          "XResolution",
+          "YResolution"
+        ]
+      },
+      "audit_complete": true,
+      "audit_ready": false,
+      "recorded_call_interval_seconds": 82.788,
+      "recorded_model": "gemini-nano-banana-3",
+      "recorded_native_resolution_verified": false
+    },
+    {
+      "id": "scene_002_v01",
+      "recorded_status": "approved",
+      "png": {
+        "sha256": "7a3be6b49a0937d9233c426a6e6c10818e18a2b1e40a47e6524bbb5776636940",
+        "bytes": 87034199,
+        "width": 6656,
+        "height": 9984,
+        "hash_matches_manifest": true,
+        "hash_matches_audit": true
+      },
+      "jpeg": {
+        "sha256": "65e99143fe75e5fe31570478d3e84ce133641a6969f4d30be639520026d26186",
+        "bytes": 5236655,
+        "width": 6656,
+        "height": 9984,
+        "exif_tags": [
+          "ResolutionUnit",
+          "ExifOffset",
+          "Software",
+          "Orientation",
+          "DateTime",
+          "XResolution",
+          "YResolution"
+        ]
+      },
+      "audit_complete": true,
+      "audit_ready": true,
+      "recorded_call_interval_seconds": 93.928,
+      "recorded_model": "gemini-nano-banana-3",
+      "recorded_native_resolution_verified": false
+    }
+  ],
+  "omitted_png_crops": [
+    {
+      "name": "scene_001_v00_earcup_crop.png",
+      "sha256": "6f1a4799c003a9e8899ff3ce91b367ad879f67c99333d7ef832fe4a2399539ed",
+      "bytes": 13068596,
+      "width": 2996,
+      "height": 3494
+    },
+    {
+      "name": "scene_002_v00_earcup_crop.png",
+      "sha256": "14dfccbf9d020dffc3907bdaf3f4a4bad1126e93d2e538398bde4fcb65a86b86",
+      "bytes": 17336101,
+      "width": 3328,
+      "height": 3993
+    },
+    {
+      "name": "scene_002_v01_earcup_crop.png",
+      "sha256": "5b5c22a6181ffc8e889e5b8c5b891c2e8b92a802afc27396cd5166abd1425d56",
+      "bytes": 22256534,
+      "width": 3661,
+      "height": 4493
+    }
+  ],
+  "case_id": "case-001",
+  "sku": "DEMO_001",
+  "run": "run_001",
+  "snapshot_for_documentation_only": true,
+  "host_environment": {
+    "application": "Antigravity",
+    "agent_model": "Gemini 4 Hydrogen Medium",
+    "attribution": "Reported by the user; not independently identified by raster logs"
+  },
+  "image_backend": {
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "attribution": "Recorded in all three raster attempt files; not the agent model"
+  },
+  "review_scope": [
+    "Original file hashes and source-evidence documentary validation",
+    "Native PNG dimensions, chunks/CRC, and hashes versus manifest/audits",
+    "Full decode and dimensions of the supplied JPEG exports",
+    "Mandatory audit coverage using audit_complete/audit_ready",
+    "Visual overview comparison for documentation; not a repeat of every 100-percent pixel audit"
+  ],
+  "not_established": [
+    "Universal generation success rate",
+    "Provider-native synthesis at the requested size",
+    "Exact replay from prompts or hashes",
+    "Independent blinded visual certification",
+    "API cost or complete workflow duration"
+  ],
+  "png_files_in_distribution": false,
+  "jpeg_exports_copied_without_reencoding": true,
+  "published_with_release": "2.0.1",
+  "executor_release_fingerprint": null
+}

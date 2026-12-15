@@ -50,6 +50,9 @@ Options can be combined across the following groups subject to the compatibility
 | Option | Accepted value | Purpose |
 |---|---|---|
 | `--api` | No value | Select and authorize the configured Gemini API for this request, including reference uploads. Without it, use the native generator. |
+| `--nano3` | No value | Explicitly select Nano Banana 3; the automatic model when `--api` has no model override. Requires `--api`. |
+| `--nano2.1`, `--nano2`, `--nanopro` | No value | Select the corresponding Gemini image model from the editable catalog. Requires `--api`. |
+| `--model` | Official Gemini model ID or catalog alias | Select another compatible model without editing Python. Requires `--api`; mutually exclusive with shorthand flags. |
 | `--resolution`, `--res` | `1K`, `2K`, `4K`, `8K` | Delivery resolution class. |
 | `--aspect-ratio`, `--ratio` | `1:1`, `3:2`, `2:3`, `16:9`, `9:16` | Delivery aspect ratio. |
 | `--config` | Path to an English execution JSON object | Load editable parameters; explicit options override them. |
@@ -76,7 +79,7 @@ Names and aliases are English. The user may express the request itself in any la
 
 ## 4. All delivery combinations supported by this adapter
 
-All five ratios accept all four resolution classes: 20 combinations. Dimensions below are the adapter's expected pixel sizes, not a guarantee of native provider synthesis. Actual output bytes are measured and audited.
+The adapter defines 20 resolution/ratio combinations. Nano Banana 3 accepts all 20; the other bundled model aliases allow 1K/2K/4K with the five ratios, excluding 8K. Dimensions below are the adapter's expected pixel sizes, not a guarantee of native provider synthesis. Actual output bytes are measured and audited. Consult [model selection](references/gemini-model-selection.md) for editable aliases and future model IDs; known unsupported pairs are refused without automatic downgrade.
 
 | Ratio | 1K | 2K | 4K | 8K |
 |---|---|---|---|---|
@@ -228,6 +231,17 @@ $eva-foton advanced lifestyle auto --api --cases 2 --res 4K --ratio 9:16
 ```
 
 `--api` is sufficient authorization for the configured API and reference uploads for that request; no additional authorization phrase is needed. The agent prepares and runs the internal commands automatically. Remove `--api` from any example to use native generation instead, even if a key is saved. `--check` confirms saved configuration presence, not API access or successful 4K generation. Follow [Gemini API](references/gemini-api.md); both backends use the same product evidence, actual output measurements, and audits.
+
+## Gemini image-model selection
+
+```text
+$eva-foton studio --api
+$eva-foton advanced scene custom --api --nano3 --scene "scene.json" --res 8K --ratio 2:3
+$eva-foton advanced scene custom --api --nano2.1 --scene "scene.json" --res 4K --ratio 2:3
+$eva-foton studio --api --model gemini-3-pro-image --res 4K
+```
+
+With `--api`, automatic selection is `--nano3`. Execution JSON can set `generation_model`; one explicit model option overrides it. Without `--api`, a saved model is cleared to null and explicit model flags are refused. Model choice does not select Advanced. The public `references/gemini-models.json` defines shorthand flags and known resolutions; `--model` accepts direct current/future IDs without a Python allowlist. The selected full ID is sent, recorded, and frozen. Unknown IDs are not a compatibility or account-access guarantee; failures never switch models. Keep the same model/contract on resume. Full details and official sources: [Gemini model selection](references/gemini-model-selection.md).
 
 ## 12. Resume, auditing, and delivery
 

@@ -16,6 +16,121 @@ Record the functional front, operator side, and control position when confirmed.
 
 ## Individual plus global reconciliation
 
+Use the extraction and review prompts below before approving descriptions. Their purpose is precise, testable evidence, not a longer catalog description. Keep the existing individual/global schemas and do not add guessed product facts to fill fields.
+
+### Source extraction prompt
+
+Fill the source identity, measured metadata, actual attachment roles, and requested target view before using this prompt. Supply the original image itself, not only a filename or an earlier description. Run the first inspection separately for every original before reconciling views.
+
+```text
+TASK
+Inspect original photograph {PHOTO_ID}, {SOURCE}, for product {SKU}.
+Attachment {SOURCE_INDEX} is this original. Measured source metadata:
+{MEASURED_METADATA}. Produce the existing original_NNN.json schema in
+English, preserving product inscriptions in their exact source language.
+This is evidence extraction, not image generation or creative direction.
+Photographic quality, symmetry, category knowledge, and plausible design
+are not evidence of an unseen or unreadable feature.
+
+FIRST PASS: OBJECT AND CONSTRUCTION
+Inspect the whole original before inspecting details. Identify the visible
+silhouette, main structural planes, openings, profiles, and assembly tree.
+Assign stable component/assembly IDs. For each visible part describe its
+contour, relative proportions, connections, neighboring parts, alignment,
+and location relative to the confirmed functional front. Distinguish
+openings from dark parts, reflections from duplicate parts, and occlusion
+from physical absence. Do not impose symmetry or complete a hidden side.
+Keep movable state separate from permanent geometry and markings.
+For each clearly visible surface, explicitly record whether it is a
+continuous smooth plane or has observed grooves, ribs, holes, or relief.
+An evidenced smooth plane must not be "improved" by adding construction.
+For visible compartments, describe the actual walls, bottom, openings,
+and installed components separately from what this product category
+commonly contains. Category conventions never establish an internal part.
+
+SECOND PASS: REPEATED PARTS AND SMALL CONSTRUCTION
+Inspect each visible assembly instance separately, including supports,
+feet, joints, controls, holes, grooves, fasteners, and edge details when
+present. Record the counting unit and confirmed count for each instance;
+separate fully visible, partly visible, and confirmed hidden components.
+Unknown totals remain null, not zero or an estimated symmetric count.
+Record which part connects to which, and which gaps remain open. An overall
+correct count cannot compensate for a missing or duplicated instance.
+Do not infer industrial material, dimensions, or function from appearance.
+
+THIRD PASS: TEXT, SYMBOLS, AND GRAPHIC DESIGN
+Inspect every visible marked surface at the actual available resolution.
+For each inscription record its surface/component and source region.
+Separate (1) literal transcription, (2) graphic/layout observations, and
+(3) readability limitations. Preserve exact spelling, case, accents,
+punctuation, numbers, units, line sequence, and scale order when readable.
+For partial text retain only confirmed fragments and describe the missing
+span separately; do not insert placeholder characters into the literal.
+Do not autocomplete words, regularize a scale, translate an inscription,
+guess a font, or replace an emblem by typed text or a similar symbol.
+Describe observed line grouping, relative size, orientation, spacing,
+symbol shape, color relationships, and placement using visible anchors.
+A correct transcription alone does not establish the logo's design.
+
+FOURTH PASS: SURFACES AND LIMITATIONS
+Record observable color, finish, grain, texture, and relevant differences
+between parts, separating them from light, reflections, noise, and dirt.
+For each uncertain detail distinguish visible/readable, visible/unreadable,
+partly occluded, fully hidden, and conflicting evidence. State limitations
+explicitly; do not convert an observation into an unsupported fact.
+
+FINAL SOURCE CHECK
+Look at the original again without relying on the draft as an answer key.
+Check silhouette and assembly completeness, then every marked surface and
+every repeated instance. Correct omissions in a preserved extraction
+revision. Output only observed facts and explicit unknowns in the existing
+schema. Global IDs/links are resolved in the subsequent reconciliation,
+not invented to make this first draft pass executable validation.
+```
+
+### Reconciliation and omission review prompt
+
+After individual extraction, inspect the originals again with the draft records. A different pass is a review procedure, not a claim of an independent auditor. Preserve the review findings and fixes in `description_audit.json` before setting conformity flags.
+
+```text
+Compare all supplied originals {ORDERED_SOURCE_ROLES_AND_HASHES} with their
+individual descriptions and the draft product_truth.json. Use the images
+as the answer key; agreement among JSON files does not establish truth.
+
+For every relevant component, reconcile geometry and connections first.
+Then reconcile counts per assembly instance, not just product totals.
+Match surfaces across views only with observed contour, cutout, fixing,
+control, or neighboring-part anchors. Preserve variant/state conflicts.
+
+For each marked surface choose the original that actually resolves the
+literal content and artwork. Retain the wide view's local unreadability
+while linking the confirmed global attribute to its legible source.
+Permanent graphics can propagate to a corresponding visible surface;
+the target original still controls perspective, occlusion, and movable
+state. Do not reveal hidden details or borrow facts from another product.
+
+For each confirmed mandatory attribute create a critical criterion with
+stable ID, confirmed global link, component/instance scope, source region,
+applicability, and concrete rejection condition. Separate literal-content
+criteria from graphic-design/placement criteria. Define counting criteria
+per instance and construction criteria for connections, gaps, and contours.
+Include evidence-backed negative constraints: preserve confirmed smooth,
+continuous surfaces without added grooves, ribs, perforations, or fittings;
+do not populate a visible empty region with category-typical components.
+An absence claim applies only to the adequately visible source region
+that confirms it. Hidden or poorly resolved regions remain unknown.
+Do not turn unknown/conflicting facts into confirmed criteria.
+
+Review in both directions: does each recorded fact have original evidence,
+and does each visible identity-defining feature have a record and an
+applicable criterion? Record omissions, unsupported statements, unresolved
+correspondences, and any fixes. Confirm descriptions only after correcting
+the records and linking the evidence. Missing essential readable evidence
+is a blocker, not authorization to invent content or lower fidelity.
+```
+
+Complete reconciliation before the first raster reservation. Once generation has started, do not rewrite frozen descriptions/truth to match a generated defect. Preserve the finding and stop dependent generation if new evidence or a source-description correction is needed; do not silently reset the run or its attempt budget.
+
 Create one `original_NNN.json` per original. Preserve extraction versions, then consolidate `product_truth.json` once without redundant shared values. Audit each individual description against the global record in `description_audit.json`, resolve omissions and factual conflicts, and consolidate the individual files to retain view-specific information and global links. Version corrections instead of overwriting earlier evidence.
 
 Propagate confirmed geometry, construction, counts per assembly and instance, joints, textures, inscriptions, and graphics across every applicable view of the same component. Cite the confirming source and the target view; do not invent parts hidden in all sources. Apply [cross-view consistency](cross-view-consistency.md) for a close-up that resolves an inscription or graphic unreadable in a wider view. Local unreadability is not global ignorance: preserve the target's reading limitation while linking to the confirmed global attribute. The target controls viewpoint, surface, occlusion, and movable state; the clearer original controls confirmed content and artwork.

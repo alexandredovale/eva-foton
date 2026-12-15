@@ -1,0 +1,153 @@
+{
+  "snapshot_for_documentation_only": true,
+  "normalization": [
+    "Product identifier changed to DEMO_001; run identifier changed to run_001.",
+    "Source filenames changed to original_001.jpeg through original_005.jpeg; original JPEG bytes preserved.",
+    "Absolute local product paths replaced by AUTHORIZED_ROOT/DEMO_001.",
+    "Owner/session IDs replaced; provider operation IDs removed.",
+    "Historical document/request/prompt/payload hashes retained as records of the private execution, not recomputed to pretend the normalized files were the original call.",
+    "Native PNG path/hash fields remain historical references; corresponding JPEG display exports are listed in verification.json.",
+    "No API credentials or personal configuration files were imported."
+  ],
+  "redacted_field_names": [
+    "interaction_id",
+    "owner"
+  ],
+  "artifacts": [
+    {
+      "file": "DEMO_001/scene.json",
+      "original_artifact_sha256": "6bdaa6b5820e3947072c8143ec2c900324809f3c8d02d7250a1dfd45bd6d6a82",
+      "published_snapshot_sha256": "6bdaa6b5820e3947072c8143ec2c900324809f3c8d02d7250a1dfd45bd6d6a82"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/attempts/scene_001_v00.json",
+      "original_artifact_sha256": "86cd421c97694a517244d171ff6447559b50165469943a83cfdfb8ca808f214c",
+      "published_snapshot_sha256": "66571930a98b7bb5c427e58a137b76ff6ae3827cd538f1358b2f957b15a76c11"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/attempts/scene_002_v00.json",
+      "original_artifact_sha256": "e45165b111ebac55931ccb23256ab5bde91deb6a776dfcaf599a3c2e44836766",
+      "published_snapshot_sha256": "d266effdb005ef437ccc5e8ab80a84b55a2809d7e2c2a44848b5d03cca626721"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/attempts/scene_002_v01.json",
+      "original_artifact_sha256": "e03cd75ca7926069f4c1fe47824bc7abf35a88c67080c7a9e97534796140c58d",
+      "published_snapshot_sha256": "bb18ae4fc248bb4ffb9c1e7ffcecf2a0d9cbd751a8b1b9dc4b5106eea20067c4"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/audit/scene_001_v00.json",
+      "original_artifact_sha256": "e985f28dda0e5f1fc5a6bdcfa9442dd29a83bc5c236e39806d9acadcb615bb76",
+      "published_snapshot_sha256": "ef4c336341438d722be5156c7e7274b5334a947d4660b68e469b90a4417ea0cb"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/audit/scene_002_v00.json",
+      "original_artifact_sha256": "43266df1125ea10c3166aa1293f38b587a04490cc65b6370c807f564f1f3c133",
+      "published_snapshot_sha256": "22beed8170546a240fdca845e834f0270c5258d011bd84c05cf4646fae0362b3"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/audit/scene_002_v01.json",
+      "original_artifact_sha256": "0e64b0262c44507d3dc23e596d4024b8efab8242fc9e89e6fc569d84a9e28621",
+      "published_snapshot_sha256": "ea739bc8bdbe040f5954ba6480932cae6b7e8d7702317faaf02f5a0ecd7b7e78"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/description_audit.json",
+      "original_artifact_sha256": "14c2c16e5803a7dbcff9c67450b39f008234afc1e7c53553a0795c4fedaab35d",
+      "published_snapshot_sha256": "3995f598d88ec04d7496ab0017edef66ed3737f17acbb188dfd700bca343cb7b"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/execution_request.json",
+      "original_artifact_sha256": "6921d0536dd6053519d3c1577d5fb64f4ec90eb1c929963dac60314c42eb7b88",
+      "published_snapshot_sha256": "31fb986140c285ac193d3ce422acc5f47ff901947c3a28b5d87a65f423ca6843"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/image_settings.json",
+      "original_artifact_sha256": "8a97e21db208e682a12e6fba4d2e7a56b8d24a38666f094f6e809debcb498c25",
+      "published_snapshot_sha256": "a6124e5860b2dbac5a034f739c5b4bafae188cddbc60d4433c402023e6ea8816"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/inventory.json",
+      "original_artifact_sha256": "051e982d5076dcdaefa9dee11de4c38ff946d70adc3f84b4768af6996f860791",
+      "published_snapshot_sha256": "dfa58e41915559de3e331fe9bcfc57801461fecbde7286dd5a934115864ed36b"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/json/original_001.json",
+      "original_artifact_sha256": "3dddc4c5b3a2a4d399746ec2790257eaf14425b0b034ca8325b0b09baa0b6adb",
+      "published_snapshot_sha256": "8fa47c5d393c239ce7691157e2a7157a7507ca6d6d94acb015df90eab274162c"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/json/original_002.json",
+      "original_artifact_sha256": "9db58e1fd9638bc79a6be13fd88f5e91b4437299538d98ac4a41050975813fd8",
+      "published_snapshot_sha256": "8a9ec4fdad7f05622f7d9b12fcd031d51dfe152f7f427c09ec63ee7eeae4cd53"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/json/original_003.json",
+      "original_artifact_sha256": "df1dc92732dbbb47ebe3ba24caae86f8eb6c584193ed2f46f76f73257b7e3934",
+      "published_snapshot_sha256": "dd44bac51258cda24457d82eab6febfa08581e80df4b4e767d848d38ae7890cd"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/json/original_004.json",
+      "original_artifact_sha256": "2093a17ec170266f60eef8c997189ec41300cdad8d07b8fe9704f290d4350cf4",
+      "published_snapshot_sha256": "1c91569b7fab5690ca098ac85ec0c7b52f8f39b718c6c9d6a8d4280c70b056a0"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/json/original_005.json",
+      "original_artifact_sha256": "c74debefb7dda3a6c7728558c567c0de8fb1ed76804ced7571cd9f8b7a633e82",
+      "published_snapshot_sha256": "6366d7c81f6a4cbbadd9d401ce80180eea34133423b5a7fdd79fda1811b6cc34"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/manifest.json",
+      "original_artifact_sha256": "e39b90a8854e4bebbd7ba97efa130608376388c108ea167424d8144980f6ff1a",
+      "published_snapshot_sha256": "27fc4fef132ff6a6d39090ee811b193184cb73679c05b224c1ee7caa1636e911"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/product_truth.json",
+      "original_artifact_sha256": "6822970913da073d044a623b1eb19854ed3f623555339628028caa8fb8197167",
+      "published_snapshot_sha256": "3e8702a47388f53a326572f693f28d5f691da9c6f1ecfdea6c66f0a866adb0bc"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/progress.json",
+      "original_artifact_sha256": "c94e90a94c4314516d7bdde0294048fe03aab8bfc549f72b7d3fe624d5cc7da7",
+      "published_snapshot_sha256": "2354d9fdac9be71296d36c8198cbb503da937a7fbe3234be298734a35cd5c157"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/prompts/scene_001_v00.txt",
+      "original_artifact_sha256": "d93867f44ab9019d2d18c4535bd889ae2371715db373320ec3af99845ba5bfb8",
+      "published_snapshot_sha256": "b3ed7a11d506e93f38f75d6a9645e60ffe9022d20043d5c5236d2cc83d3646e8"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/prompts/scene_002_v00.txt",
+      "original_artifact_sha256": "756ac72123e5255aeef6aa9aee7addfbab81cb9026a8f544943355c2b467277f",
+      "published_snapshot_sha256": "d82ed68948a35bdc165bc19b7578e67d9c4697c2b29efc38cc2d21681bfb49fc"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/prompts/scene_002_v01.txt",
+      "original_artifact_sha256": "1b17d06fa70cd86151357ccdd061d65baf46e3c85c795eb1812bdd6a673202ef",
+      "published_snapshot_sha256": "da02613af67e75ec6f48a030ef0b6c77e7069bb9a9c53e34e4dd1bf2895ea587"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/references.md",
+      "original_artifact_sha256": "c9eb215342194551d5722120c0abe086b93e9a72eb552dca0f49cac22a653793",
+      "published_snapshot_sha256": "18e6b2ee4240e7a940df875b25edf60c9cee2160801b1514112d76d0a103fbf5"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/REPORT.md",
+      "original_artifact_sha256": "a4fdce48f00f4ca0a5ad276d273fae9e213b199b14628c8e33e9f00f1e2f9932",
+      "published_snapshot_sha256": "ac3b07f2e1903c1891cc50889d5b3a46d12ff66256e8b15d9a13f8e9622c47af"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/requests/scene_001_v00.json",
+      "original_artifact_sha256": "c42fdccdcd2822258043f1506dab78a2e791380776158bc5ffeac9104a6e5e81",
+      "published_snapshot_sha256": "34cda88c7dc3e795666300438a44d67936ac0c85ee61c22323a7fe4607c20ec6"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/requests/scene_002_v00.json",
+      "original_artifact_sha256": "0323e2effc790f9518b3e01185d03796357097ab2d5f6a0fc92b17d8e34dd716",
+      "published_snapshot_sha256": "e8091173c7f801ece00a76cc7c2f00e79d722e9124549101ea150f5cc3a56a7f"
+    },
+    {
+      "file": "DEMO_001/sys/run_001/requests/scene_002_v01.json",
+      "original_artifact_sha256": "51f8988f3d84b9677b514466947091d11e0ce387b24f7383157884e912758c08",
+      "published_snapshot_sha256": "15ad5087f3109b2883bbb620515724620800e4679291f27e535d0dd902afaf74"
+    }
+  ]
+}

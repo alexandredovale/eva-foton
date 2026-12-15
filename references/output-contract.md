@@ -71,6 +71,8 @@ An initial audit is deliberately not approved:
 
 ```json
 {
+  "image": null,
+  "sha256": null,
   "visually_inspected": false,
   "double_verification": {
     "pass_1_view_and_structure": false,
@@ -86,6 +88,8 @@ An initial audit is deliberately not approved:
 
 After actual inspection, each `checks` entry has a unique `criterion`, nonempty `source_evidence`, and `result` of `conformant`, `divergent`, or `unverified`. Include expected/observed per-instance counts, regions, methods, limitations, and actual requested/received dimensions where relevant.
 
+Bind every completed output audit to `image` (the SKU-relative output path) and the measured `sha256` of the inspected bytes. Both visual passes and evidence-backed coverage of all mandatory IDs from the item's source description are required for a completed audit, including a rejection. `audit_complete` checks completion; `audit_ready` additionally requires no defects/divergent checks and conformant mandatory criteria. All checks, including additional optional ones, require valid result values, unique nonempty IDs, and nonempty evidence lists. These functions never perform visual inspection themselves.
+
 Pass 1 checks target view, structural planes, proportions, functional orientation, complete framing, and studio background or authored scene integration. For scenes also check mode requirements, anatomy/contact when applicable, operator access, scale relations, supports, shadows, reflections, occlusions, and action. Pass 2 compares every visible component, fastening, texture, color, literal inscription, original symbol/graphic, and inherited SKU invariant against the individual/global records and all pertinent originals. Inspect propagated graphics/text in regions of the full-resolution output at 100%, not just a thumbnail. See [cross-view consistency](cross-view-consistency.md).
 
 Approval requires actual inspection, both passes true, no defects, evidence-backed conformant checks for every mandatory criterion, intact output bytes, and adequate delivery. Genuinely hidden details may remain unverified, but a mandatory unresolved criterion prevents selection. Without vision or sufficient evidence retain `selected=null`. Errors record technical status without headers, keys, arbitrary exception bodies, or other secrets.
@@ -93,6 +97,8 @@ Approval requires actual inspection, both passes true, no defects, evidence-back
 ## Exclusive ownership and attempts
 
 The orchestrating agent acquires `sys/eva-foton.skill.lock` through exclusive creation and records only owner/session ID, RUN, and time. Confirm that no application queue or independent executor is processing the same SKU; the skill lock is not automatically shared with a server. Keep ownership throughout orchestration. Release only a lock owned by the current executor and only when no call remains active. After a crash, reconcile process ownership, external operation IDs, reservations, and existing files before clearing a lock; age alone proves nothing.
+
+Use the exact lock fields `{"owner":"SESSION_ID","run":"RUN","time":"UTC_TIMESTAMP"}`. Owner IDs contain 1-128 letters, digits, underscores, or hyphens. Include the same `owner` in each raster operation request; it is an internal session identifier, not a credential or a user configuration requirement. The API adapter requires the matching lock before reading configuration and checks its unchanged contents under its raster lock and again before reservation/call. It never acquires, replaces, or releases the agent's orchestration lock. The agent must check matching ownership before every run-document update and retain it across extraction, generation, auditing, and delivery, including native execution.
 
 Before each raster call:
 
@@ -106,7 +112,11 @@ Timeout does not prove a provider failed to generate. A reserved, errored, or un
 
 Versions are contiguous integers 0-3, filenames v00-v03. A prepared prompt/request without a reservation/call does not consume an attempt. Never create v04, restart IDs, or rename outputs to escape the limit. At the limit use `rejected_at_limit` and no selected image.
 
+Before any further generation in the run, reconcile every existing output with its attempt hash and a completed audit bound to the same image/hash, even when the pending output belongs to another item. Pending/unknown attempts also block the run. A completed rejected audit permits a bounded correction; approval must agree with the manifest selection and prevents regeneration. Preserve adapter return metadata as factual delivery history; the visual judgment belongs in the audit and manifest.
+
 ## Frozen settings and resume
+
+The initial snapshot also freezes `source_hashes`, `evidence_document_hashes` (inventory, global truth, and individual descriptions), `description_audit_sha256`, and `planned_items` (IDs, types, source/description links, and case IDs). Manifest statuses/attempts and progress may evolve; the evidence baseline and output plan may not. Compare this snapshot before every attempt. Existing history with missing or incomplete frozen evidence is blocked for reconciliation, never silently rebaselined. Do not migrate old formats or create a new run to bypass this refusal.
 
 `image_settings.json` freezes generation backend, resolution, ratio, model, the resolved execution contract hash, and external direction input hashes once a run starts. Native generation follows the same rule as the API. `--api` selects the Gemini backend; its absence selects native generation, regardless of configured credentials. Resume an API run with `--api` again; an invocation without it cannot switch that existing run to native. Backend, delivery, or creative changes require a new explicitly requested run; never create one just to hide pending work. Record the selected backend in attempt metadata and the delivery report.
 

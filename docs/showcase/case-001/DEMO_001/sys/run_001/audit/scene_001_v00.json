@@ -1,0 +1,83 @@
+{
+  "image": "img/run_001/scene_001_v00.png",
+  "sha256": "9230bfe2831cbafab676297ca877cdb0637256b4c8a9bbddf08fd4359310bd8d",
+  "visually_inspected": true,
+  "double_verification": {
+    "pass_1_view_and_structure": true,
+    "pass_2_details_and_sku_invariants": true
+  },
+  "status": "approved",
+  "defects": [],
+  "defect_details": [],
+  "unverified": [],
+  "checks": [
+    {
+      "criterion": "crit_001_w_logo",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Upper-middle outer face of left earcup",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "crit_001_crimson_chevron",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Lower-outer contour of left earcup",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "crit_001_boom_mic",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_003.jpeg"
+      ],
+      "region": "Lower-front pivot of left earcup extending forward",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "crit_001_headband",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_003.jpeg"
+      ],
+      "region": "Top arch ribbed grip pad and metallic sliders",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_cable",
+      "source_evidence": [
+        "original_005.jpeg"
+      ],
+      "region": "Bottom-rear of left earcup and basalt plinth surface",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_earpads_mesh",
+      "source_evidence": [
+        "original_002.jpeg",
+        "scene.json"
+      ],
+      "region": "Inner right earpad cushion and red-dot driver mesh",
+      "method": "visual_inspection_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_integration",
+      "source_evidence": [
+        "scene.json"
+      ],
+      "region": "Full 2:3 frame (6656x9984) on basalt monolith stage",
+      "method": "visual_inspection_pass_1",
+      "result": "conformant"
+    }
+  ]
+}

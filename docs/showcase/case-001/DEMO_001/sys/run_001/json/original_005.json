@@ -1,0 +1,123 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_005",
+  "original_file": {
+    "name": "original_005.jpeg",
+    "relative_path": "original_005.jpeg",
+    "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+    "width": 1280,
+    "height": 576
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Angled top-down desk view showing left earcup outer shell, cable strain-relief boot, braided cable, inner headband cushion, and right inner earpad/mesh",
+    "product_state": "Resting on wooden desk",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Earpad and headband PU trim show wear/peeling in original",
+      "Desk clutter in background"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone extends forward along left earcup",
+    "operator_side": "Left earcup in foreground",
+    "control_position": null,
+    "sources": [
+      "original_005.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [
+    {
+      "id": "left_earcup",
+      "description": "Matte black angular earcup with white W logo, crimson V-chevron plate, boom mic, and ribbed cable boot"
+    },
+    {
+      "id": "right_earcup",
+      "description": "Inner oval cushion and black perforated mesh with red-dot pattern"
+    },
+    {
+      "id": "headband",
+      "description": "Black headband with inner dark-grey/black cushion"
+    },
+    {
+      "id": "braided_cable",
+      "description": "Black-and-red braided cable coiled on desk"
+    }
+  ],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2,
+      "fully_visible": 2,
+      "partly_visible": 0,
+      "confirmed_hidden": 0
+    }
+  ],
+  "inscriptions_and_symbols": [],
+  "surfaces_and_textures": [
+    {
+      "surface": "left_earcup_shell",
+      "finish": "Matte/satin black molded plastic"
+    },
+    {
+      "surface": "crimson_accent",
+      "finish": "Glossy crimson-red V-chevron plate"
+    },
+    {
+      "surface": "braided_cable",
+      "finish": "Woven black-and-red textile braid"
+    }
+  ],
+  "original_graphics": [
+    {
+      "id": "white_w_logo",
+      "description": "White geometric W logo on left earcup",
+      "surface": "left_earcup_shell"
+    }
+  ],
+  "inherited_sku_invariants": [
+    "headset_form_factor",
+    "left_earcup_white_w_logo",
+    "earcup_crimson_v_chevron",
+    "boom_microphone_left",
+    "braided_cable_black_red",
+    "earpad_and_driver_mesh"
+  ],
+  "referenced_global_attributes": [
+    "headset_form_factor",
+    "left_earcup_white_w_logo",
+    "earcup_crimson_v_chevron",
+    "boom_microphone_left",
+    "braided_cable_black_red",
+    "earpad_and_driver_mesh"
+  ],
+  "critical_features": [
+    {
+      "id": "crit_005_cable_boot",
+      "global_attribute_id": "braided_cable_black_red",
+      "scope": "braided_cable",
+      "sources": [
+        "original_005.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "rejection_condition": "Missing ribbed strain-relief boot or wrong cable braid pattern"
+    },
+    {
+      "id": "crit_005_crimson_chevron",
+      "global_attribute_id": "earcup_crimson_v_chevron",
+      "scope": "left_earcup",
+      "sources": [
+        "original_005.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "rejection_condition": "Altered crimson V-chevron geometry or color"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Right earcup outer shell is not visible"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "4.0",
+  "evidence_version": 1,
+  "product_id": "DEMO_001",
+  "traceable_attributes": [
+    {
+      "id": "headset_form_factor",
+      "attribute": "overall_form_factor",
+      "value": "Over-ear wired gaming headset with black angular earcups, crimson-red earcup accent plates, white geometric W logo on left earcup, articulated black boom microphone, and black-and-red braided cable",
+      "status": "confirmed",
+      "application_conditions": [
+        "Whole headset or primary earcup/headband assembly is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Full headset held in left-side three-quarter view",
+          "observed_value": "Over-ear wired gaming headset with black angular earcups, crimson-red earcup accent plates, white geometric W logo on left earcup, articulated black boom microphone, and black-and-red braided cable",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Headset resting on desk showing left earcup, headband, right inner earpad, and cable",
+          "observed_value": "Over-ear wired gaming headset with black angular earcups, crimson-red earcup accent plates, white geometric W logo on left earcup, articulated black boom microphone, and black-and-red braided cable",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "left_earcup_white_w_logo",
+      "attribute": "left_earcup_graphic_logo",
+      "value": "White stylized geometric W-shaped logo centered on the upper-middle matte black outer shell of the left earcup",
+      "status": "confirmed",
+      "application_conditions": [
+        "Left earcup outer shell is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Upper-middle outer face of left earcup",
+          "observed_value": "White stylized geometric W-shaped logo centered on the upper-middle matte black outer shell of the left earcup",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Upper-middle outer face of left earcup",
+          "observed_value": "White stylized geometric W-shaped logo centered on the upper-middle matte black outer shell of the left earcup",
+          "visibility": "partial",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "earcup_crimson_v_chevron",
+      "attribute": "earcup_accent_plate",
+      "value": "Glossy/satin crimson-red V-chevron/boomerang-shaped accent plate inset along the lower-outer contour of each earcup",
+      "status": "confirmed",
+      "application_conditions": [
+        "Outer contour of left or right earcup is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Lower-outer contour of left earcup below the white W logo",
+          "observed_value": "Glossy/satin crimson-red V-chevron/boomerang-shaped accent plate inset along the lower-outer contour of each earcup",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Outer edges of both left and right earcups",
+          "observed_value": "Glossy/satin crimson-red V-chevron/boomerang-shaped accent plate inset along the lower-outer contour of each earcup",
+          "visibility": "partial",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "boom_microphone_left",
+      "attribute": "boom_microphone",
+      "value": "Curved matte-black articulated boom microphone mounted on a pivot at the lower-front of the left earcup, terminating in a faceted black mic housing",
+      "status": "confirmed",
+      "application_conditions": [
+        "Left earcup front/lower pivot or front view is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Lower-front of left earcup extending forward",
+          "observed_value": "Curved matte-black articulated boom microphone mounted on a pivot at the lower-front of the left earcup, terminating in a faceted black mic housing",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Lower-front of left earcup rotated across front",
+          "observed_value": "Curved matte-black articulated boom microphone mounted on a pivot at the lower-front of the left earcup, terminating in a faceted black mic housing",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "braided_cable_black_red",
+      "attribute": "audio_cable",
+      "value": "Black-and-red patterned braided fabric cable exiting from the bottom-rear of the left earcup through a ribbed black strain-relief boot",
+      "status": "confirmed",
+      "application_conditions": [
+        "Bottom of left earcup or cable is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Bottom-rear of left earcup and desk surface",
+          "observed_value": "Black-and-red patterned braided fabric cable exiting from the bottom-rear of the left earcup through a ribbed black strain-relief boot",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "ribbed_headband_and_sliders",
+      "attribute": "headband_construction",
+      "value": "Matte black curved headband with parallel ribbed top grip pad, inner dark-grey/black cushion, and metallic/silver adjustable slider bars on both sides",
+      "status": "confirmed",
+      "application_conditions": [
+        "Top or sides of headband are visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Top arch and left slider of headband",
+          "observed_value": "Matte black curved headband with parallel ribbed top grip pad, inner dark-grey/black cushion, and metallic/silver adjustable slider bars on both sides",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Both left and right headband sliders",
+          "observed_value": "Matte black curved headband with parallel ribbed top grip pad, inner dark-grey/black cushion, and metallic/silver adjustable slider bars on both sides",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "earpad_and_driver_mesh",
+      "attribute": "earpad_and_inner_mesh",
+      "value": "Oval over-ear dark-grey/black cushions surrounding a black perforated inner driver mesh with a regular red-dot pattern underneath",
+      "status": "confirmed",
+      "application_conditions": [
+        "Inner face of either earcup is visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_002.jpeg",
+          "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+          "region": "Inner face of right earcup",
+          "observed_value": "Oval over-ear dark-grey/black cushions surrounding a black perforated inner driver mesh with a regular red-dot pattern underneath",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Inner face of right earcup in background",
+          "observed_value": "Oval over-ear dark-grey/black cushions surrounding a black perforated inner driver mesh with a regular red-dot pattern underneath",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    }
+  ]
+}

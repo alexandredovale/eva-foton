@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from configuration import dimensions, RESOLUTIONS, SIZES
+from configuration import dimensions, model_catalog, resolve_model, validate_model_delivery, RESOLUTIONS, SIZES
 from inspect_files import confined
 
 MODES = ("studio", "scene", "ugc", "lifestyle")
@@ -27,7 +27,7 @@ class ConsistentOption(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         previous = getattr(namespace, self.dest, None)
         if previous is not None and previous != values:
-            raise ValueError("Conflicting repeated delivery options.")
+            raise ValueError("Conflicting repeated execution options.")
         setattr(namespace, self.dest, values)
 
 
@@ -36,6 +36,7 @@ def default_contract(defaults: dict | None = None) -> dict:
     return {
         "contract_version": 1, "profile": "standard", "mode": "studio",
         "generation_backend": "native",
+        "generation_model": None,
         "delivery": {"resolution": defaults.get("resolution", "4K"),
                      "aspect_ratio": defaults.get("aspect_ratio", "3:2")},
         "direction": copy.deepcopy(DEFAULT_DIRECTION), "scene_file": None,
@@ -90,6 +91,11 @@ def validate_contract(contract: dict, *, require_ready: bool = False) -> dict:
         raise ValueError("Invalid generation backend.")
     delivery = result["delivery"]
     dimensions(delivery["resolution"], delivery["aspect_ratio"])
+    if result['generation_backend'] == 'gemini_api':
+        result['generation_model'] = resolve_model(result['generation_model'])
+        validate_model_delivery(result['generation_model'], delivery['resolution'], delivery['aspect_ratio'])
+    elif result['generation_model'] is not None:
+        raise ValueError('Gemini model selection requires the API backend.')
     validate_direction(result["direction"])
     if result["scene_file"] is not None and (not isinstance(result["scene_file"], str) or not result["scene_file"].strip()):
         raise ValueError("Scene file must be a nonempty path or null.")
@@ -163,13 +169,19 @@ def validate_contract(contract: dict, *, require_ready: bool = False) -> dict:
 
 
 def parse_request(argv: list[str] | None = None) -> dict:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("profile_or_mode", nargs="?", choices=("standard", "advanced", *MODES))
     parser.add_argument("mode_or_strategy", nargs="?", choices=(*MODES, "auto", "custom"))
     parser.add_argument("strategy", nargs="?", choices=("auto", "custom"))
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--config")
     parser.add_argument("--api", action="store_true", help="Select the configured Gemini API for this request")
+    models = parser.add_mutually_exclusive_group()
+    models.add_argument('--model', dest='generation_model', action=ConsistentOption,
+                        help='Gemini API model ID or public catalog alias; requires --api')
+    for alias, entry in model_catalog().items():
+        models.add_argument('--' + alias, dest='generation_model', action='store_const',
+                            const=entry['model'], help='Select ' + entry['model'] + '; requires --api')
     parser.add_argument("--resolution", "--res", choices=RESOLUTIONS, action=ConsistentOption)
     parser.add_argument("--aspect-ratio", "--ratio", choices=tuple(SIZES), action=ConsistentOption)
     parser.add_argument("--scene")
@@ -196,6 +208,10 @@ def parse_request(argv: list[str] | None = None) -> dict:
         contract["profile"] = "advanced"
     # Only the current invocation flag selects the paid API, never a saved config.
     contract["generation_backend"] = "gemini_api" if args.api else "native"
+    if args.generation_model is not None and not args.api:
+        raise ValueError('Model options require --api in the current invocation.')
+    contract['generation_model'] = (args.generation_model if args.generation_model is not None
+                                    else contract['generation_model']) if args.api else None
     selection = args.profile_or_mode
     strategy = None
     if selection in {"standard", "advanced"}:
@@ -221,10 +237,7 @@ def parse_request(argv: list[str] | None = None) -> dict:
     if args.aspect_ratio:
         contract["delivery"]["aspect_ratio"] = args.aspect_ratio
     if args.scene:
-        scene = confined(args.root, args.scene)
-        if not isinstance(json.loads(scene.read_text(encoding="utf-8-sig")), dict):
-            raise ValueError("Scene file must contain a JSON object.")
-        contract["scene_file"] = scene.relative_to(args.root.resolve()).as_posix()
+        contract["scene_file"] = args.scene
     values = {"scene.type": args.scene_type, "scene.description": args.scene_description,
               "photographic_style": args.style, "camera.position": args.camera_position,
               "camera.height": args.camera_height, "camera.angle": args.camera_angle,
@@ -257,7 +270,14 @@ def parse_request(argv: list[str] | None = None) -> dict:
                     args.auto_scene or args.cases is not None)
     if has_advanced and selection != "standard":
         contract["profile"] = "advanced"
-    return validate_contract(contract)
+    contract = validate_contract(contract)
+    # Resolve the final value regardless of whether it came from CLI or JSON.
+    if contract["scene_file"] is not None:
+        scene = confined(args.root, contract["scene_file"])
+        if not isinstance(json.loads(scene.read_text(encoding="utf-8-sig")), dict):
+            raise ValueError("Scene file must contain a JSON object.")
+        contract["scene_file"] = scene.relative_to(args.root.resolve()).as_posix()
+    return contract
 
 
 def main() -> int:

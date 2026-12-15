@@ -1,0 +1,47 @@
+OBJECT
+Product DEMO_001, exclusively according to the 5 attached original references:
+1. DEMO_001/original_001.jpeg (Primary left-side three-quarter hero view: defines the matte-black angular left earcup shell, white geometric W logo, crimson-red V-chevron accent plate, curved black boom microphone, ribbed black headband top pad, and metallic slider)
+2. DEMO_001/original_002.jpeg (Front-right three-quarter view: defines the oval dark-grey/black earpad cushions and black perforated inner driver mesh with subtle red-dot pattern)
+3. DEMO_001/original_003.jpeg (Front symmetry view: confirms symmetric metallic headband sliders on both sides and crimson-red outer accent plates on both earcups)
+4. DEMO_001/original_004.jpeg (Front view with articulated boom mic)
+5. DEMO_001/original_005.jpeg (Desk close-up: defines the ribbed black cable strain-relief boot, black-and-red braided textile cable, and inner headband cushion)
+
+Confirmed global evidence & mandatory criteria:
+- Over-ear wired gaming headset with 2 oval earcups, 2 metallic headband sliders, matte black angular earcup shells, and crimson-red V-chevron/boomerang accent plates on the lower-outer contours.
+- Left earcup outer shell features the crisp white stylized geometric W-shaped logo centered on the upper-middle matte black face, above the crimson V-chevron accent plate.
+- Curved matte-black articulated boom microphone mounted on a pivot at the lower-front of the left earcup, terminating in a faceted black mic housing.
+- Black-and-red patterned braided textile cable exiting from the bottom-rear of the left earcup via a ribbed black strain-relief boot.
+- Curved black headband with parallel ribbed top grip pad and inner dark-grey/black cushion.
+- Earpad cushions and inner headband pad must be rendered in clean, intact matte dark-grey/black finish (restoring the worn/peeling PU texture seen in originals without altering pad shape or proportions).
+- Inner driver mesh is black perforated mesh with subtle red-dot pattern where visible.
+- Literal product inscriptions: None (graphic emblem only: white geometric W logo on left earcup).
+
+TRANSFORMATION
+Create one new photograph in mode: scene (custom strategy, case_001: "Obsidian Acoustic Monolith").
+Preserve object construction, proportions, material appearance, color, textures, original symbols, and graphics.
+Photographic style: Ultra-sharp luxury tech advertising photography, dramatic editorial contrast, crisp micro-textures, natural depth of field.
+
+COMPOSITION
+Camera position: Front-left three-quarter hero angle showcasing the left earcup's white geometric W logo, crimson V-chevron accent plate, and curved boom microphone.
+Reference frame: object_functional_front.
+Camera height: Slightly low hero angle.
+Camera angle: Three-quarter front-left.
+Framing: 2:3 vertical hero composition with the complete headset centered, resting naturally on the carved basalt stone plinth with generous breathing room above the headband and below the coiled black-and-red braided cable.
+Execution delivery settings: 8K resolution, 2:3 aspect ratio.
+
+LIGHTING
+Precision key softbox from upper-left sculpting the ribbed headband and matte-gloss earcup contours, crisp cool-white rim light separating the black silhouette from the dark backdrop, and a subtle warm crimson bounce accent on the stone plinth.
+Preserve plausible contact shadows, reflections, volume, and true materials.
+
+BACKGROUND
+Architectural dark basalt monolith product stage: high-impact commercial advertising stage featuring a matte black carved basalt stone plinth with subtle brushed slate texture, deep atmospheric dark-charcoal studio backdrop, and a faint crimson-red horizon rim glow echoing the headset's red accents.
+
+RESTRICTIONS
+- No people, no human hands, no text overlays, no watermarks.
+- Preserve every confirmed count: 2 earcups, 2 metallic headband sliders, 1 articulated curved boom microphone on the left earcup, 1 black-and-red braided cable with ribbed strain-relief boot.
+- Preserve exact white geometric W logo, crimson V-chevron accent plate, curved black boom microphone, ribbed headband top, and black-and-red braided cable.
+- Render earpad cushions and inner headband pad in clean, intact matte dark-grey/black finish (restore worn/peeling PU texture without altering pad shape).
+- Keep inner driver mesh black with subtle red-dot pattern where visible.
+- Do not add category-typical grooves, ribs, buttons, RGB LEDs, or fittings absent from the originals.
+- Source limitations: Right earcup outer shell is not shown in full in the originals; keep it naturally angled away/partially occluded in this front-left hero view.
+- Official artwork: Not applicable. Previous defects requiring correction: None (v00).

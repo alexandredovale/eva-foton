@@ -193,13 +193,15 @@ def validate_evidence(sku: Path, support: Path) -> dict:
             'limitation': 'Consistency and integrity only; does not certify visual interpretation.'}
 
 
-def audit_ready(audit: dict, required_ids: set[str]) -> bool:
-    'Necessary documentary condition without automatic visual approval.'
+def audit_complete(audit: dict, required_ids: set[str]) -> bool:
+    'A completed visual audit can reject an image; every check still needs evidence.'
+    if not isinstance(audit, dict):
+        return False
     passes = audit.get('double_verification', {})
-    if (not required_ids or audit.get("visually_inspected") is not True or
+    if (not required_ids or not isinstance(passes, dict) or
+            audit.get("visually_inspected") is not True or
             passes.get('pass_1_view_and_structure') is not True or
-            passes.get('pass_2_details_and_sku_invariants') is not True or
-            audit.get("defects") != [] or audit.get("defect_details", []) != []):
+            passes.get('pass_2_details_and_sku_invariants') is not True):
         return False
     checks = audit.get("checks", [])
     if not isinstance(checks, list):
@@ -209,12 +211,26 @@ def audit_ready(audit: dict, required_ids: set[str]) -> bool:
         if not isinstance(check, dict):
             return False
         identifier = check.get('criterion')
-        if not isinstance(identifier, str) or identifier in seen or check.get('result') == 'divergent':
+        evidence = check.get('source_evidence')
+        if (not isinstance(identifier, str) or not identifier.strip() or identifier in seen or
+                not isinstance(check.get('result'), str) or
+                check['result'] not in {'conformant', 'divergent', 'unverified'} or
+                not isinstance(evidence, list) or not evidence or
+                any(not isinstance(entry, (dict, str)) or not entry or
+                    (isinstance(entry, str) and not entry.strip()) for entry in evidence)):
             return False
         seen.add(identifier)
-        if identifier in required_ids and (check.get('result') != 'conformant' or not check.get('source_evidence')):
-            return False
     return required_ids <= seen
+
+
+def audit_ready(audit: dict, required_ids: set[str]) -> bool:
+    'Necessary documentary condition without automatic visual approval.'
+    if (not audit_complete(audit, required_ids) or audit.get("defects") != [] or
+            audit.get("defect_details", []) != []):
+        return False
+    return all(check['result'] != 'divergent' and
+               (check['criterion'] not in required_ids or check['result'] == 'conformant')
+               for check in audit['checks'])
 
 
 def main() -> int:

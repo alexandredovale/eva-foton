@@ -1,0 +1,6 @@
+# Keep portable source text and preserve the published evidence snapshot bytes.
+* text=auto eol=lf
+docs/showcase/** -text
+*.jpg binary
+*.jpeg binary
+*.png binary

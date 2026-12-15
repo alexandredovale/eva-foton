@@ -2,9 +2,22 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129444.svg)](https://doi.org/10.5281/zenodo.25129444)
 
-**Version:** 2.0.0. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 2.0.1. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
-EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The package contains no fixed product brand/model, customer photographs, or embedded credentials.
+EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
+
+**See the workflow before installing: original photographs, custom scenes, and a documented correction.**
+
+<table>
+  <tr><th>Original photograph</th><th>Scene 001 / v00</th><th>Scene 002 / v01</th></tr>
+  <tr>
+    <td width="25%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/original_001.jpeg" alt="One of the five supplied original photographs" width="180"></a></td>
+    <td width="37%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_001_v00.jpg" alt="Selected custom scene on an architectural stone stage" width="265"></a></td>
+    <td width="38%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_002_v01.jpg" alt="Selected custom scene on a desk stand after cable-placement correction" width="265"></a></td>
+  </tr>
+</table>
+
+Five originals. Two scenes selected. Three recorded attempts, including one rejected version and its correction. Display JPEGs: **6656 × 9984 pixels**. The custom brief also requests cosmetic restoration of worn padding. [Read the complete case and inspect its evidence](docs/showcase/case-001/README.md), including the rejected result, all prompts and audits, measured files, and limitations. This single case is not a general success rate.
 
 ## Automatic standard operation
 
@@ -21,6 +34,18 @@ $eva-foton studio --api --res 4K --ratio 3:2
 ```
 
 `--api` selects and authorizes the configured Gemini API for that request; no additional authorization phrase or manual execution commands are needed. It works with standard and all Advanced modes, including auto/custom strategies. The initial delivery defaults are 4K and 3:2; explicit requests and configured generator settings take precedence. Requested resolution is checked against the actual output bytes.
+
+## Select the Gemini image model
+
+`--api` automatically uses **`--nano3`**. Choose `--nano2.1`, another editable catalog flag, or `--model OFFICIAL_MODEL_ID` when needed:
+
+```text
+$eva-foton studio --api --nano3 --res 8K --ratio 2:3
+$eva-foton studio --api --nano2.1 --res 4K --ratio 2:3
+$eva-foton studio --api --model gemini-3-pro-image --res 4K
+```
+
+The model is fixed for the run. Known unsupported combinations are refused; there is no model fallback or resolution downgrade. The [editable catalog and model guide](references/gemini-model-selection.md) describe official IDs, supported classes, and adding compatible future models without editing Python. Model options require `--api` and work in standard and every Advanced mode.
 
 ## Advanced execution
 
@@ -57,9 +82,9 @@ Keep counts per set and every visible instance, geometry, articulations, materia
 
 Every output requires visual inspection. v00 permits up to three corrections, v01-v03, with complete history. Reservations and errors consume attempts. Valid JSON, a high-resolution label, matching hashes, or a convincing preview do not independently establish product fidelity.
 
-## White-label scene observation
+## Documented white-label case
 
-An audited object was inserted into a JSON-directed scene with human interaction and UGC photographic language. Its execution report records one output approved at v00, in class 4K and ratio 2:3; the PNG dimensions were independently checked as 3328 x 4992 pixels. This is an observed result for that case, not a general success rate. The source comparison was not repeated during the documentation review. See [scenes and UGC](references/scene-modes.md). The public record includes no product category, brand, model, identifying path, or execution date.
+The [2.0.1 showcase](docs/showcase/case-001/README.md) contains five original photographs, two custom scene briefs, three JPEG results, and a normalized snapshot of every textual run artifact. The final manifest selects `scene_001_v00` and `scene_002_v01`; `scene_002_v00` was rejected for cable placement. Native PNG hashes and dimensions were checked locally; the heavy PNGs remain outside the distribution. The documentation distinguishes the user-reported agent model, recorded raster model, requested restoration, JPEG derivatives, and historical audit judgments. Public identifiers are neutral, local paths/session IDs are normalized, and provider operation IDs are removed. Demonstration images never become default evidence for other products.
 
 ## Package and verification
 
@@ -72,6 +97,7 @@ An audited object was inserted into a JSON-directed scene with human interaction
 - `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: optional Gemini API integration and protected personal configuration.
 - `scripts/audit_regions.py`, `scripts/benchmark.py`: optional Pillow region comparisons and seven-case synthetic checks. No automatic dependency installation, OCR, or C2PA.
 - `examples/`: English Advanced request templates. Their null creative fields are intentionally editable.
+- [Documented showcase](docs/showcase/case-001/README.md): authorized original/result JPEGs, complete normalized run records, independent file checks, and the correction history; documentation only, not a resumable run.
 
 Maintainer regression checks are run locally with isolated directories, mocked calls, and no personal credentials or external APIs; their test directory is excluded from the published version. The user-facing synthetic comparator benchmark does not measure performance on real photographs. The evaluation reference describes real-photo cases, repeated blinded audits, coverage, false positives/negatives, and agreement.
 

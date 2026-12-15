@@ -11,6 +11,7 @@ settings.json
 .env.*
 work/
 /tests/
+/dist/
 
 # Operating system files
 .DS_Store

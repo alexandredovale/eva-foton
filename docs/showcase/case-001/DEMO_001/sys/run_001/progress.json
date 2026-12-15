@@ -1,0 +1,11 @@
+{
+  "schema_version": "4.0",
+  "evidence_version": 1,
+  "sku": "DEMO_001",
+  "run": "run_001",
+  "descriptions_conform": true,
+  "status": "completed",
+  "planned_items": 2,
+  "completed_items": 2,
+  "approved_items": 2
+}

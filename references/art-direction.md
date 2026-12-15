@@ -66,9 +66,19 @@ content, enlarge inscriptions, alter design, or add unsupported claims.
 Source limitations: {LIMITATIONS}.
 Official artwork and its source relationship: {ARTWORK_OR_NOT_APPLICABLE}.
 Previous defects requiring correction: {DEFECTS_OR_NONE_FOR_V00}.
+Evidence-backed negative constraints by surface/component:
+{CONFIRMED_ABSENCES_AND_UNINTERRUPTED_SURFACES_WITH_SOURCE_REGIONS}.
+Do not add category-typical grooves, ribs, perforations, fittings, or
+internal mechanisms absent from the adequately visible source region.
+Hidden/unknown construction is not confirmed absence or permission to
+reveal or invent it.
 ```
 
 Fill placeholders only with confirmed evidence or authorized creative direction. Keep all six blocks in every mode. For view/detail propagation follow [cross-view consistency](cross-view-consistency.md). After correction recheck the whole image for regressions, not just the reported defect.
+
+Before calling, check coverage of the applicable critical criteria in the actual prompt and actual attachments. Include the observed geometry, per-instance counts, connections, and literal/graphic requirements themselves: JSON filenames alone do not transmit their contents to a raster model. Bind each important marked surface to its legible detail attachment and target-view anchors. Preserve literal text separately from artwork/layout instructions. If a mandatory detail has no usable attached evidence, record the limitation before reserving a call rather than expecting generic "preserve all details" wording to supply it.
+
+For a correction, cite the failed criterion, source region, observed output defect, and exact evidence-supported change. Keep the full six-block prompt and all previously conformant invariants; a correction must not silently change view, delivery, movable state, or unrelated components. Do not promise fewer corrections until evaluated on actual product runs.
 
 ## Premium execution by mode
 

@@ -1,0 +1,66 @@
+{
+  "image": "img/run_001/scene_002_v00.png",
+  "sha256": "0fb01c134c925221b9ae20464e87062b2d076a4fdd8913765eadc1101fcf3012",
+  "visually_inspected": true,
+  "double_verification": {
+    "pass_1_view_and_structure": true,
+    "pass_2_details_and_sku_invariants": true
+  },
+  "status": "rejected",
+  "defects": [
+    "Braided cable and ribbed strain-relief boot exit from the bottom of the right earcup instead of the bottom-rear of the left earcup."
+  ],
+  "defect_details": [
+    {
+      "type": "orientation_mismatch",
+      "criterion": "scene_002_cable_placement",
+      "description": "In scene_002_v00.png, the black-and-red braided cable and strain-relief boot exit from the bottom of the right earcup (viewer's right) instead of the bottom-rear of the left earcup (the same earcup hosting the white W logo and boom microphone).",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_005.jpeg"
+      ]
+    }
+  ],
+  "unverified": [],
+  "checks": [
+    {
+      "criterion": "crit_002_driver_mesh",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Inner face of right earcup",
+      "method": "visual_inspection_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "crit_002_crimson_chevron",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_002.jpeg"
+      ],
+      "region": "Outer lower contours of left and right earcups",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_002_cable_placement",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Bottom of left and right earcups",
+      "method": "visual_inspection_full_res",
+      "result": "divergent"
+    },
+    {
+      "criterion": "scene_002_integration",
+      "source_evidence": [
+        "scene.json"
+      ],
+      "region": "Full 2:3 frame (6656x9984) on esports battlestation desk stand",
+      "method": "visual_inspection_pass_1",
+      "result": "conformant"
+    }
+  ]
+}

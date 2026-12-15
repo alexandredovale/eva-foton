@@ -1,0 +1,59 @@
+{
+  "schema": "eva-foton-custom-scene-v1",
+  "mode": "scene",
+  "cases": [
+    {
+      "id": "case_001",
+      "title": "Obsidian Acoustic Monolith",
+      "direction": {
+        "scene": {
+          "type": "Architectural dark basalt monolith product stage",
+          "description": "High-impact commercial advertising stage featuring a matte black carved basalt stone plinth with subtle brushed slate texture, deep atmospheric dark-charcoal studio backdrop, and a faint crimson-red horizon rim glow echoing the headset's red accents."
+        },
+        "photographic_style": "Ultra-sharp luxury tech advertising photography, dramatic editorial contrast, crisp micro-textures, natural depth of field",
+        "camera": {
+          "position": "Front-left three-quarter hero angle showcasing the left earcup's white geometric W logo, crimson V-chevron accent plate, and curved boom microphone",
+          "reference_frame": "object_functional_front",
+          "height": "Slightly low hero angle",
+          "angle": "Three-quarter front-left",
+          "framing": "2:3 vertical hero composition with the complete headset centered and generous breathing room above the headband and below the coiled braided cable"
+        },
+        "lighting": "Precision key softbox from upper-left sculpting the ribbed headband and matte-gloss earcup contours, crisp cool-white rim light separating the black silhouette from the dark backdrop, and a subtle warm crimson bounce accent on the stone plinth",
+        "people": null,
+        "action": null,
+        "visual_restrictions": [
+          "No people, no human hands, no text overlays, no watermarks",
+          "Preserve exact white geometric W logo, crimson V-chevron accent plate, curved black boom microphone, ribbed headband top, and black-and-red braided cable",
+          "Render earpad cushions and inner headband pad in clean, intact matte dark-grey/black finish (restore worn/peeling PU texture without altering pad shape)",
+          "Keep inner driver mesh black with subtle red-dot pattern where visible"
+        ]
+      }
+    },
+    {
+      "id": "case_002",
+      "title": "Pro Esports Battlestation Desk",
+      "direction": {
+        "scene": {
+          "type": "Minimalist pro-gaming battlestation desk (no people)",
+          "description": "High-impact esports advertising environment with a dark matte carbon-slate desk surface, a minimalist matte black anodized aluminum headset stand holding the headset, and softly out-of-focus dark-room ambient lighting with subtle crimson and cool-slate rim highlights."
+        },
+        "photographic_style": "Premium commercial gaming hardware campaign photography, moody high-contrast lighting, shallow depth of field",
+        "camera": {
+          "position": "Front-right three-quarter angle showing both earcups, the inner black-and-red dotted driver mesh, the crimson earcup accents, and the black-and-red braided cable",
+          "reference_frame": "object_functional_front",
+          "height": "Eye-level with the earcups",
+          "angle": "Three-quarter front-right",
+          "framing": "2:3 vertical editorial framing capturing the full headset on its stand plus the braided cable draped naturally across the desk"
+        },
+        "lighting": "Controlled directional softbox key light highlighting the metallic headband sliders and earcup finish, paired with subtle crimson and cool-blue practical rim lights from the background desk setup",
+        "people": null,
+        "action": null,
+        "visual_restrictions": [
+          "No people, no human hands, no brand logos on background props, no UI/text overlays",
+          "Preserve exact white geometric W logo, crimson V-chevron accent, curved boom microphone, and black-and-red braided cable",
+          "Render earpad cushions and headband pad in clean, intact matte dark-grey/black finish"
+        ]
+      }
+    }
+  ]
+}

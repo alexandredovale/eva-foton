@@ -1,0 +1,44 @@
+{
+  "resolution": "8K",
+  "aspect_ratio": "2:3",
+  "model": "gemini-nano-banana-3",
+  "generation_backend": "gemini_api",
+  "execution_sha256": "6921d0536dd6053519d3c1577d5fb64f4ec90eb1c929963dac60314c42eb7b88",
+  "direction_input_hashes": {
+    "sys/run_001/execution_request.json": "6921d0536dd6053519d3c1577d5fb64f4ec90eb1c929963dac60314c42eb7b88",
+    "scene.json": "6bdaa6b5820e3947072c8143ec2c900324809f3c8d02d7250a1dfd45bd6d6a82"
+  },
+  "source_hashes": {
+    "original_001.jpeg": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+    "original_002.jpeg": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+    "original_003.jpeg": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+    "original_004.jpeg": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+    "original_005.jpeg": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0"
+  },
+  "evidence_document_hashes": {
+    "sys/run_001/inventory.json": "051e982d5076dcdaefa9dee11de4c38ff946d70adc3f84b4768af6996f860791",
+    "sys/run_001/product_truth.json": "6822970913da073d044a623b1eb19854ed3f623555339628028caa8fb8197167",
+    "sys/run_001/json/original_001.json": "3dddc4c5b3a2a4d399746ec2790257eaf14425b0b034ca8325b0b09baa0b6adb",
+    "sys/run_001/json/original_002.json": "9db58e1fd9638bc79a6be13fd88f5e91b4437299538d98ac4a41050975813fd8",
+    "sys/run_001/json/original_003.json": "df1dc92732dbbb47ebe3ba24caae86f8eb6c584193ed2f46f76f73257b7e3934",
+    "sys/run_001/json/original_004.json": "2093a17ec170266f60eef8c997189ec41300cdad8d07b8fe9704f290d4350cf4",
+    "sys/run_001/json/original_005.json": "c74debefb7dda3a6c7728558c567c0de8fb1ed76804ced7571cd9f8b7a633e82"
+  },
+  "description_audit_sha256": "14c2c16e5803a7dbcff9c67450b39f008234afc1e7c53553a0795c4fedaab35d",
+  "planned_items": [
+    {
+      "id": "scene_001",
+      "type": "scene",
+      "source": "original_001.jpeg",
+      "source_json": "sys/run_001/json/original_001.json",
+      "scene_case_id": "case_001"
+    },
+    {
+      "id": "scene_002",
+      "type": "scene",
+      "source": "original_002.jpeg",
+      "source_json": "sys/run_001/json/original_002.json",
+      "scene_case_id": "case_002"
+    }
+  ]
+}
