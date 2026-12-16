@@ -1,6 +1,6 @@
 # EVA Foton: Algorithmic Evidence for Images
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129444.svg)](https://doi.org/10.5281/zenodo.25129444)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
 **Version:** 2.0.1. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
