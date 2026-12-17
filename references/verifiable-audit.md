@@ -84,7 +84,7 @@ Regions are measured `[x, y, width, height]` pixels. `stored_pixels` uses stored
 
 Comparability flags are auditor declarations requiring actual support. ICC profiles, unsupported modes/transparency, missing tools, invalid regions, or unmet conditions yield `unverified`; do not convert originals or falsely claim alignment to pass the test. Processing records hashes of stable bytes. Perspective/light differences in scenes generally prevent naive pixel equality.
 
-Results are criterion-level `conformant`, `divergent`, or `unverified`. Exit 0 requires all requested checks conformant. No result sets visual approval or edits the manifest. `audit_ready` additionally checks actual-inspection flags, both visual passes, empty defects, and conformant evidence-backed coverage of mandatory IDs; it remains a documentary prerequisite rather than an independent visual judgment.
+Results are criterion-level `conformant`, `divergent`, or `unverified`. Exit 0 requires all requested checks conformant. No result sets visual approval or edits the manifest. `audit_ready` additionally checks actual-inspection flags, both visual passes, empty defects, and conformant evidence-backed coverage of mandatory IDs; it remains a documentary prerequisite rather than an independent visual judgment. Any substitution of evidenced structural, surface, or hardware details with a generic category prior or different variant is a blocking defect requiring `v01`–`v03` correction, never approval with minor notes.
 
 ## Defect taxonomy
 
