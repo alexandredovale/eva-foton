@@ -78,11 +78,42 @@ Fill placeholders only with confirmed evidence or authorized creative direction.
 
 Before calling, check coverage of the applicable critical criteria in the actual prompt and actual attachments. Include the observed geometry, per-instance counts, connections, and literal/graphic requirements themselves: JSON filenames alone do not transmit their contents to a raster model. Bind each important marked surface to its legible detail attachment and target-view anchors. Preserve literal text separately from artwork/layout instructions. If a mandatory detail has no usable attached evidence, record the limitation before reserving a call rather than expecting generic "preserve all details" wording to supply it.
 
-To prevent native/raster generators from blending attached references with prior knowledge of generic category items or other variants:
-- **Never name the brand, model, or product variant as a generic object class** in `OBJECT`, `TRANSFORMATION`, or `COMPOSITION`. Refer to `"the exact object shown in the attached reference photographs"` and describe only the observed geometry, construction, and counts; keep brand/model names strictly inside literal label/badge/inscription quotes.
-- **Anchor with the closest-angle primary reference** plus targeted detail crops (stored in `sys/RUN/`) for high-risk structural or surface areas rather than overloading the call with redundant angles.
 
-For a correction, cite the failed criterion, source region, observed output defect, and exact evidence-supported change. Keep the full six-block prompt and all previously conformant invariants; a correction must not silently change view, delivery, movable state, or unrelated components. Do not promise fewer corrections until evaluated on actual product runs.
+## Evidence-exclusive generation constraint
+
+The attached original photographs are the exclusive visual
+authority for product identity, geometry, components, materials,
+textures, colors, markings, proportions, and construction.
+
+The generator must not introduce, reconstruct, complete, or
+substitute product characteristics based on pretrained knowledge,
+category conventions, brand familiarity, similar products,
+external visual references, or assumptions.
+
+Only characteristics directly supported by the attached original
+photographs or explicitly documented and verified evidence may
+appear in the generated product.
+
+When a characteristic is not sufficiently supported by the
+available evidence, preserve the uncertainty. Do not invent,
+complete, extrapolate, or normalize missing visual information.
+
+Creative freedom applies exclusively to the environment,
+background, lighting, photographic composition, and other
+authorized scene elements. It never authorizes modifications
+to the evidenced product.
+
+The product must remain visually consistent with its original
+reference evidence, including unusual, atypical, incomplete,
+or unconventional characteristics.
+
+Any unsupported product detail constitutes an evidence
+conformity failure and must be rejected during visual auditing.
+
+Never use the brand, model, or product variant as a generic
+object-class prompt. Refer to it as "the exact object shown
+in the attached original reference photographs".
+
 
 ## Premium execution by mode
 
