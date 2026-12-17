@@ -20,6 +20,18 @@ $eva-foton standard studio
 $eva-foton studio --res 4K --ratio 3:2
 ```
 
+### Comparação rápida: `standard` vs `advanced`
+
+Os dois perfis aplicam exatamente o mesmo rigor de evidências, preservação exata de logotipos e inscrições, isolamento anti-prior, auditoria visual em dois passes e limite `v00`-`v03`. A diferença está apenas no controle criativo e na estrutura de saída:
+
+| Aspecto | `standard` (padrão) | `advanced` |
+|---|---|---|
+| Finalidade | Fotos limpas de estúdio com fundo neutro (sem ambiente, adereços ou pessoas). | Controle criativo de estúdio (`advanced studio`) ou cenários/uso real (`scene`, `ugc`, `lifestyle`). |
+| Quantidade de saídas | Sempre **1 saída por foto original** enviada. | Segue `scene.json` ou `--cases N` nos modos com cenário; 1 por original em `advanced studio`. |
+| Opções criativas | Recusadas: aceita apenas entrega (`--res`, `--ratio`) e gerador (`--api` / modelo). | Libera `--lighting`, `--style`, `--framing`, `--camera-*`, `--people`, `--action`, `--config`, `--scene` e `auto`/`custom`. |
+| Atalho de chamada | `$eva-foton` ou `$eva-foton studio` | Chamar `scene`, `ugc` ou `lifestyle` ativa `advanced` automaticamente. |
+| Gerador (`--api`) | Independente: nativo por padrão, API Gemini com `--api`. | Independente: nativo por padrão, API Gemini com `--api`. |
+
 ## 2. Gramática completa dos comandos e famílias válidas
 
 O gerador é uma escolha independente em todas as famílias de comandos: sem `--api`, use o gerador nativo; com `--api`, use a API Gemini configurada. Isso também se aplica ao estúdio standard e às duas estratégias auto/custom. `--api` sozinho não seleciona Advanced. Uma chave salva ou um valor de gerador no JSON não ativa a API sem a opção na chamada atual.
@@ -172,7 +184,7 @@ Use $eva-foton to create two autonomous premium UGC cases for the audited object
 
 Na entrada programática, `--instructions` preserva a solicitação exata e `--language` registra seu idioma. Quando uma tradução é necessária, o agente preenche `user_input.english_text`, protege textos literais entre aspas e caminhos, verifica a equivalência semântica, marca a tradução como revisada, resolve os campos estruturados e desativa `semantic_review_required`. Fornecer apenas `--english-instructions` não comprova que essa revisão ocorreu. Uma revisão pendente bloqueia a geração que depende dela.
 
-O texto do produto nas fontes não faz parte do conteúdo a ser traduzido: idioma, acentos, números, redação, desenho dos símbolos, tipografia e posicionamento permanecem requisitos de evidência. Os prompts dos executores em inglês citam esses textos literais das fontes sem alterá-los. Preserve o texto original do usuário separadamente, em vez de substituí-lo pela tradução.
+O texto do produto nas fontes não faz parte do conteúdo a ser traduzido: idioma, acentos, números, redação, desenho dos símbolos, tipografia e posicionamento permanecem requisitos de evidência. Os prompts dos executores em inglês citam esses textos literais das fontes sem alterá-los, mantêm logotipos e emblemas originais 100% inalterados em seu desenho nas superfícies físicas designadas (`surface_scoped_mark`) e proíbem usar marcas reconhecíveis para puxar geometria pré-treinada de outras edições da marca sobre o objeto. Preserve o texto original do usuário separadamente, em vez de substituí-lo pela tradução.
 
 ## 9. Prioridade e combinações inválidas
 
@@ -189,7 +201,17 @@ Aplique os padrões configurados, depois a configuração JSON e então as opç�
 - Instruções operacionais em inglês, um plano autônomo concluído e baseado em evidências quando solicitado e a conformidade das evidências antes da geração são necessários antes da execução raster.
 - O contrato resolvido e as configurações de entrega ficam fixos após o início do lote. Mudanças a partir desse momento exigem um novo lote explicitamente solicitado.
 
-## 10. Modelos editáveis e normalização local
+## 10. O que é validado em código vs. o que é instrução semântica da IA
+
+Opções criativas como `--lighting`, `--style`, `--camera-*`, `--framing`, `--people`, `--action`, `--scene-type` e `--scene-description` combinam **checagens determinísticas em Python** com **interpretação semântica e auditoria visual pela IA**:
+
+| Camada | O que é validado deterministicamente (Python) | O que é semântico (agente de IA e auditoria visual) |
+|---|---|---|
+| Entrada e contrato (`scripts/request_contract.py`) | Valida strings não vazias, recusa opções criativas quando `standard` é forçado, recusa campos de ambientação em `studio`, promove o perfil para `advanced` quando há opções criativas sem perfil explícito e valida os tipos do JSON. | Traduz instruções, converte linguagem natural em campos em inglês, detecta contradições semânticas entre texto livre e opções e compila `--lighting` e demais campos no prompt de seis blocos (`LIGHTING`, `COMPOSITION`, `BACKGROUND`, etc.). |
+| Pré-geração e congelamento (`scripts/generate_image.py`, `scripts/evidence.py`) | Congela o SHA-256 de `execution_request.json` dentro de `image_settings.json` para impedir alteração silenciosa da direção no meio do lote; valida vínculos de evidência e travas anti-prior/preservação de logotipo (`--prompt`). | Verifica se o cenário ou a iluminação solicitada não contradiz as evidências confirmadas do produto (como lado de operação ou estados suportados). |
+| Inspeção da saída (`scripts/audit_regions.py`, Passe 1 e Passe 2) | Compara média RGB ou pixels alinhados apenas em regiões isoladas sob condições controladas declaradas, ou extrai recortes nativos a 100% (`--extract-crops`). **Não** mede direção da luz, estilo fotográfico nem clima da cena. | Abre a imagem gerada no **Passe 1** e no **Passe 2** para julgar visualmente se a iluminação, o enquadramento, o estilo e o cenário renderizados atendem à direção criativa pedida e às evidências do produto. |
+
+## 11. Modelos editáveis e normalização local
 
 Comece por [estúdio Advanced](examples/advanced-studio.json), [UGC custom Advanced](examples/advanced-ugc.json), [UGC autônomo](examples/autonomous-ugc.json) ou [Lifestyle Advanced](examples/advanced-lifestyle.json). Preencha somente os controles opcionais desejados. Detalhes desconhecidos do produto permanecem desconhecidos; campos criativos nulos não acrescentam instruções explícitas. As configurações são contratos em inglês parciais ou completos. Consulte [contrato de execução](references/execution-contract.md) para conhecer cada campo normalizado e as responsabilidades da IA.
 
@@ -205,7 +227,7 @@ python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --s
 
 O auxiliar imprime JSON e não grava arquivos nem chama APIs. O agente salva o resultado resolvido como `SKU/sys/RUN/execution_request.json`, usando as regras de propriedade exclusiva e gravação atômica do lote. As solicitações podem exigir revisão semântica ou um plano automático elaborado após a normalização; elas não ficam automaticamente prontas para geração.
 
-## 11. Configuração opcional da API Gemini
+## 12. Configuração opcional da API Gemini
 
 A geração nativa não exige `INSTALL.cmd` nem uma chave. Para uso da API Gemini explicitamente solicitado, execute `INSTALL.cmd` no Windows ou `python scripts/install.py` em um terminal interativo. O instalador lê a chave de forma privada e a armazena fora da skill, protegida pelo DPAPI do Windows ou por um arquivo Unix com permissão 0600. Nunca coloque a chave no chat, em argumentos, exemplos ou arquivos do pacote. A configuração não realiza chamada paga de teste e não autoriza, por si só, a geração.
 
@@ -243,13 +265,15 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 
 Com `--api`, a escolha automática é `--nano3`. O JSON de execução pode definir `generation_model`; uma opção explícita de modelo substitui esse valor. Sem `--api`, um modelo salvo é removido do contrato resolvido e passa a null; opções explícitas de modelo são recusadas. Escolher um modelo não seleciona Advanced. O arquivo público `references/gemini-models.json` define os atalhos e as resoluções conhecidas; `--model` aceita IDs atuais/futuros diretamente, sem uma lista fechada em Python. O ID completo selecionado é enviado, registrado e congelado. Aceitar um ID desconhecido não garante compatibilidade nem acesso da conta; falhas nunca provocam troca de modelo. Preserve modelo e contrato na retomada. Detalhes e fontes oficiais: [seleção de modelos Gemini](references/gemini-model-selection.md).
 
-## 12. Retomada, auditoria e entrega
+## 13. Retomada, auditoria e entrega
 
 Para retomar, identifique SKU/RUN e peça para continuar. Preserve os hashes do inventário, os contratos em inglês, o modelo, os parâmetros de entrega, as seleções aprovadas, a propriedade exclusiva da execução e o histórico cumulativo de tentativas. Reconcilie imagens existentes sem auditoria e operações de resultado desconhecido antes de novas chamadas. Nunca gere novamente itens aprovados nem produza v04. O fluxo preserva os bytes das fontes, as descrições por original, uma única verdade global sem redundância, critérios rastreáveis, conformidade dos descritivos antes da geração, prompts em seis blocos, reservas, auditorias visuais, saídas medidas e relatórios incrementais.
 
 ```text
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
+python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN --prompt sys/RUN/prompts/studio_001_v00.txt
+python scripts/audit_regions.py --root AUTHORIZED_SKU --extract-crops sys/RUN/requests/isolated_crops.json
 python scripts/benchmark.py --self-test
 ```
 
-O benchmark opcional com Pillow verifica defeitos sintéticos controlados; ele não comprova a qualidade da geração com fotografias reais. A auditoria de regiões na resolução integral e a propagação existente de geometria, peças, contagens, texturas, textos e grafismos continuam obrigatórias em todos os modos. Consulte [contrato de saídas](references/output-contract.md), [auditoria verificável](references/verifiable-audit.md) e [consistência entre vistas](references/cross-view-consistency.md). Esta versão usa somente novos contratos em inglês.
+O benchmark opcional com Pillow verifica defeitos sintéticos controlados; ele não comprova a qualidade da geração com fotografias reais. A auditoria de regiões na resolução integral (separando verificações `exact_mark_fidelity` de design inalterado do logotipo original das verificações topológicas `mark_isolated_structure` de subconjuntos estruturais isolados quando houver marcas reconhecíveis) e a propagação existente de geometria, peças, contagens, texturas, textos e grafismos continuam obrigatórias em todos os modos. Consulte [contrato de saídas](references/output-contract.md), [auditoria verificável](references/verifiable-audit.md) e [consistência entre vistas](references/cross-view-consistency.md). Esta versão usa somente novos contratos em inglês.

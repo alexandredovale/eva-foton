@@ -20,6 +20,18 @@ $eva-foton standard studio
 $eva-foton studio --res 4K --ratio 3:2
 ```
 
+### Quick comparison: `standard` vs `advanced`
+
+Both profiles enforce the exact same evidence workflow, exact logo/inscription preservation, anti-prior isolation, two-pass visual auditing, and `v00`-`v03` attempt budget. They differ only in creative control and output structure:
+
+| Aspect | `standard` (default) | `advanced` |
+|---|---|---|
+| Purpose | Clean neutral-background studio photos (no environment, props, or people). | Creative studio control (`advanced studio`) or environmental/in-use scenes (`scene`, `ugc`, `lifestyle`). |
+| Output count | Always **1 output per original** photograph. | Follows `scene.json` or `--cases N` in scene modes; 1 per original in `advanced studio`. |
+| Creative options | Refused: accepts only delivery (`--res`, `--ratio`) and backend (`--api` / model). | Accepts `--lighting`, `--style`, `--framing`, `--camera-*`, `--people`, `--action`, `--config`, `--scene`, and `auto`/`custom`. |
+| Invocation shortcut | `$eva-foton` or `$eva-foton studio` | Calling `scene`, `ugc`, or `lifestyle` activates `advanced` automatically. |
+| Generator (`--api`) | Independent: native by default, Gemini API with `--api`. | Independent: native by default, Gemini API with `--api`. |
+
 ## 2. Complete command grammar and valid families
 
 Generation backend is a separate choice in every command family: without `--api`, use the native generator; with `--api`, use the configured Gemini API. This also applies to standard studio and both auto/custom strategies. `--api` alone does not select Advanced. A saved key or JSON backend value cannot activate the API without the flag in the current invocation.
@@ -172,7 +184,7 @@ Use $eva-foton to create two autonomous premium UGC cases for the audited object
 
 For programmatic intake, `--instructions` preserves the exact request and `--language` records its language. When a translation is needed, the agent supplies `user_input.english_text`, protects quoted literals and paths, checks semantic equivalence, marks the translation reviewed, resolves the structured fields, and clears `semantic_review_required`. Supplying `--english-instructions` alone does not claim this review has occurred. A pending review blocks dependent generation.
 
-Source product text is not part of the translation target: its language, accents, numbers, wording, symbol design, typography, and placement remain evidence requirements. English executor prompts quote these source literals unchanged. Preserve the original user text separately rather than replacing it with the translation.
+Source product text is not part of the translation target: its language, accents, numbers, wording, symbol design, typography, and placement remain evidence requirements. English executor prompts quote these source literals unchanged, keep original logos and emblems 100% unaltered in design on their designated physical surfaces (`surface_scoped_mark`), and prohibit using recognizable marks to pull pretrained brand or edition geometry onto the object. Preserve the original user text separately rather than replacing it with the translation.
 
 ## 9. Precedence and invalid combinations
 
@@ -189,7 +201,17 @@ Apply configured defaults, then JSON configuration, then explicit command option
 - English operational instructions, a completed evidence-grounded autonomous plan when requested, and pre-generation evidence conformity are required before raster execution.
 - The resolved contract and delivery settings are frozen once a run starts. Changes then require a new explicitly requested run.
 
-## 10. Editable templates and local normalization
+## 10. What is validated in code vs. what is semantic AI direction
+
+Creative options such as `--lighting`, `--style`, `--camera-*`, `--framing`, `--people`, `--action`, `--scene-type`, and `--scene-description` combine **deterministic Python checks** with **semantic AI interpretation and visual auditing**:
+
+| Layer | What is checked deterministically (Python) | What is semantic (AI agent & visual audit) |
+|---|---|---|
+| Input & contract (`scripts/request_contract.py`) | Validates nonempty strings, rejects creative options when `standard` is forced, rejects environmental scene fields in `studio`, promotes omitted profile to `advanced` when creative flags are present, and validates JSON field types. | Translates instructions, resolves natural-language phrasing into English fields, detects semantic contradictions across prose and flags, and compiles `--lighting` and other direction fields into the six-block prompt (`LIGHTING`, `COMPOSITION`, `BACKGROUND`, etc.). |
+| Pre-generation & freeze (`scripts/generate_image.py`, `scripts/evidence.py`) | Freezes the SHA-256 of `execution_request.json` inside `image_settings.json` so creative direction cannot silently drift mid-run; validates evidence links and six-block anti-prior/mark-preservation guards (`--prompt`). | Verifies that the authored scene or lighting brief does not contradict confirmed product evidence (e.g., operator orientation or supported states). |
+| Output inspection (`scripts/audit_regions.py`, Pass 1 & Pass 2) | Compares isolated RGB mean or aligned pixels only under declared controlled conditions, or extracts deterministic 100% native-pixel crops (`--extract-crops`). Does **not** measure light direction, photographic style, or scene mood. | Opens the generated image in **Pass 1** and **Pass 2** to visually judge whether the rendered lighting, framing, style, and scene match the requested creative direction and product evidence. |
+
+## 11. Editable templates and local normalization
 
 Start from [Advanced studio](examples/advanced-studio.json), [Advanced UGC custom](examples/advanced-ugc.json), [autonomous UGC](examples/autonomous-ugc.json), or [Advanced Lifestyle](examples/advanced-lifestyle.json). Fill only desired optional controls. Unknown product details remain unknown; null creative fields do not add explicit instructions. Configurations are partial or complete English contracts. See [execution contract](references/execution-contract.md) for every normalized field and AI responsibilities.
 
@@ -205,7 +227,7 @@ python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --s
 
 The helper prints JSON and makes no writes or API calls. The agent saves the resolved result as `SKU/sys/RUN/execution_request.json` using the run's exclusive ownership and atomic-write rules. Requests may need semantic review or an authored auto plan after normalization; they are not automatically ready for generation.
 
-## 11. Optional Gemini API configuration
+## 12. Optional Gemini API configuration
 
 Native generation requires neither `INSTALL.cmd` nor a key. For explicitly requested Gemini API use, run `INSTALL.cmd` in Windows or `python scripts/install.py` in an interactive terminal. The installer reads the key privately and stores it outside the skill, protected by Windows DPAPI or Unix file mode 0600. Never put the key in chat, arguments, examples, or package files. Configuration makes no paid test call and does not itself authorize generation.
 
@@ -243,13 +265,15 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 
 With `--api`, automatic selection is `--nano3`. Execution JSON can set `generation_model`; one explicit model option overrides it. Without `--api`, a saved model is cleared to null and explicit model flags are refused. Model choice does not select Advanced. The public `references/gemini-models.json` defines shorthand flags and known resolutions; `--model` accepts direct current/future IDs without a Python allowlist. The selected full ID is sent, recorded, and frozen. Unknown IDs are not a compatibility or account-access guarantee; failures never switch models. Keep the same model/contract on resume. Full details and official sources: [Gemini model selection](references/gemini-model-selection.md).
 
-## 12. Resume, auditing, and delivery
+## 13. Resume, auditing, and delivery
 
 To resume, identify SKU/RUN and ask to continue. Preserve inventory hashes, English contracts, model, delivery parameters, approved selections, exclusive ownership, and cumulative attempt history. Reconcile existing unaudited images and unknown operations before new calls. Never regenerate approved items or produce v04. The workflow preserves source bytes, descriptions per original, one nonredundant global truth, traceable criteria, pre-generation description conformity, six-block prompts, reservations, visual audits, measured outputs, and incremental reporting.
 
 ```text
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
+python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN --prompt sys/RUN/prompts/studio_001_v00.txt
+python scripts/audit_regions.py --root AUTHORIZED_SKU --extract-crops sys/RUN/requests/isolated_crops.json
 python scripts/benchmark.py --self-test
 ```
 
-The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md). This release uses new English contracts only.
+The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing (separating `exact_mark_fidelity` unaltered logo checks from `mark_isolated_structure` topological sub-assembly checks when recognizable marks exist) and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md). This release uses new English contracts only.

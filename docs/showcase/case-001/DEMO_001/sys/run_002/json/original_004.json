@@ -1,0 +1,77 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_004",
+  "original_file": {
+    "name": "original_004.jpeg",
+    "relative_path": "original_004.jpeg",
+    "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+    "width": 576,
+    "height": 1280
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Frontal view with the boom microphone rotated across the front",
+    "product_state": "Assembled, boom rotated toward the opposite side",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "A small light mark near the capsule tip is not resolvable at this size",
+      "Emblem face turned away"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone points toward the wearer's mouth",
+    "operator_side": "Microphone, emblem, and cable share the wearer's left earcup",
+    "control_position": "No external controls observed",
+    "sources": [
+      "original_004.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2
+    }
+  ],
+  "inscriptions_and_symbols": [],
+  "surfaces_and_textures": [],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "form_factor",
+    "boom_microphone"
+  ],
+  "referenced_global_attributes": [
+    "form_factor",
+    "boom_microphone"
+  ],
+  "critical_features": [
+    {
+      "id": "c004_boom",
+      "global_attribute_id": "boom_microphone",
+      "sources": [
+        "original_004.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Boom capsule not faceted rectangular or arm not flexible and curved"
+    },
+    {
+      "id": "c004_counts",
+      "global_attribute_id": "form_factor",
+      "sources": [
+        "original_004.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Component counts differ from the confirmed form factor"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "A small light mark near the capsule tip is not resolvable at this size",
+    "Emblem face turned away"
+  ]
+}

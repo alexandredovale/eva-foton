@@ -2,22 +2,22 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Version:** 2.0.1. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 2.0.2. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
 
-**See the workflow before installing: original photographs, custom scenes, and a documented correction.**
+**See the workflow before installing: original photographs and two custom scenes audited under 2.0.2.**
 
 <table>
-  <tr><th>Original photograph</th><th>Scene 001 / v00</th><th>Scene 002 / v01</th></tr>
+  <tr><th>Original photograph</th><th>Scene 001 / v00</th><th>Scene 002 / v00</th></tr>
   <tr>
     <td width="25%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/original_001.jpeg" alt="One of the five supplied original photographs" width="180"></a></td>
-    <td width="37%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_001_v00.jpg" alt="Selected custom scene on an architectural stone stage" width="265"></a></td>
-    <td width="38%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_002_v01.jpg" alt="Selected custom scene on a desk stand after cable-placement correction" width="265"></a></td>
+    <td width="37%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_002/scene_001_v00.jpg" alt="Selected custom scene on an architectural stone stage" width="265"></a></td>
+    <td width="38%" align="center"><a href="docs/showcase/case-001/README.md"><img src="docs/showcase/case-001/DEMO_001/img/run_002/scene_002_v00.jpg" alt="Selected custom scene on a desk stand with cable exiting the microphone-side earcup" width="265"></a></td>
   </tr>
 </table>
 
-Five originals. Two scenes selected. Three recorded attempts, including one rejected version and its correction. Display JPEGs: **6656 × 9984 pixels**. The custom brief also requests cosmetic restoration of worn padding. [Read the complete case and inspect its evidence](docs/showcase/case-001/README.md), including the rejected result, all prompts and audits, measured files, and limitations. This single case is not a general success rate.
+Five originals. Two scenes selected on their first attempt (`v00`). Display JPEGs: **6656 × 9984 pixels**. The custom brief also requests cosmetic restoration of worn padding. [Read the complete case and inspect its evidence](docs/showcase/case-001/README.md), including all prompts, `surface_scoped_mark` attributes, 100%-crop audits, measured files, and limitations. This single case is not a general success rate.
 
 ## Automatic standard operation
 
@@ -63,28 +63,28 @@ Supported resolution classes are `1K`, `2K`, `4K`, `8K`; supported adapter ratio
 
 ## Multilingual users; unchanged product inscriptions
 
-The skill understands requests in the user's language and preserves their original wording. Before execution, the agent prepares and reviews an equivalent English operational layer. This translation applies to instructions, never to product inscriptions: labels, scales, logos, warnings, and other source text retain their original language, spelling, artwork, and placement. A request in Portuguese or Spanish can therefore drive an English operational prompt while the photographed product's text remains exactly as evidenced.
+The skill understands requests in the user's language and preserves their original wording. Before execution, the agent prepares and reviews an equivalent English operational layer. This translation applies to instructions, never to product inscriptions: labels, scales, logos, warnings, and other source text retain their original language, spelling, exact graphic design, artwork, and placement unaltered, while recognizable brand logos or wordmarks remain strictly confined to their designated physical surfaces so pretrained brand/edition priors never alter the photographed object's structural geometry. A request in Portuguese or Spanish can therefore drive an English operational prompt while the photographed product's text and emblems remain exactly as evidenced.
 
 ## Evidence pipeline
 
 ```text
 Original photographs and measured hashes
-  -> individual source descriptions
-  -> product_truth.json with traceable shared attributes
+  -> individual source descriptions (pure topology, no inferred brand/edition class nouns)
+  -> product_truth.json with traceable shared attributes and surface_scoped_mark anchors
   -> description_audit.json and descriptions_conform=true
-  -> cross-view detail references and a six-block prompt
-  -> reserved native generation or explicitly authorized Gemini API call
-  -> two-pass visual audit and full-resolution region inspection
+  -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
+  -> reserved native generation or visual-first Gemini API call
+  -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
   -> incremental manifest selection and REPORT.md
 ```
 
-Keep counts per set and every visible instance, geometry, articulations, materials, textures, inscriptions, symbols, and graphics. A clearer close-up can define content and artwork on a corresponding visible surface in a wider view. Reference roles and actual attachment order are explicit; the target view retains perspective, placement, occlusion, and movable state. See [cross-view consistency](references/cross-view-consistency.md).
+Keep counts per set and every visible instance, geometry, articulations, materials, textures, inscriptions, symbols, and graphics. Every original logo, emblem, and inscription remains 100% unaltered in design on its designated surface while strictly decoupled from pretrained brand or historical-edition priors across the object's structural sub-assemblies (`prior_variant_drift` blocks approval). A clearer close-up can define content and artwork on a corresponding visible surface in a wider view. Reference roles and actual attachment order are explicit; the target view retains perspective, placement, occlusion, and movable state. See [cross-view consistency](references/cross-view-consistency.md).
 
 Every output requires visual inspection. v00 permits up to three corrections, v01-v03, with complete history. Reservations and errors consume attempts. Valid JSON, a high-resolution label, matching hashes, or a convincing preview do not independently establish product fidelity.
 
 ## Documented white-label case
 
-The [2.0.1 showcase](docs/showcase/case-001/README.md) contains five original photographs, two custom scene briefs, three JPEG results, and a normalized snapshot of every textual run artifact. The final manifest selects `scene_001_v00` and `scene_002_v01`; `scene_002_v00` was rejected for cable placement. Native PNG hashes and dimensions were checked locally; the heavy PNGs remain outside the distribution. The documentation distinguishes the user-reported agent model, recorded raster model, requested restoration, JPEG derivatives, and historical audit judgments. Public identifiers are neutral, local paths/session IDs are normalized, and provider operation IDs are removed. Demonstration images never become default evidence for other products.
+The [2.0.2 showcase](docs/showcase/case-001/README.md) contains five original photographs, two custom scene briefs, two `v00` JPEG results, and a normalized snapshot of every textual run artifact from `run_002`. Both `scene_001_v00` and `scene_002_v00` were approved on their first attempt after Pass 1 overview and Pass 2 100%-crop inspection (`exact_mark_fidelity` + `mark_isolated_structure`). Heavy native PNGs and PNG crops remain outside the distribution. Public identifiers are neutral, local paths/session IDs are normalized, and provider operation IDs are removed. Demonstration images never become default evidence for other products.
 
 ## Package and verification
 
@@ -93,9 +93,9 @@ The [2.0.1 showcase](docs/showcase/case-001/README.md) contains five original ph
 - [Execution contract](references/execution-contract.md): Advanced, translation, and autonomous planning.
 - [Fidelity JSON](references/fidelity-json.md), [art direction](references/art-direction.md), [output contract](references/output-contract.md), and [verifiable audit](references/verifiable-audit.md): evidence, generation, auditing, and resume requirements.
 - `scripts/request_contract.py`: local parameter normalization; no AI translation, scene authorship, or generation calls.
-- `scripts/inspect_files.py`, `scripts/evidence.py`: read-only inventory/integrity and evidence validation using Python 3.11+ standard library.
-- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: optional Gemini API integration and protected personal configuration.
-- `scripts/audit_regions.py`, `scripts/benchmark.py`: optional Pillow region comparisons and seven-case synthetic checks. No automatic dependency installation, OCR, or C2PA.
+- `scripts/inspect_files.py`, `scripts/evidence.py`: read-only inventory/integrity, surface-scoped mark/prompt anti-prior validation, and evidence validation using Python 3.11+ standard library.
+- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: optional Gemini API integration (anchoring reference pixels before prompt text) and protected personal configuration.
+- `scripts/audit_regions.py`, `scripts/benchmark.py`: optional Pillow region comparisons, atomic 100% native-pixel isolated crop extraction under `sys/RUN/`, and seven-case synthetic checks. No automatic dependency installation, OCR, or C2PA.
 - `examples/`: English Advanced request templates. Their null creative fields are intentionally editable.
 - [Documented showcase](docs/showcase/case-001/README.md): authorized original/result JPEGs, complete normalized run records, independent file checks, and the correction history; documentation only, not a resumable run.
 

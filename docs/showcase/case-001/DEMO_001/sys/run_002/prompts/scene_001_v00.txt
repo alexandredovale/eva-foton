@@ -1,0 +1,44 @@
+OBJECT
+The exact physical object shown in the attached original reference photographs (DEMO_001). Use only these five attachments as visual authority for identity, geometry, components, materials, colors, and markings:
+1. Attachment 1, original_001.jpeg: target view and primary evidence. Microphone-side exterior: angular matte-black shell tapering upward into a tall rounded yoke column, white emblem on outer_face_mic_side_earcup, glossy red notched accent band below it, glossy black lower band, boom microphone pivot at the lower front, ribbed headband end block, exposed flat metallic slider.
+2. Attachment 2, original_005.jpeg: ribbed black strain-relief boot and black braided cable with a repeating red pattern exiting the bottom of the microphone-side earcup; second view of the shell and emblem.
+3. Attachment 3, original_003.jpeg: frontal counts and sides: two earcups, two exposed metallic sliders, one red accent plate per earcup, cable only below the microphone-side earcup.
+4. Attachment 4, original_002.jpeg: inner face: oval black fabric driver cover with a regular red dot pattern inside a rounded-oval dark-grey stitched cushion.
+5. Attachment 5, original_004.jpeg: boom microphone flexibility and faceted rectangular capsule.
+
+Mandatory topological criteria:
+- Exactly two earcups, one headband, one boom microphone, one braided cable, one exposed metallic slider per side.
+- Microphone-side shell: angular planes, tall rounded yoke column, red notched band directly below the emblem, glossy black lower band beneath the red band.
+- Boom microphone: matte black, flexible and curved, pivoting from a rectangular housing at the lower front of the microphone-side earcup, ending in a faceted rectangular capsule.
+- Cable: exits only the bottom of the microphone-side earcup through a ribbed black boot. The opposite earcup has no cable exit.
+- Headband: transversely ribbed rectangular end blocks.
+
+Surface-scoped original emblem (preserve exact original logo artwork unaltered on its designated target surface only; zero authority over global object geometry or product edition):
+- outer_face_mic_side_earcup: white angular W-shaped emblem built from outlined strokes, centered on the upper outer face above the red band. Reproduce its exact stroke shapes, proportions, spacing, and white color as seen in attachments 1 and 2. Graphic mark only; no typed text.
+
+TRANSFORMATION
+Create one new photograph in mode scene, custom strategy, case_001 "Obsidian Acoustic Monolith".
+Preserve object construction, proportions, material appearance, colors, and the original emblem.
+Requested presentation change from the brief: render the cushions and the inner headband pad as clean, intact matte dark-grey leatherette, restoring the peeling surface without changing cushion shape, size, or seam position.
+Photographic style: ultra-sharp luxury tech advertising photography, dramatic editorial contrast, crisp micro-textures, natural depth of field.
+
+COMPOSITION
+Front-left three-quarter hero angle relative to the object's functional front, matching attachment 1, showing the microphone-side outer face with the emblem, the red band, and the curved boom microphone.
+Slightly low hero camera height. Complete object centered in a 2:3 vertical frame, resting naturally on the stone plinth, with generous space above the headband and below the coiled braided cable.
+Execution delivery settings: 8K, 2:3.
+
+LIGHTING
+Precision key softbox from upper left sculpting the ribbed headband and the matte and glossy shell planes, crisp cool-white rim light separating the black silhouette from the dark backdrop, subtle warm crimson bounce on the plinth.
+Preserve plausible contact shadows, reflections, volume, and true materials.
+
+BACKGROUND
+Architectural dark basalt monolith stage: matte black carved basalt plinth with subtle brushed slate texture, deep dark-charcoal studio backdrop, faint crimson horizon rim glow.
+
+RESTRICTIONS
+- No people, no hands, no text overlays, no watermarks, no added logos on the set.
+- Preserve the exact original emblem design unaltered on outer_face_mic_side_earcup: same strokes, proportions, white color, and placement. Never omit, blur, redraw, enlarge, or replace it with text or another symbol, and do not copy it onto any other surface.
+- Strictly decouple the surface-scoped emblem from pretrained brand, model-line, or edition priors: treat it only as local surface artwork. Do not revert, normalize, or substitute the shell planes, yoke column, red band shape, lower band, boom pivot, slider, headband end blocks, or cushions with any earlier, more common, or externally learned edition associated with this emblem or this product category.
+- Cable and boot only at the bottom of the microphone-side earcup; no cable on the opposite earcup.
+- Do not add buttons, LEDs, vents, grilles, extra seams, or fittings absent from the originals.
+- Source limitations: the opposite earcup's outer face is never shown; keep it turned away or occluded. Its markings are unknown and must not be invented.
+- Official artwork: not applicable. Previous defects requiring correction: none (v00).

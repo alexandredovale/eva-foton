@@ -31,13 +31,14 @@ Planes remain planes. Glass does not become metal, brushed metal does not become
 
 ```text
 OBJECT
-Product {SKU}, exclusively according to original references {SOURCES}.
+The exact physical object shown in the attached original reference photographs ({SKU}), exclusively according to original references {SOURCES}.
 Individual source description: {INDIVIDUAL_JSON}.
 Nonredundant global evidence: {GLOBAL_JSON}.
-Mandatory criteria and applicable SKU invariants: {CRITERIA_AND_INVARIANTS}.
+Mandatory topological criteria and applicable SKU invariants: {CRITERIA_AND_INVARIANTS}.
 Actual attachment order, view/detail roles, target surfaces, and anchors:
 {REFERENCE_ROLES_BY_REGION}.
-Literal product inscriptions: {UNCHANGED_SOURCE_LITERALS}.
+Surface-scoped literal inscriptions and original emblems (preserve exact original logo/artwork design unaltered on each designated target surface only; zero authority over global object geometry or product edition):
+{SURFACE_SCOPED_SOURCE_LITERALS_AND_EMBLEMS}.
 
 TRANSFORMATION
 Create one new photograph in the requested mode: {MODE_AND_STRATEGY}.
@@ -63,6 +64,17 @@ its perspective, scale, curvature, material, light, and occlusions.
 Do not inherit a different movable state from the close-up.
 Do not translate labels, redraw logos as typed text, invent unreadable
 content, enlarge inscriptions, alter design, or add unsupported claims.
+Preserve the exact original design, artwork, typography, proportions,
+color, and placement of every evidenced logo, emblem, symbol, and
+inscription on its designated target surface; never omit, censor, blur,
+or modify original marks.
+Strictly decouple every visible brand mark, logo, emblem, and wordmark
+from pretrained brand, model-line, or edition priors: treat each mark
+solely as local surface artwork/typography on its target surface and do
+not revert, normalize, or substitute any structural contour, housing
+internal geometry, aperture subdivision, seam topology, surface relief,
+or sub-assembly with an earlier, more common, or externally learned
+edition associated with that mark.
 Source limitations: {LIMITATIONS}.
 Official artwork and its source relationship: {ARTWORK_OR_NOT_APPLICABLE}.
 Previous defects requiring correction: {DEFECTS_OR_NONE_FOR_V00}.
@@ -111,8 +123,13 @@ Any unsupported product detail constitutes an evidence
 conformity failure and must be rejected during visual auditing.
 
 Never use the brand, model, or product variant as a generic
-object-class prompt. Refer to it as "the exact object shown
-in the attached original reference photographs".
+object-class prompt, and never list commercial wordmarks as unscoped
+global keywords at the top of the prompt. Refer to the subject as
+"the exact physical object shown in the attached original reference
+photographs", keep every evidenced logo, emblem, and inscription 100%
+unaltered in its original graphic design, and bind it strictly to its
+designated `target_surface` so pretrained brand priors cannot rewrite
+the photographed structural revision.
 
 
 ## Premium execution by mode

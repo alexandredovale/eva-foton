@@ -1,4 +1,4 @@
 interface:
   display_name: "EVA Foton"
   short_description: "Audited studio, scene, UGC, and Lifestyle product images"
-  default_prompt: "Use $eva-foton to run the automatic standard studio evidence workflow, or apply Advanced custom or autonomous scene, UGC, and Lifestyle direction while preserving original product identity and inscriptions."
+  default_prompt: "Use $eva-foton to run the automatic standard studio evidence workflow, or apply Advanced custom or autonomous scene, UGC, and Lifestyle direction while preserving original product identity, inscriptions, and exact logo designs without pretrained brand-prior drift."

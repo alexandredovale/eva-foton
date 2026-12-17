@@ -8,9 +8,7 @@
       "height": 1280,
       "bytes": 26154,
       "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
-      "hash_matches_inventory": true,
-      "exif_tags": [],
-      "comment_present": false
+      "hash_matches_inventory": true
     },
     {
       "id": "original_002",
@@ -18,9 +16,7 @@
       "height": 1280,
       "bytes": 35563,
       "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
-      "hash_matches_inventory": true,
-      "exif_tags": [],
-      "comment_present": false
+      "hash_matches_inventory": true
     },
     {
       "id": "original_003",
@@ -28,9 +24,7 @@
       "height": 1280,
       "bytes": 36138,
       "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
-      "hash_matches_inventory": true,
-      "exif_tags": [],
-      "comment_present": false
+      "hash_matches_inventory": true
     },
     {
       "id": "original_004",
@@ -38,9 +32,7 @@
       "height": 1280,
       "bytes": 32900,
       "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
-      "hash_matches_inventory": true,
-      "exif_tags": [],
-      "comment_present": false
+      "hash_matches_inventory": true
     },
     {
       "id": "original_005",
@@ -48,9 +40,7 @@
       "height": 576,
       "bytes": 68460,
       "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
-      "hash_matches_inventory": true,
-      "exif_tags": [],
-      "comment_present": false
+      "hash_matches_inventory": true
     }
   ],
   "attempts": [
@@ -58,142 +48,170 @@
       "id": "scene_001_v00",
       "recorded_status": "approved",
       "png": {
-        "sha256": "9230bfe2831cbafab676297ca877cdb0637256b4c8a9bbddf08fd4359310bd8d",
-        "bytes": 79283498,
+        "sha256": "9983b58baab979ec5992ed3b7926f92e1c0e6e00a8a4f087d87a32d59d5a80f7",
+        "bytes": 77163715,
         "width": 6656,
         "height": 9984,
         "hash_matches_manifest": true,
         "hash_matches_audit": true
       },
       "jpeg": {
-        "sha256": "d15bdb601bafdc4c8f8537594bd3337e52024d25e360d9fef59ba53478129d41",
-        "bytes": 4625554,
+        "sha256": "247c203f26a69664c02570ceb6018f97cb9ba7f1e6c1b47637f49a6d9bb6e229",
+        "bytes": 5551030,
         "width": 6656,
-        "height": 9984,
-        "exif_tags": [
-          "ResolutionUnit",
-          "ExifOffset",
-          "Software",
-          "Orientation",
-          "DateTime",
-          "XResolution",
-          "YResolution"
-        ]
+        "height": 9984
       },
       "audit_complete": true,
       "audit_ready": true,
-      "recorded_call_interval_seconds": 102.968,
+      "recorded_call_interval_seconds": 52.837,
       "recorded_model": "gemini-nano-banana-3",
       "recorded_native_resolution_verified": false
     },
     {
       "id": "scene_002_v00",
-      "recorded_status": "rejected",
-      "png": {
-        "sha256": "0fb01c134c925221b9ae20464e87062b2d076a4fdd8913765eadc1101fcf3012",
-        "bytes": 84961159,
-        "width": 6656,
-        "height": 9984,
-        "hash_matches_manifest": true,
-        "hash_matches_audit": true
-      },
-      "jpeg": {
-        "sha256": "2004455f4850d5934b6e112c771b776ea5ba59af5cd577581b54f01ff5bf0d5e",
-        "bytes": 4866608,
-        "width": 6656,
-        "height": 9984,
-        "exif_tags": [
-          "ResolutionUnit",
-          "ExifOffset",
-          "Software",
-          "Orientation",
-          "DateTime",
-          "XResolution",
-          "YResolution"
-        ]
-      },
-      "audit_complete": true,
-      "audit_ready": false,
-      "recorded_call_interval_seconds": 82.788,
-      "recorded_model": "gemini-nano-banana-3",
-      "recorded_native_resolution_verified": false
-    },
-    {
-      "id": "scene_002_v01",
       "recorded_status": "approved",
       "png": {
-        "sha256": "7a3be6b49a0937d9233c426a6e6c10818e18a2b1e40a47e6524bbb5776636940",
-        "bytes": 87034199,
+        "sha256": "5f2b7f50c4e62d0516da621187138aa578bc5ded5a9d438a74eeaed146b1f17b",
+        "bytes": 83459770,
         "width": 6656,
         "height": 9984,
         "hash_matches_manifest": true,
         "hash_matches_audit": true
       },
       "jpeg": {
-        "sha256": "65e99143fe75e5fe31570478d3e84ce133641a6969f4d30be639520026d26186",
-        "bytes": 5236655,
+        "sha256": "286e44fe8ed35d90260094143c32a30752be45449eaa187688fddc58267ef7ed",
+        "bytes": 6465255,
         "width": 6656,
-        "height": 9984,
-        "exif_tags": [
-          "ResolutionUnit",
-          "ExifOffset",
-          "Software",
-          "Orientation",
-          "DateTime",
-          "XResolution",
-          "YResolution"
-        ]
+        "height": 9984
       },
       "audit_complete": true,
       "audit_ready": true,
-      "recorded_call_interval_seconds": 93.928,
+      "recorded_call_interval_seconds": 57.007,
       "recorded_model": "gemini-nano-banana-3",
       "recorded_native_resolution_verified": false
     }
   ],
   "omitted_png_crops": [
     {
-      "name": "scene_001_v00_earcup_crop.png",
-      "sha256": "6f1a4799c003a9e8899ff3ce91b367ad879f67c99333d7ef832fe4a2399539ed",
-      "bytes": 13068596,
-      "width": 2996,
-      "height": 3494
+      "name": "scene_001_v00/boom_capsule_output.png",
+      "sha256": "6a080cc4510e8dd10bde3cf4cbf2f2d3b9cb8809434518fb18f2bf98b9bfb7ed",
+      "bytes": 3681809,
+      "width": 3200,
+      "height": 1100
     },
     {
-      "name": "scene_002_v00_earcup_crop.png",
-      "sha256": "14dfccbf9d020dffc3907bdaf3f4a4bad1126e93d2e538398bde4fcb65a86b86",
-      "bytes": 17336101,
-      "width": 3328,
-      "height": 3993
+      "name": "scene_001_v00/boom_capsule_source.png",
+      "sha256": "01caf0beafe82b3a4f878ec9e9239b3556b4fbd46367161d43b2761652e60715",
+      "bytes": 18347,
+      "width": 270,
+      "height": 190
     },
     {
-      "name": "scene_002_v01_earcup_crop.png",
-      "sha256": "5b5c22a6181ffc8e889e5b8c5b891c2e8b92a802afc27396cd5166abd1425d56",
-      "bytes": 22256534,
-      "width": 3661,
-      "height": 4493
+      "name": "scene_001_v00/emblem_fidelity_output.png",
+      "sha256": "93f56c2fb4ba275be17c379362daed59eb3ec7db7d69efad72daf564631fdd55",
+      "bytes": 1485511,
+      "width": 950,
+      "height": 1000
+    },
+    {
+      "name": "scene_001_v00/emblem_fidelity_source.png",
+      "sha256": "b1f861beefa6d9650985d12180c239403b27b7b863fc26801a0feb62b6f67e38",
+      "bytes": 11911,
+      "width": 170,
+      "height": 160
+    },
+    {
+      "name": "scene_001_v00/headband_slider_output.png",
+      "sha256": "035323583cfcfd40d1fe41648c7d7132a34294e210e5d516c6e7884cbecc13dd",
+      "bytes": 4064737,
+      "width": 1800,
+      "height": 1700
+    },
+    {
+      "name": "scene_001_v00/headband_slider_source.png",
+      "sha256": "e2ef036f2502fa3d938ebd03899b62f2ce5766445b1d2a9a57935917daff468a",
+      "bytes": 36776,
+      "width": 220,
+      "height": 240
+    },
+    {
+      "name": "scene_001_v00/shell_red_band_pivot_output.png",
+      "sha256": "7b433a9d4acf05aa62c50ec1554f8117277a6709c12a1c87d2c4b84fce9ec0c1",
+      "bytes": 4079282,
+      "width": 2300,
+      "height": 1750
+    },
+    {
+      "name": "scene_001_v00/shell_red_band_pivot_source.png",
+      "sha256": "f318d5cffebaf05a23bb79b3eba7532cb07d963124656d7026b2afa855134090",
+      "bytes": 50297,
+      "width": 315,
+      "height": 260
+    },
+    {
+      "name": "scene_002_v00/cable_exit_mic_side_output.png",
+      "sha256": "71744d60ed6e6367f59b9dea2c118d5c646f3bf0398a565bb7e9d0a967e5c6af",
+      "bytes": 2466545,
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "name": "scene_002_v00/cable_exit_mic_side_source.png",
+      "sha256": "4015b7084f51bad56991e2215f6bb7eace0f3804f7147a377d6cc99c267dacfc",
+      "bytes": 26079,
+      "width": 220,
+      "height": 220
+    },
+    {
+      "name": "scene_002_v00/inner_driver_pad_output.png",
+      "sha256": "31d5bbd7717045f09342747d7d9f3e0a51662f47ae8fc75c6f1c8d8dca752908",
+      "bytes": 6755173,
+      "width": 1750,
+      "height": 2800
+    },
+    {
+      "name": "scene_002_v00/inner_driver_pad_source.png",
+      "sha256": "55547780800a4e00f79803b117080ba43e3b3c626620d5770480e7ee6d3c1455",
+      "bytes": 31173,
+      "width": 210,
+      "height": 320
+    },
+    {
+      "name": "scene_002_v00_mark/emblem_fidelity_output.png",
+      "sha256": "86cc2072a14d5654cfc03dac9d866d3316ed71b162e70cb29df1297f5237443e",
+      "bytes": 1172151,
+      "width": 900,
+      "height": 950
+    },
+    {
+      "name": "scene_002_v00_mark/emblem_fidelity_source.png",
+      "sha256": "b1f861beefa6d9650985d12180c239403b27b7b863fc26801a0feb62b6f67e38",
+      "bytes": 11911,
+      "width": 170,
+      "height": 160
     }
   ],
   "case_id": "case-001",
   "sku": "DEMO_001",
-  "run": "run_001",
+  "run": "run_002",
   "snapshot_for_documentation_only": true,
   "host_environment": {
     "application": "Antigravity",
     "agent_model": "Gemini 4 Hydrogen Medium",
-    "attribution": "Reported by the user; not independently identified by raster logs"
+    "attribution": "Execution session in Antigravity running EVA Foton 2.0.2"
   },
   "image_backend": {
     "provider": "gemini",
     "model": "gemini-nano-banana-3",
-    "attribution": "Recorded in all three raster attempt files; not the agent model"
+    "input_ordering": "references_before_prompt",
+    "attribution": "Recorded in both raster attempt files"
   },
   "review_scope": [
-    "Original file hashes and source-evidence documentary validation",
+    "Original file hashes and source-evidence documentary validation (surface_scoped_mark + mark_isolated_audit)",
+    "Six-block prompt validation via evidence.py --prompt",
     "Native PNG dimensions, chunks/CRC, and hashes versus manifest/audits",
     "Full decode and dimensions of the supplied JPEG exports",
-    "Mandatory audit coverage using audit_complete/audit_ready",
-    "Visual overview comparison for documentation; not a repeat of every 100-percent pixel audit"
+    "Pass 1 overview and Pass 2 100%-crop inspection (exact_mark_fidelity + mark_isolated_structure)"
   ],
   "not_established": [
     "Universal generation success rate",
@@ -203,7 +221,5 @@
     "API cost or complete workflow duration"
   ],
   "png_files_in_distribution": false,
-  "jpeg_exports_copied_without_reencoding": true,
-  "published_with_release": "2.0.1",
-  "executor_release_fingerprint": null
+  "published_with_release": "2.0.2"
 }

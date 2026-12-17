@@ -1,0 +1,99 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_005",
+  "original_file": {
+    "name": "original_005.jpeg",
+    "relative_path": "original_005.jpeg",
+    "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+    "width": 1280,
+    "height": 576
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Object resting on a desk, microphone-side shell toward the camera, cable boot visible",
+    "product_state": "Resting, boom folded along the shell",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Emblem only partly visible near the frame edge",
+      "Unrelated desk objects and cables in the background"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone points toward the wearer's mouth",
+    "operator_side": "Microphone, emblem, and cable share the wearer's left earcup",
+    "control_position": "No external controls observed",
+    "sources": [
+      "original_005.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2
+    }
+  ],
+  "inscriptions_and_symbols": [
+    {
+      "id": "mic_side_emblem",
+      "type": "graphic_mark",
+      "literal_text": null,
+      "surface": "outer_face_mic_side_earcup",
+      "readability": "partial"
+    }
+  ],
+  "surfaces_and_textures": [],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "mic_side_emblem",
+    "cable_exit",
+    "earcup_shell_topology",
+    "inner_driver_cover"
+  ],
+  "referenced_global_attributes": [
+    "mic_side_emblem",
+    "cable_exit",
+    "earcup_shell_topology",
+    "inner_driver_cover"
+  ],
+  "critical_features": [
+    {
+      "id": "c005_cable",
+      "global_attribute_id": "cable_exit",
+      "sources": [
+        "original_005.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Ribbed boot missing, cable not braided black with a red pattern, or exit on the opposite earcup"
+    },
+    {
+      "id": "c005_shell",
+      "global_attribute_id": "earcup_shell_topology",
+      "sources": [
+        "original_005.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Shell geometry substituted by a different form"
+    },
+    {
+      "id": "c005_emblem",
+      "global_attribute_id": "mic_side_emblem",
+      "sources": [
+        "original_005.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": false,
+      "rejection_condition": "Emblem altered or applied to the wrong surface"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Emblem only partly visible near the frame edge",
+    "Unrelated desk objects and cables in the background"
+  ]
+}

@@ -2,22 +2,22 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 2.0.1. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 2.0.2. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
-**Veja o fluxo antes de instalar: fotografias originais, cenários personalizados e uma correção documentada.**
+**Veja o fluxo antes de instalar: fotografias originais e dois cenários personalizados auditados na 2.0.2.**
 
 <table>
-  <tr><th>Fotografia original</th><th>Cenário 001 / v00</th><th>Cenário 002 / v01</th></tr>
+  <tr><th>Fotografia original</th><th>Cenário 001 / v00</th><th>Cenário 002 / v00</th></tr>
   <tr>
     <td width="25%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/original_001.jpeg" alt="Uma das cinco fotografias originais fornecidas" width="180"></a></td>
-    <td width="37%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_001_v00.jpg" alt="Cenário personalizado selecionado sobre uma base arquitetônica de pedra" width="265"></a></td>
-    <td width="38%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_001/scene_002_v01.jpg" alt="Cenário personalizado selecionado sobre um suporte de mesa após corrigir a posição do cabo" width="265"></a></td>
+    <td width="37%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_002/scene_001_v00.jpg" alt="Cenário personalizado selecionado sobre uma base arquitetônica de pedra" width="265"></a></td>
+    <td width="38%" align="center"><a href="docs/showcase/case-001/README.pt-BR.md"><img src="docs/showcase/case-001/DEMO_001/img/run_002/scene_002_v00.jpg" alt="Cenário personalizado selecionado sobre suporte de mesa com cabo saindo da concha do microfone" width="265"></a></td>
   </tr>
 </table>
 
-Cinco originais. Dois cenários selecionados. Três tentativas registradas, incluindo uma versão rejeitada e sua correção. JPEGs de exibição: **6656 × 9984 pixels**. O briefing também solicita restauração cosmética do revestimento desgastado. [Leia o caso completo e examine as evidências](docs/showcase/case-001/README.pt-BR.md), incluindo o resultado rejeitado, todos os prompts e auditorias, os arquivos medidos e as limitações. Este caso isolado não representa uma taxa geral de sucesso.
+Cinco originais. Dois cenários selecionados na primeira tentativa (`v00`). JPEGs de exibição: **6656 × 9984 pixels**. O briefing também solicita restauração cosmética do revestimento desgastado. [Leia o caso completo e examine as evidências](docs/showcase/case-001/README.pt-BR.md), incluindo todos os prompts, atributos `surface_scoped_mark`, auditorias com recortes a 100%, arquivos medidos e limitações. Este caso isolado não representa uma taxa geral de sucesso.
 
 ## Operação standard automática
 
@@ -63,28 +63,28 @@ As classes de resolução aceitas são `1K`, `2K`, `4K`, `8K`; as proporções a
 
 ## Usuários de diferentes idiomas; inscrições do produto preservadas
 
-A skill compreende solicitações no idioma do usuário e preserva sua redação original. Antes da execução, o agente prepara e revisa uma camada operacional equivalente em inglês. Essa tradução aplica-se às instruções, nunca às inscrições do produto: etiquetas, escalas, logotipos, avisos e outros textos das fontes mantêm o idioma, a grafia, o desenho e o posicionamento originais. Assim, uma solicitação em português ou espanhol pode orientar um prompt operacional em inglês enquanto o texto do produto fotografado permanece exatamente como demonstrado pelas evidências.
+A skill compreende solicitações no idioma do usuário e preserva sua redação original. Antes da execução, o agente prepara e revisa uma camada operacional equivalente em inglês. Essa tradução aplica-se às instruções, nunca às inscrições do produto: etiquetas, escalas, logotipos, avisos e outros textos das fontes mantêm o idioma, a grafia, o desenho gráfico exato e o posicionamento originais inalterados, enquanto logotipos ou marcas reconhecíveis ficam estritamente confinados às suas superfícies físicas de destino para que priors externos pré-treinados de marca ou edição nunca alterem a geometria estrutural fotografada. Assim, uma solicitação em português ou espanhol pode orientar um prompt operacional em inglês enquanto o texto e os emblemas do produto fotografado permanecem exatamente como demonstrado pelas evidências.
 
 ## Fluxo de evidências
 
 ```text
 Original photographs and measured hashes
-  -> individual source descriptions
-  -> product_truth.json with traceable shared attributes
+  -> individual source descriptions (pure topology, no inferred brand/edition class nouns)
+  -> product_truth.json with traceable shared attributes and surface_scoped_mark anchors
   -> description_audit.json and descriptions_conform=true
-  -> cross-view detail references and a six-block prompt
-  -> reserved native generation or explicitly authorized Gemini API call
-  -> two-pass visual audit and full-resolution region inspection
+  -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
+  -> reserved native generation or visual-first Gemini API call
+  -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
   -> incremental manifest selection and REPORT.md
 ```
 
-Preserve contagens por conjunto e por instância visível, geometria, articulações, materiais, texturas, inscrições, símbolos e grafismos. Um close mais nítido pode definir conteúdo e desenho em uma superfície visível correspondente de uma vista mais ampla. Os papéis das referências e a ordem real dos anexos são explícitos; a vista de destino mantém perspectiva, posicionamento, oclusões e estado dos elementos móveis. Consulte [consistência entre vistas](references/cross-view-consistency.md).
+Preserve contagens por conjunto e por instância visível, geometria, articulações, materiais, texturas, inscrições, símbolos e grafismos. Todo logotipo, emblema e inscrição original permanece 100% inalterado em seu desenho gráfico na superfície física correspondente, ao mesmo tempo em que é estritamente desacoplado de priors pré-treinados de marca ou edições históricas nos demais subconjuntos estruturais do objeto (`prior_variant_drift` bloqueia aprovação). Um close mais nítido pode definir conteúdo e desenho em uma superfície visível correspondente de uma vista mais ampla. Os papéis das referências e a ordem real dos anexos são explícitos; a vista de destino mantém perspectiva, posicionamento, oclusões e estado dos elementos móveis. Consulte [consistência entre vistas](references/cross-view-consistency.md).
 
 Toda saída exige inspeção visual. A v00 permite até três correções, v01-v03, com histórico completo. Reservas e erros consomem tentativas. JSON válido, uma indicação de alta resolução, hashes correspondentes ou uma prévia convincente não comprovam isoladamente a fidelidade do produto.
 
 ## Caso white label documentado
 
-A [demonstração da versão 2.0.1](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, três resultados JPEG e uma edição normalizada de todos os artefatos textuais do lote. O manifesto final seleciona `scene_001_v00` e `scene_002_v01`; `scene_002_v00` foi rejeitada pelo posicionamento do cabo. Os hashes e as dimensões dos PNGs nativos foram verificados localmente; os PNGs pesados ficam fora da distribuição. A documentação distingue o modelo do agente informado pelo usuário, o modelo raster registrado, a restauração solicitada, os JPEGs derivados e os julgamentos históricos das auditorias. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
+A [demonstração da versão 2.0.2](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, dois resultados JPEG `v00` e uma edição normalizada de todos os artefatos textuais do lote `run_002`. Tanto `scene_001_v00` quanto `scene_002_v00` foram aprovadas na primeira tentativa após o Passe 1 de visão geral e o Passe 2 com recortes a 100% (`exact_mark_fidelity` + `mark_isolated_structure`). Os PNGs nativos pesados e os recortes PNG ficam fora da distribuição. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
 
 ## Pacote e verificação
 
@@ -93,9 +93,9 @@ A [demonstração da versão 2.0.1](docs/showcase/case-001/README.pt-BR.md) cont
 - [Contrato de execução](references/execution-contract.md): Advanced, tradução e planejamento autônomo.
 - [JSON de fidelidade](references/fidelity-json.md), [direção de arte](references/art-direction.md), [contrato de saídas](references/output-contract.md) e [auditoria verificável](references/verifiable-audit.md): requisitos de evidência, geração, auditoria e retomada.
 - `scripts/request_contract.py`: normalização local de parâmetros; não traduz por IA, não cria cenários nem realiza chamadas de geração.
-- `scripts/inspect_files.py`, `scripts/evidence.py`: inventário, integridade e validação de evidências somente para leitura, usando a biblioteca padrão do Python 3.11+.
-- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: integração opcional com a API Gemini e configuração pessoal protegida.
-- `scripts/audit_regions.py`, `scripts/benchmark.py`: comparação opcional de regiões com Pillow e verificações de sete casos sintéticos. Sem instalação automática de dependências, OCR ou C2PA.
+- `scripts/inspect_files.py`, `scripts/evidence.py`: inventário, integridade, validação anti-prior de marcas/prompts e validação de evidências somente para leitura, usando a biblioteca padrão do Python 3.11+.
+- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: integração opcional com a API Gemini (ancorando os pixels de referência antes do texto do prompt) e configuração pessoal protegida.
+- `scripts/audit_regions.py`, `scripts/benchmark.py`: comparação opcional de regiões com Pillow, extração atômica de recortes comparativos 100% isolados em `sys/RUN/` e verificações de sete casos sintéticos. Sem instalação automática de dependências, OCR ou C2PA.
 - `examples/`: modelos de solicitações Advanced em inglês. Seus campos criativos nulos são intencionalmente editáveis.
 - [Demonstração documentada](docs/showcase/case-001/README.pt-BR.md): JPEGs autorizados de originais/resultados, registros completos normalizados, verificações de arquivos e histórico de correção; documentação, não um lote retomável.
 

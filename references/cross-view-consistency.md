@@ -29,12 +29,16 @@ Use these instructions inside the existing OBJECT, COMPOSITION, and RESTRICTIONS
 ```text
 Attachment {VIEW_INDEX}, {VIEW_SOURCE}, defines view and product state.
 Attachment {DETAIL_INDEX}, {DETAIL_SOURCE}, defines confirmed attributes
-{ATTRIBUTE_IDS} on surface {SURFACE}, matched by anchors {ANCHORS}.
+{ATTRIBUTE_IDS} confined strictly to target surface {SURFACE}, matched by
+anchors {ANCHORS}.
 Unreadability in the wide original does not authorize invented or
-simplified content. Preserve literal source-language text, artwork,
-order, proportions, and layout. Integrate them into target perspective,
-scale, material, light, and occlusion. Preserve movable state according
-to {STATE_SOURCE}. Do not enlarge markings or reveal hidden areas.
+simplified content. Preserve literal source-language text and the exact
+original logo/emblem artwork, order, proportions, and layout unaltered on
+{SURFACE}. Integrate them into target perspective, scale, material, light,
+and occlusion without allowing any recognizable mark on {SURFACE} to pull
+adjacent or global structural sub-assemblies toward pretrained brand or
+edition priors. Preserve movable state according to {STATE_SOURCE}. Do not
+enlarge markings or reveal hidden areas.
 Documented limitations: {LIMITATIONS}.
 ```
 
@@ -42,9 +46,9 @@ JSON preserves confirmed content/relationships; original image attachments carry
 
 ## Integral-output audit
 
-Keep both audit passes. Pass 1 checks structural integration and perspective. Pass 2 opens the integral output and checks propagated regions at 100%, one image pixel per display pixel, against the detail source. Store support crops linked to source/output hashes. Additional enlargement can expose pixels but cannot recover missing information; do not use generative super-resolution on evidence crops.
+Keep both audit passes. Pass 1 checks structural integration and perspective. Pass 2 opens the integral output and checks propagated regions and revision-defining sub-assemblies at 100%, one image pixel per display pixel, against the detail source. Store support crops linked to source/output hashes (using `scripts/audit_regions.py --extract-crops` when Pillow is available). When a recognizable brand mark or emblem is present, inspect an `exact_mark_fidelity` crop pair (verifying zero alteration to the original logo/emblem design) separately from `mark_isolated_structure` crop pairs (excluding the brand emblem whenever spatially separable so sub-assembly topology is compared without gestalt brand-prior bias). Additional enlargement can expose pixels but cannot recover missing information; do not use generative super-resolution on evidence crops.
 
-Each check identifies criterion/global attribute, detail source, output region, method, and result. Separate literal content from design/layout. Reject verifiable changed letters, translated inscriptions, invented text, reordered scales, substituted symbols, simplified graphics, and wrong-surface application. Use the existing defect taxonomy. A convincing thumbnail, correct description, or prior knowledge of the expected text does not approve the raster.
+Each check identifies criterion/global attribute, detail source, output region, method, and result. Separate literal content from design/layout, and separate exact mark fidelity from surrounding structural topology. Reject verifiable changed letters, translated inscriptions, invented text, reordered scales, substituted or altered logos/symbols, simplified graphics, wrong-surface application, and `prior_variant_drift` where a sub-assembly reverts to an earlier or more common pretrained edition associated with a visible mark. Use the existing defect taxonomy. A convincing thumbnail, correct description, or prior knowledge of the expected text does not approve the raster.
 
 4K describes the whole frame, not the pixels allocated to every inscription. Assess reading at actual regional scale without a universal pixel threshold. If insufficient, record `unverified`, region, and cause; mandatory unresolved criteria block approval. Do not lower requirements after seeing the result or change delivery/framing without authorization. Corrections reinforce the reference and defect while rechecking all invariants and the complete image; preserve v00-v03 and history.
 

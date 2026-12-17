@@ -1,0 +1,51 @@
+{
+  "contract_version": 1,
+  "profile": "advanced",
+  "mode": "scene",
+  "generation_backend": "gemini_api",
+  "generation_model": "gemini-nano-banana-3",
+  "delivery": {
+    "resolution": "8K",
+    "aspect_ratio": "2:3"
+  },
+  "direction": {
+    "scene": {
+      "type": "Custom scenes defined in scene.json",
+      "description": "Two custom product scenes without people: case_001 Obsidian Acoustic Monolith and case_002 Pro Esports Battlestation Desk."
+    },
+    "photographic_style": "Premium commercial advertising photography",
+    "camera": {
+      "position": "Per-case three-quarter angles defined in scene.json",
+      "reference_frame": "object_functional_front",
+      "height": null,
+      "angle": null,
+      "framing": "2:3 vertical editorial framing"
+    },
+    "lighting": "Per-case lighting defined in scene.json",
+    "people": null,
+    "action": null,
+    "visual_restrictions": [
+      "No people, no human hands, no text overlays, no watermarks"
+    ]
+  },
+  "scene_file": "scene.json",
+  "autonomous_scene": {
+    "enabled": false,
+    "case_count": 1,
+    "quality": "premium_advertising",
+    "plan": []
+  },
+  "user_input": {
+    "original_text": "sim pode ser --api, nano3, 8K 2:3 para o projeto main AUTHORIZED_ROOT/DEMO_001 mas somente 1 geracao do fone, e possivel? | faca os 2 cases entao, sem repeticoes. a antiga vc exclui",
+    "original_language": "pt",
+    "english_text": "Use --api with nano3 at 8K 2:3 for the main project. Generate both scene cases once each (one v00 call per case, no correction attempts). Delete the previous execution because the method and audits changed.",
+    "translation_status": "reviewed",
+    "protected_literals": [
+      "--api",
+      "nano3",
+      "8K",
+      "2:3"
+    ]
+  },
+  "semantic_review_required": false
+}

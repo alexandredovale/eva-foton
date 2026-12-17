@@ -15,10 +15,61 @@ from inspect_files import confined
 FAILURE_TYPES = frozenset({
     "geometry_mismatch", "component_missing", "component_extra", "texture_mismatch",
     "color_mismatch", "text_mismatch", "logo_mismatch", "orientation_mismatch",
-    "occlusion_unresolved", "source_conflict",
+    "occlusion_unresolved", "source_conflict", "prior_variant_drift",
 })
 VISIBILITY = {'visible', 'partial', 'hidden', 'unknown'}
 CONFIDENCE = {'high', 'medium', 'low', 'unknown'}
+PROMPT_BLOCKS = (
+    "OBJECT", "TRANSFORMATION", "COMPOSITION", "LIGHTING", "BACKGROUND", "RESTRICTIONS",
+)
+_DESTRUCTIVE_MARK_RE = re.compile(
+    r"\b(?:remove|erase|delete|hide|censor|blur|obfuscate|replace|omit)\s+"
+    r"(?:the\s+|original\s+|evidenced\s+|product\s+|brand\s+)?"
+    r"(?:logo|logos|emblem|emblems|wordmark|wordmarks|badge|badges)\b",
+    re.IGNORECASE,
+)
+_PRESERVE_MARK_RE = re.compile(
+    r"\b(?:preserve|unaltered|unchanged|intact|exact)\b[\s\S]{0,160}"
+    r"\b(?:logo|logos|emblem|emblems|mark|marks|artwork|inscription|inscriptions|symbol|symbols)\b",
+    re.IGNORECASE,
+)
+_ANTI_PRIOR_RE = re.compile(
+    r"\b(?:pretrained|prior|priors|surface-scoped|surface_scoped|decouple|decoupled)\b",
+    re.IGNORECASE,
+)
+
+
+def validate_prompt_prior_guard(prompt: str, truth: dict) -> list[str]:
+    'Enforce six-block structure, exact mark preservation, and anti-prior decoupling.'
+    errors: list[str] = []
+    if not isinstance(prompt, str) or not prompt.strip():
+        return ['empty_prompt']
+    lines = [line.strip() for line in prompt.splitlines()]
+    cursor = 0
+    for block in PROMPT_BLOCKS:
+        try:
+            found = lines.index(block, cursor)
+        except ValueError:
+            errors.append('missing_or_out_of_order_prompt_block:' + block)
+            break
+        cursor = found + 1
+    if _DESTRUCTIVE_MARK_RE.search(prompt):
+        errors.append('prompt_alters_or_removes_original_mark')
+    attributes = truth.get('traceable_attributes') if isinstance(truth, dict) else None
+    scoped_marks = [
+        attr for attr in (attributes if isinstance(attributes, list) else [])
+        if isinstance(attr, dict) and attr.get('status') == 'confirmed' and attr.get('surface_scoped_mark') is True
+    ]
+    if scoped_marks:
+        for attr in scoped_marks:
+            surface = attr.get('target_surface')
+            if isinstance(surface, str) and surface.strip() and surface.strip() not in prompt:
+                errors.append('prompt_missing_mark_target_surface:' + str(attr.get('id', '')))
+        if not _PRESERVE_MARK_RE.search(prompt):
+            errors.append('prompt_missing_exact_mark_preservation')
+        if not _ANTI_PRIOR_RE.search(prompt):
+            errors.append('prompt_missing_anti_prior_decoupling')
+    return errors
 
 
 def stable_bytes(path: Path) -> bytes:
@@ -76,6 +127,7 @@ def validate_evidence(sku: Path, support: Path) -> dict:
         return {'conformant': False, "errors": errors + ['missing_traceable_attributes']}
     ids = set()
     confirmed = set()
+    scoped_marks = set()
     for index, attribute in enumerate(attributes):
         prefix = f"traceable_attributes[{index}]:"
         identifier = attribute.get("id")
@@ -122,6 +174,18 @@ def validate_evidence(sku: Path, support: Path) -> dict:
                 errors.append(prefix + 'unsupported_confirmation')
             else:
                 confirmed.add(identifier)
+        if 'surface_scoped_mark' in attribute:
+            if type(attribute.get('surface_scoped_mark')) is not bool:
+                errors.append(prefix + 'invalid_surface_scoped_mark')
+            elif attribute['surface_scoped_mark'] is True:
+                target_surface = attribute.get('target_surface')
+                if not isinstance(target_surface, str) or not target_surface.strip():
+                    errors.append(prefix + 'surface_scoped_mark_without_target_surface')
+                if ('preserve_exact_mark_design' in attribute and
+                        attribute.get('preserve_exact_mark_design') is not True):
+                    errors.append(prefix + 'surface_scoped_mark_must_preserve_design')
+                if identifier in confirmed:
+                    scoped_marks.add(identifier)
         for conflict in conflicts:
             if (conflict.get('type') != "source_conflict" or
                     not isinstance(conflict.get('files'), list) or
@@ -164,6 +228,8 @@ def validate_evidence(sku: Path, support: Path) -> dict:
             ref = criterion.get('global_attribute_id')
             if ref not in confirmed or ref not in refs:
                 errors.append('criterion_without_confirmed_global_attribute')
+            if 'mark_isolated_audit' in criterion and type(criterion.get('mark_isolated_audit')) is not bool:
+                errors.append('invalid_mark_isolated_audit_flag')
     if covered != set(photos):
         errors.append('incomplete_original_coverage')
     items = manifest.get("items")
@@ -189,6 +255,7 @@ def validate_evidence(sku: Path, support: Path) -> dict:
            for path, digest in documents.items()):
         errors.append('documents_changed_during_validation')
     return {'conformant': not errors, "errors": errors, 'attributes': len(attributes),
+            'surface_scoped_marks': len(scoped_marks),
             'originals': len(photos), "document_hashes": documents,
             'limitation': 'Consistency and integrity only; does not certify visual interpretation.'}
 
@@ -206,6 +273,20 @@ def audit_complete(audit: dict, required_ids: set[str]) -> bool:
     checks = audit.get("checks", [])
     if not isinstance(checks, list):
         return False
+    defect_details = audit.get("defect_details", [])
+    if not isinstance(defect_details, list):
+        return False
+    for detail in defect_details:
+        if not isinstance(detail, dict):
+            return False
+        detail_evidence = detail.get("source_evidence")
+        if (detail.get("type") not in FAILURE_TYPES or
+                not isinstance(detail.get("criterion"), str) or not detail["criterion"].strip() or
+                not isinstance(detail.get("description"), str) or not detail["description"].strip() or
+                not isinstance(detail_evidence, list) or not detail_evidence or
+                any(not isinstance(entry, (dict, str)) or not entry or
+                    (isinstance(entry, str) and not entry.strip()) for entry in detail_evidence)):
+            return False
     seen = set()
     for check in checks:
         if not isinstance(check, dict):
@@ -238,6 +319,7 @@ def main() -> int:
     parser.add_argument('--root', required=True, type=Path)
     parser.add_argument("--sku", required=True)
     parser.add_argument("--run", required=True)
+    parser.add_argument("--prompt", help="Optional prompt path to verify six-block and anti-prior mark rules")
     args = parser.parse_args()
     try:
         sku = confined(args.root, args.sku)
@@ -245,6 +327,19 @@ def main() -> int:
         if support.parent != sku / "sys":
             raise ValueError('Invalid RUN.')
         result = validate_evidence(sku, support)
+        if args.prompt is not None:
+            prompt_candidate = Path(args.prompt)
+            prompt_path = (confined(args.root, prompt_candidate)
+                           if (args.root / prompt_candidate).exists()
+                           else confined(sku, prompt_candidate))
+            if not prompt_path.is_relative_to(support / "prompts"):
+                raise ValueError('Prompt outside the run prompts directory.')
+            prompt_text = stable_bytes(prompt_path).decode("utf-8")
+            truth = read_json(confined(sku, support / "product_truth.json"))
+            prompt_errors = validate_prompt_prior_guard(prompt_text, truth)
+            result["errors"] = result["errors"] + prompt_errors
+            result["conformant"] = not result["errors"]
+            result["prompt_validated"] = True
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0 if result['conformant'] else 1
     except (OSError, ValueError, KeyError, TypeError, AttributeError):

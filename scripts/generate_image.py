@@ -20,7 +20,9 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import configuration as config
 from inspect_files import confined, png_dimensions
-from evidence import audit_complete, audit_ready, read_json, stable_bytes, validate_evidence
+from evidence import (
+    audit_complete, audit_ready, read_json, stable_bytes, validate_evidence, validate_prompt_prior_guard,
+)
 from request_contract import validate_contract
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -257,6 +259,12 @@ def verify_history(job: dict, model: str) -> None:
     evidence_result = validate_evidence(job["sku"], support)
     if not evidence_result['conformant']:
         raise ValueError('Description traceability is nonconformant; no call was made.')
+    has_scoped_marks = any(
+        isinstance(attr, dict) and attr.get('status') == 'confirmed' and attr.get('surface_scoped_mark') is True
+        for attr in truth.get('traceable_attributes', [])
+    )
+    if has_scoped_marks and validate_prompt_prior_guard(job["prompt"], truth):
+        raise ValueError('Prompt violates surface-scoped mark preservation or anti-prior isolation rules.')
     job["evidence_hashes"] = {**evidence_result["document_hashes"], **job["extra_hashes"]}
     job["evidence_hashes"][progress_path.relative_to(job["sku"]).as_posix()] = hashlib.sha256(progress_data).hexdigest()
     audit_path = confined(job["sku"], support / 'description_audit.json')
@@ -387,7 +395,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
         verify_ownership(job)
         payload = {
             "model": model,
-            "input": [{"type": "text", "text": job["prompt"]}] + payload_images,
+            "input": payload_images + [{"type": "text", "text": job["prompt"]}],
             "response_format": {"type": "image", "mime_type": "image/png", "image_size": job["resolution"], "aspect_ratio": job["aspect_ratio"]},
         }
         info = {
@@ -405,7 +413,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             "scene_case_id": job["scene_case_id"],
             "evidence_document_hashes": job["evidence_hashes"],
             "parameters_sent": {"model": payload["model"], "response_format": payload["response_format"],
-                                "api_revision": "2026-05-20"},
+                                "api_revision": "2026-05-20", "input_ordering": "references_before_prompt"},
             "payload_sha256": hashlib.sha256(json.dumps(payload).encode("utf-8")).hexdigest(),
             "seed": None, "seed_supported_by_adapter": False, "exact_reproduction_guaranteed": False,
         }

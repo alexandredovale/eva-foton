@@ -1,0 +1,93 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_003",
+  "original_file": {
+    "name": "original_003.jpeg",
+    "relative_path": "original_003.jpeg",
+    "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+    "width": 576,
+    "height": 1280
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Frontal view showing both earcups, both sliders, and the hanging cable",
+    "product_state": "Assembled, boom microphone angled forward",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Emblem face turned away from the camera",
+      "Hand covers the top of the headband"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone points toward the wearer's mouth",
+    "operator_side": "Microphone, emblem, and cable share the wearer's left earcup",
+    "control_position": "No external controls observed",
+    "sources": [
+      "original_003.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2
+    }
+  ],
+  "inscriptions_and_symbols": [],
+  "surfaces_and_textures": [],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "form_factor",
+    "red_accent_plates",
+    "cable_exit",
+    "headband_sliders",
+    "earpad_shape"
+  ],
+  "referenced_global_attributes": [
+    "form_factor",
+    "red_accent_plates",
+    "cable_exit",
+    "headband_sliders",
+    "earpad_shape"
+  ],
+  "critical_features": [
+    {
+      "id": "c003_counts",
+      "global_attribute_id": "form_factor",
+      "sources": [
+        "original_003.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Not exactly two earcups, one headband, one boom microphone, and one cable"
+    },
+    {
+      "id": "c003_cable_side",
+      "global_attribute_id": "cable_exit",
+      "sources": [
+        "original_003.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Cable or boot on the opposite earcup, or more than one cable exit"
+    },
+    {
+      "id": "c003_sliders",
+      "global_attribute_id": "headband_sliders",
+      "sources": [
+        "original_003.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Not one exposed metallic slider per side"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Emblem face turned away from the camera",
+    "Hand covers the top of the headband"
+  ]
+}

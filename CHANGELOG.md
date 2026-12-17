@@ -2,6 +2,22 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [2.0.2] - 2026-12-17
+
+### Added
+- White-label surface-scoped mark isolation (`surface_scoped_mark`, `target_surface`, `preserve_exact_mark_design`) in `product_truth.json` and `mark_isolated_audit` in `original_NNN.json`, decoupling recognizable commercial logos, emblems, and wordmarks from pretrained brand or historical-edition priors while strictly prohibiting any alteration to original logo/emblem artwork.
+- Pre-reservation six-block prompt anti-prior and mark-preservation validation (`validate_prompt_prior_guard`, exposed via `scripts/evidence.py --prompt` for native workflows and enforced automatically inside `scripts/generate_image.py` before API reservations when `surface_scoped_mark` attributes exist).
+- Universal `prior_variant_drift` defect type in `FAILURE_TYPES` and structured `defect_details` validation in `audit_complete`, capturing structural regressions toward earlier or more common pretrained brand/category editions across any product domain.
+- Deterministic 100-percent native-pixel crop-pair extraction (`scripts/audit_regions.py --extract-crops`) writing atomic PNG crops under `SKU/sys/RUN/` with `exact_mark_fidelity`, `mark_isolated_structure`, and `detail_region` roles so Pass 2 auditing verifies unchanged original logo designs separately from mark-isolated sub-assembly topology.
+
+### Changed
+- Place attached original reference images before the operational prompt text in the Gemini Interactions API multimodal input (`"input_ordering": "references_before_prompt"`), anchoring attention on observed reference pixels prior to surface-scoped text tokens.
+- Refine `SKILL.md`, `references/fidelity-json.md`, `references/art-direction.md`, `references/cross-view-consistency.md`, `references/verifiable-audit.md`, `references/output-contract.md`, `references/gemini-api.md`, and bilingual guides (`README` and `HOW_TO_USE`) to forbid inferred commercial brand/edition class naming in structural descriptions, require surface-scoped emblem anchoring in six-block prompts, and separate unaltered logo checks from mark-isolated topological sub-assembly audits. These deterministic safeguards and auditing controls do not modify external provider weights or claim a universal first-attempt generation success rate.
+
+### Validation
+- Renewed `docs/showcase/case-001` (`run_002`) under the `2.0.2` protocol using `gemini-nano-banana-3` (`8K`, `2:3`, `references_before_prompt`), replacing the obsolete `run_001` snapshot: both `scene_001_v00` and `scene_002_v00` approved on first attempt after pure-topology extraction, `surface_scoped_mark` isolation, prompt validation (`evidence.py --prompt`), and 100%-crop auditing (`exact_mark_fidelity` + `mark_isolated_structure`).
+- End-to-end white-label sandbox regression tests verified refusal of logo-altering prompts, required `target_surface` anchoring, visual-first API payload ordering, atomic 100-percent `exact_mark_fidelity` and `mark_isolated_structure` crop extraction, `prior_variant_drift` audit rejection, and zero category-specific vocabulary leaks across all 23 active code/documentation files.
+
 ## [2.0.1] - 2026-12-15
 
 ### Added

@@ -4,9 +4,9 @@ Apply this white-label protocol to any product. Inspect every original whole and
 
 ## Source precedence and extraction
 
-Original photographs control observable structure, geometry, counts, placement, proportions, sections, joints, articulation, color, material appearance, texture, finish, inscriptions, logos, and symbols. Official supplied artwork may clarify graphic design; photographs still determine its position, relative size, surface, and color. Supplied documentation can establish technical facts only with provenance. Similar products or general category knowledge never change this SKU's identity.
+Original photographs control observable structure, geometry, counts, placement, proportions, sections, joints, articulation, color, material appearance, texture, finish, inscriptions, logos, and symbols. Official supplied artwork may clarify graphic design; photographs still determine its position, relative size, surface, and color. Supplied documentation can establish technical facts only with provenance. Similar products, general category knowledge, or earlier/more common pretrained editions associated with a visible brand mark never change this SKU's identity.
 
-Preserve source text literally in its original language. English field names and descriptions must not translate labels, warnings, scales, panel legends, logos, or other product inscriptions. Distinguish the exact transcription from an English explanation of its role. Preserve spelling, accents, numbers, units, order, artwork, and typography. Record whether content is complete, partial, or unreadable; do not complete a cropped inscription without another identified source.
+Preserve source text and original emblem/logo artwork literally in their original language and exact visual design. Never alter, omit, censor, simplify, or redraw an evidenced logo or symbol. At the same time, enforce strict decoupling between surface marks and structural geometry: never name or summarize `overall_form_factor`, `components`, or structural assemblies using inferred external brand/model/edition taxonomy or brand-archetype shorthand. Record recognizable commercial logos, emblems, badges, and wordmarks strictly as surface-bound attributes (`surface_scoped_mark: true`, `target_surface`, `preserve_exact_mark_design: true`), and decompose every structural sub-assembly purely by observed physical topology (outer/inner contours, housing internals, aperture/grid subdivisions, bevels/creases, seam junctions, fasteners, and peripheral profiles). English field names and descriptions must not translate labels, warnings, scales, panel legends, logos, or other product inscriptions. Distinguish the exact transcription from an English explanation of its role. Preserve spelling, accents, numbers, units, order, artwork, and typography. Record whether content is complete, partial, or unreadable; do not complete a cropped inscription without another identified source.
 
 Identify product components and assemblies with stable IDs and parent/child links when supported. For repeated components record total confirmed count, confirmed count per assembly, each visible instance, completely/partly visible counts, confirmed hidden counts, and the source and visibility of each value. Do not aggregate away an instance error, count reflections as parts, infer absence from occlusion, average counts, or transfer counts from another SKU.
 
@@ -47,6 +47,12 @@ An evidenced smooth plane must not be "improved" by adding construction.
 For visible compartments, describe the actual walls, bottom, openings,
 and installed components separately from what this product category
 commonly contains. Category conventions never establish an internal part.
+Never label the object or its structural sub-assemblies using inferred
+commercial brand/model/edition names; describe pure observed physical
+geometry (exact outer/inner contours, internal housing subdivisions,
+aperture/slat/vent geometry, panel/part seam junctions, chamfers, creases,
+and peripheral profiles) so pretrained brand priors cannot substitute a
+different product revision or generation.
 
 SECOND PASS: REPEATED PARTS AND SMALL CONSTRUCTION
 Inspect each visible assembly instance separately, including supports,
@@ -71,6 +77,12 @@ guess a font, or replace an emblem by typed text or a similar symbol.
 Describe observed line grouping, relative size, orientation, spacing,
 symbol shape, color relationships, and placement using visible anchors.
 A correct transcription alone does not establish the logo's design.
+When an inscription, emblem, badge, or logo is a recognizable commercial
+or brand mark, flag it for surface-scoped isolation (`surface_scoped_mark:
+true` with explicit `target_surface` and `preserve_exact_mark_design: true`
+in global reconciliation): its exact graphic design must remain 100%
+unaltered on that surface while carrying zero authority over the rest of
+the object's structural geometry or product revision.
 
 FOURTH PASS: SURFACES AND LIMITATIONS
 Record observable color, finish, grain, texture, and relevant differences
@@ -117,6 +129,14 @@ per instance and construction criteria for connections, gaps, and contours.
 Include evidence-backed negative constraints: preserve confirmed smooth,
 continuous surfaces without added grooves, ribs, perforations, or fittings;
 do not populate a visible empty region with category-typical components.
+Whenever any recognizable commercial mark, emblem, or wordmark is present
+on the SKU, confirm `surface_scoped_mark: true`, `target_surface`, and
+`preserve_exact_mark_design: true` on the mark's global attribute, and
+create `mark_isolated_audit: true` structural criteria for every visible
+revision-defining sub-assembly (housing internals, aperture subdivisions,
+lower/perimeter contours, seam junctions, surface reliefs, and support
+profiles) with explicit `prior_variant_drift` rejection conditions against
+reversion to earlier or more common pretrained brand editions.
 An absence claim applies only to the adequately visible source region
 that confirms it. Hidden or poorly resolved regions remain unknown.
 Do not turn unknown/conflicting facts into confirmed criteria.

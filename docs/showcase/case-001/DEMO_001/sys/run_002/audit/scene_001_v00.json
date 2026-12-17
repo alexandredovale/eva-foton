@@ -1,0 +1,100 @@
+{
+  "image": "img/run_002/scene_001_v00.png",
+  "sha256": "9983b58baab979ec5992ed3b7926f92e1c0e6e00a8a4f087d87a32d59d5a80f7",
+  "visually_inspected": true,
+  "double_verification": {
+    "pass_1_view_and_structure": true,
+    "pass_2_details_and_sku_invariants": true
+  },
+  "status": "approved",
+  "defects": [],
+  "defect_details": [],
+  "unverified": [],
+  "checks": [
+    {
+      "criterion": "c001_emblem",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "outer_face_mic_side_earcup",
+      "crop_pair": "sys/run_002/crops/scene_001_v00/emblem_fidelity_*.png",
+      "method": "exact_mark_fidelity_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c001_red_plate",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_003.jpeg"
+      ],
+      "region": "Lower-rear contour of microphone-side earcup",
+      "crop_pair": "sys/run_002/crops/scene_001_v00/shell_red_band_pivot_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c001_shell",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Angular shell, yoke column, glossy lower band",
+      "crop_pair": "sys/run_002/crops/scene_001_v00/shell_red_band_pivot_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c001_boom",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_004.jpeg"
+      ],
+      "region": "Lower-front pivot housing, curved boom arm, faceted rectangular capsule",
+      "crop_pair": "sys/run_002/crops/scene_001_v00/boom_capsule_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c001_headband",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_003.jpeg"
+      ],
+      "region": "Transversely ribbed headband end block and flat metallic slider bar",
+      "crop_pair": "sys/run_002/crops/scene_001_v00/headband_slider_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_cable",
+      "source_evidence": [
+        "original_005.jpeg",
+        "original_003.jpeg"
+      ],
+      "region": "Bottom of microphone-side earcup (ribbed boot and braided cable) and clean opposite earcup",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_cushions_restoration",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_003.jpeg",
+        "scene.json"
+      ],
+      "region": "Earpad cushions and inner headband pad",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_001_integration",
+      "source_evidence": [
+        "scene.json"
+      ],
+      "region": "Full 2:3 frame (6656x9984) on basalt monolith stage",
+      "method": "visual_inspection_pass_1",
+      "result": "conformant"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import re
 import secrets
 
 NAME = "eva-foton"
-VERSION = "2.0.1"
+VERSION = "2.0.2"
 MODEL = "gemini-nano-banana-3"
 SIZES = {
     "1:1": ((1024, 1024), (2048, 2048), (4096, 4096), (8192, 8192)),

@@ -35,15 +35,16 @@ Replace placeholders with measured data. Attribute status is `confirmed`, `unkno
 
 Conflicts use `type="source_conflict"`, at least two inventoried source `files`, and a `description`. Preserve divergent interpretations/extraction versions instead of silently combining variants.
 
-Each original description contains `original_file.relative_path`, `original_file.sha256`, `referenced_global_attributes`, and nonempty `critical_features`. Each criterion has a unique `id` and `global_attribute_id` linking to a referenced confirmed attribute. `manifest.json.source_descriptions` covers every original exactly once. Planned outputs independently link to these descriptions; studio additionally requires one output per original. Scene output counts do not weaken source coverage.
+Each original description contains `original_file.relative_path`, `original_file.sha256`, `referenced_global_attributes`, and nonempty `critical_features`. Each criterion has a unique `id` and `global_attribute_id` linking to a referenced confirmed attribute, plus optional boolean `mark_isolated_audit` when a structural sub-assembly must be audited in a region isolated from recognizable brand marks whenever spatially separable. Recognizable brand logos, emblems, badges, or wordmarks in `traceable_attributes` use optional `surface_scoped_mark: true`, nonempty `target_surface`, and `preserve_exact_mark_design: true` (requiring exact original logo preservation while prohibiting global structural prior inference). `manifest.json.source_descriptions` covers every original exactly once. Planned outputs independently link to these descriptions; studio additionally requires one output per original. Scene output counts do not weaken source coverage.
 
 For [cross-view details](cross-view-consistency.md), the confirming evidence is the original where content is readable. Local unreadability in a wider view does not invalidate a corresponding close-up. Keep that distinction and compare the integral output region against the close-up. The validator does not discover surface correspondences or prove that the generator transferred the graphics correctly.
 
 ```text
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
+python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN --prompt sys/RUN/prompts/studio_001_v00.txt
 ```
 
-The validator only reads and prints JSON. Exit 0 means documentary conformity; exit 1 means refusal. It checks original hashes, coverage, source regions, states, IDs, confirmed links, output/source links, and document stability. The API adapter repeats this under its lock and also requires `descriptions_conform=true` in progress and the description audit. Native orchestration applies the same validation before calling.
+The validator only reads and prints JSON. Exit 0 means documentary conformity; exit 1 means refusal. It checks original hashes, coverage, source regions, states, IDs, confirmed links, surface-scoped mark rules, output/source links, and document stability. When `--prompt` is supplied (and automatically inside the API adapter whenever `surface_scoped_mark` attributes exist), it also verifies the six operational blocks, explicit `target_surface` anchoring, exact original mark-design preservation wording, and anti-prior edition-lock wording, while rejecting destructive logo-removal instructions. The API adapter repeats this under its lock and also requires `descriptions_conform=true` in progress and the description audit. Native orchestration applies the same validation before calling.
 
 ## Selective region checks
 
@@ -73,9 +74,12 @@ The validator only reads and prints JSON. Exit 0 means documentary conformity; e
 
 ```text
 python scripts/audit_regions.py --root AUTHORIZED_SKU --request sys/RUN/requests/region_audit.json
+python scripts/audit_regions.py --root AUTHORIZED_SKU --extract-crops sys/RUN/requests/isolated_crops.json
 ```
 
 Regions are measured `[x, y, width, height]` pixels. `stored_pixels` uses stored coordinates without EXIF rotation. For regions selected from an EXIF-oriented display use `exif_display`; only the decoded inspection copy is oriented, never original bytes. Identify the coordinate system in reports. Example coordinates/thresholds are not universal: measure corresponding regions and justify tolerances per task. Save revisions atomically in support.
+
+When perspective or lighting differs (including studio relighting, `scene`, `ugc`, and `lifestyle`), `--extract-crops` deterministically writes 100% native-pixel `source` and `output` crop pairs atomically inside `sys/RUN/` (`crop_dir` confined under `sys/`) without generative resizing, recording measured dimensions and SHA-256 hashes while keeping `visually_inspected=false` and `visual_approval_granted=false`. Each region entry declares `id`, `role` (`exact_mark_fidelity`, `mark_isolated_structure`, or `detail_region`), `source_region`, and `output_region`. Whenever recognizable brand logos, emblems, or wordmarks exist on the object, extract an `exact_mark_fidelity` pair (to verify the original logo/emblem design was not altered) alongside `mark_isolated_structure` pairs framed to exclude the brand mark whenever spatially separable, eliminating gestalt brand-recognition bias during Pass 2 structural inspection.
 
 | Method | Validity and measurements |
 |---|---|
@@ -88,7 +92,7 @@ Results are criterion-level `conformant`, `divergent`, or `unverified`. Exit 0 r
 
 ## Defect taxonomy
 
-Keep `defects` descriptions and `defect_details` entries with `type`, `criterion`, `description`, and `source_evidence`. Supported types are `geometry_mismatch`, `component_missing`, `component_extra`, `texture_mismatch`, `color_mismatch`, `text_mismatch`, `logo_mismatch`, `orientation_mismatch`, `occlusion_unresolved`, and `source_conflict`. Unresolved occlusion does not prove a missing part. Mandatory unresolved criteria prevent approval.
+Keep `defects` descriptions and `defect_details` entries with `type`, `criterion`, `description`, and `source_evidence`. Supported types are `geometry_mismatch`, `component_missing`, `component_extra`, `texture_mismatch`, `color_mismatch`, `text_mismatch`, `logo_mismatch`, `orientation_mismatch`, `occlusion_unresolved`, `source_conflict`, and `prior_variant_drift`. Use `prior_variant_drift` whenever a recognizable brand mark, emblem, wordmark, or category cue causes any structural contour, housing internal geometry, aperture subdivision, seam topology, or sub-assembly to revert or drift toward an earlier, more common, or externally learned product edition while keeping the mark recognizable; use `logo_mismatch` or `text_mismatch` whenever the original logo, emblem, or literal inscription design itself is altered. Unresolved occlusion does not prove a missing part. Mandatory unresolved criteria prevent approval.
 
 ## Synthetic checks and scoring
 
