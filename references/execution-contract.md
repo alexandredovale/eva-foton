@@ -1,6 +1,6 @@
 # Execution Contract: Standard and Advanced
 
-This is the English operational contract for the single `eva-foton` skill. It applies to new runs only. Original multilingual requests and product literals are preserved as provenance, not translated into different product content.
+This is the English operational contract for the single `eva-foton` skill. Original multilingual requests and product literals are preserved as provenance, not translated into different product content.
 
 ## Routing and ownership
 
@@ -73,9 +73,53 @@ For every requested case, author exactly this object:
 }
 ```
 
-This is a generic shape, not a completed plan for every object. Replace placeholders with actually confirmed IDs and authored direction. Preserve partial user constraints and make cases meaningfully distinct without changing the object's identity. Plan exactly `case_count` cases, save the plan before generation, and audit supported use, framing, anatomy/contact when relevant, light, reflections, occlusions, and original inscriptions. An empty/unresolved plan blocks auto generation.
+This is a generic shape, not a completed plan for every object. Replace placeholders and illustrative prose with actually confirmed IDs and authored direction using the field mapping below. Preserve partial user constraints and make cases meaningfully distinct without changing the object's identity. Plan exactly `case_count` cases and audit supported use, framing, anatomy/contact when relevant, light, reflections, occlusions, and original inscriptions. An empty/unresolved plan blocks auto generation.
+
+### Material-aware case authorship (auto only)
+
+For `scene auto`, `ugc auto`, and `lifestyle auto` (including equivalent `--auto-scene` requests), resolve material-dependent decisions while authoring each case, after the individual/global descriptions have been reconciled and approved, and before saving the ready execution contract and creating the existing start-of-run frozen settings, which precede the first reservation. Reuse the approved observations and [adaptive material direction](art-direction.md#adaptive-material-optical-and-photographic-intelligence); do not repeat extraction or add another model call/audit cycle. The later full evidence validation still requires the complete manifest and must pass before any raster reservation. Planning never grants generation approval.
+
+The request's top-level `direction` holds shared constraints. Carry every applicable explicit constraint into each case's existing `direction` before filling delegated gaps. Material-aware authorship fills lighting, supported camera direction, and material restrictions only; scene, style, people, and action follow the mode/brief planning without adaptive rewriting. Resolve one coherent direction per case; do not treat a case as permission to override a shared restriction. If a supplied case, user instruction, mode requirement, or material choice conflicts with confirmed evidence or another explicit constraint, keep it unresolved and block dependent execution. Creative selection may use no additional optical technique. Unknown material properties remain unknown rather than becoming required values.
+
+| Existing case field | Authoring responsibility |
+|---|---|
+| `direction.scene.type`, `direction.scene.description` | Retain the setting and supported use/state from the existing auto planning and shared constraints; the material refinement does not rewrite them. Do not embed a second competing light or camera recipe. |
+| `direction.lighting` | Write one concrete English instruction for this case's relevant surfaces: source/direction/diffusion, supported reflection or transmission behavior, and exposure/detail visibility as useful. Preserve material distinctions and explicit light constraints. If no added technique is useful, state the retained mode/brief lighting; do not leave a generic placeholder or a list of library terms. |
+| `direction.camera` | Resolve the source-supported view, `reference_frame`, framing, and any justified position/height/angle direction so the light reveals the material without distortion, hidden construction, or unreadable mandatory details. Optional values may remain null when unsupported or unnecessary; do not invent calibrated focal length, aperture, ISO, distances, or dimensions. |
+| `direction.photographic_style` | Retain the mode/brief's photographic language from planning; material guidance does not select or rewrite it. UGC retains plausible available light/spontaneity. |
+| `direction.visual_restrictions` | Record concise applicable material/optical limits and uncertainties, deduplicating inherited restrictions. For example, preserve observed brushing, avoid a chrome conversion, or retain unknown IOR/composition. Do not turn those unknowns into product attributes. |
+| `direction.people`, `direction.action` | Honor shared constraints and mode-specific people/interaction rules. Material presentation must not introduce unsupported use, physical contact, states, or occlusion of mandatory features. |
+| `evidence_attribute_ids` | Link the relevant confirmed global observations, including material identity only when confirmed. If identity is unknown, link the confirmed appearance/finish instead. Do not reference an unknown attribute as if confirmed. |
+| `usage_basis` | Explain the supported use/state and briefly why the chosen material/light/camera combination follows the linked observations; state when no additional technique was needed. Do not duplicate the full instructions or technical library. |
+
+Keep exactly the existing case/direction keys and value types. These are agent authorship rules, not new JSON fields, provider controls, or stronger physical measurements. The normalizer does not infer materials or populate the plan; it continues to validate structure only. Review each authored case against the originals, shared constraints, confirmed IDs, and the other populated fields. Unsupported optional camera values remain null; unknown physical properties are retained as limitations in existing prose/restrictions.
+
+After the case review, validate the ready contract with the existing `validate_contract(..., require_ready=True)`, save the complete plan atomically under the SKU ownership, finalize its matching manifest items, and run the full evidence gate. Resolve discrepancies before reservation. Existing locks, input/evidence hashes, backend/model/delivery, authorization, case count, audit passes, and v00-v03 remain unchanged.
+
+### Compile the selected case into the prompt (auto only)
+
+Select exactly the case named by the item's `scene_case_id`. Its populated `direction` is the resolved presentation decision record; compile it into the existing six blocks without another adaptive selection or a second overlay of top-level/default direction:
+
+| Existing source | Prompt destination |
+|---|---|
+| Confirmed observations linked by `evidence_attribute_ids`, with original attachments and individual/global records | OBJECT: expand the relevant material/appearance and source/surface links once. IDs and filenames alone do not transmit visual evidence. |
+| `direction.photographic_style` | TRANSFORMATION: retain the authored photographic language without changing product identity. |
+| `direction.camera`, applicable `direction.people` and `direction.action` | COMPOSITION: retain the chosen view/reference frame, framing, and supported interaction. |
+| `direction.lighting` | LIGHTING: include this exact authored instruction once as `RESOLVED_LIGHTING_BY_SURFACE`; do not append a default softbox or reselect effects. |
+| `direction.scene` | BACKGROUND: compile the authored setting while retaining the selected case's action/state in the appropriate composition instructions. |
+| `direction.visual_restrictions`, source limitations, and existing fidelity guards | RESTRICTIONS: preserve every distinct constraint, deduplicate equivalent prose, and retain unknowns without weakening evidence, exact-mark, geometry, or audit requirements. |
+
+`usage_basis` is the explanation/traceability record, not a second lighting or camera recipe to append to the prompt. Before reservation, the agent compares the compiled prompt with every applicable non-null case direction and restriction; missing, contradictory, or newly invented decisions must be resolved before generation. Python structural validation does not perform this semantic comparison. Save the actual prompt with its normal hashes/reference order.
+
+Freeze the reviewed execution contract through the existing start-of-run mechanism. On resume, reuse the frozen case and reserved prompt; do not backfill new fields, re-author decisions, or rewrite an existing plan. Permitted corrections reinforce the same case decisions and address recorded defects within v01-v03, without changing frozen direction. A requested change to the plan follows the existing new-run authorization rules, never a reset to bypass pending outcomes or consumed attempts. Standard/Advanced studio and custom requests retain their existing direction workflow.
 
 Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning; only `--api` selects and authorizes the Gemini backend.
+
+## Custom scene file direction
+
+Use the supplied custom JSON directly through `scene_file`; preserve its bytes and path. Read the whole brief, compile its original requirements and resolved explicit execution constraints once into the English prompt, and retain translation review without creative rewriting. Evidence-backed material/lighting guidance must fit the supplied camera, style, framing, scene, case count, and restrictions. Do not replace the brief or treat custom as auto. Resolve contradictions before reservation; an unresolved conflict remains a blocker.
+
+Scene-object validation, confined paths, direction-input hashes, pre-call stability checks, and the start-of-run freeze apply directly to the selected file. On resume, verify that same frozen direction and reuse reserved prompts.
 
 ## Execution artifacts and invariants
 

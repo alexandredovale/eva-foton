@@ -10,6 +10,7 @@ settings.json
 .env
 .env.*
 work/
+/*.zip
 /tests/
 /dist/
 

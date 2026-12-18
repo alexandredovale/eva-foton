@@ -22,7 +22,11 @@ $eva-foton advanced lifestyle auto --cases 2 --res 4K --ratio 2:3
 
 `custom` follows supplied text, English contract fields, a scene JSON, or a mixture; the agent resolves any contradiction before generation. `auto` explicitly delegates authoring the requested number of evidence-grounded creative briefs, honoring partial constraints and premium execution. Missing creative details delegated by auto are authored by the AI; missing technical product facts are not invented. Read [execution contract](execution-contract.md) for the case schema and readiness requirements.
 
+In all three auto modes, follow [material-aware case authorship](execution-contract.md#material-aware-case-authorship-auto-only): resolve the existing case `direction.lighting`, camera, and material restrictions from approved observations before saving/freezing the contract. Retain scene, style, people, and action from the existing authorized mode/brief planning. Carry shared constraints into each case and keep unsupported optional values null. The selected case then supplies the same decisions to the six-block prompt; do not reselect lighting during compilation or merge a competing default recipe.
+
 For scene mode, do not add people/hands; if the user wants human interaction, resolve the appropriate UGC or Lifestyle request. Lifestyle must contain a supported interaction, not simply a person standing near a product. UGC can be people-free. For every mode, check product/scene scale relations, operator access, supported state, anatomy when relevant, contact, shadows, reflection, support, occlusion, framing, and original graphics.
+
+Custom files are consumed directly, with their original bytes/path and hash freeze preserved. Follow [custom scene file direction](execution-contract.md#custom-scene-file-direction): material/lighting presentation must fit the supplied scene, camera, style, and composition.
 
 ## Product truth versus scene direction
 
@@ -40,8 +44,6 @@ Pass 1 checks mode/brief adherence and whole-scene physical coherence against or
 
 Use local region comparisons only when their comparability conditions actually hold; perspective/light changes do not justify declaring pixel alignment or controlled lighting. Preserve exclusive ownership, atomic writes, v00-v03, cumulative history, measured delivery, and separate mode metrics. Report partial outcomes honestly.
 
-## White-label observed result
+## White-label documented case
 
-For a complete distributable example, see [Case 001](../docs/showcase/case-001/README.md), renewed under 2.0.2 (`run_002`): five original photographs, two custom scenes at measured 6656 × 9984 pixels, two `v00` attempts approved on first call using pure-topology descriptions, `surface_scoped_mark`, `references_before_prompt`, and 100%-crop auditing (`exact_mark_fidelity` + `mark_isolated_structure`). The JPEGs and all normalized text records are included. The brief explicitly requests cosmetic restoration; this is not a default permission for other products. The older observation below is a separate execution and does not describe Case 001.
-
-An audited object was inserted into a JSON-directed scene with human interaction and UGC photographic language. The execution report records five original photographic references and one result approved at v00, with `audit_ready=true`, class 4K, and ratio 2:3. The PNG dimensions were checked as **3328 x 4992 pixels**. Approval is reported from that execution; the full source audit was not repeated in the documentation review. This case demonstrates a possibility, not a general success rate. Public documentation includes no product category, brand, model, identifying path, or execution date.
+For a complete distributable example, see [Case 001](../docs/showcase/case-001/README.md): five original photographs, two custom scenes at measured 6656 × 9984 pixels, and two `v00` attempts approved on first call using pure-topology descriptions, `surface_scoped_mark`, `references_before_prompt`, and 100%-crop auditing (`exact_mark_fidelity` + `mark_isolated_structure`). The JPEGs and all normalized text records are included. The brief explicitly requests cosmetic restoration; this is not a default permission for other products. This single case demonstrates the workflow, not a general success rate.

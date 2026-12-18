@@ -60,4 +60,4 @@ Known model/delivery conflicts, such as `--nano2.1 --res 8K`, are refused before
 
 The executor sends `generation_model` in the API payload, records the ID in attempt metadata, and freezes it with the contract hash and other settings in `image_settings.json`. Changing models during an existing run is refused. Resume with `--api` and the same resolved model/contract; request a separate run explicitly when changing the model, without resetting or hiding prior attempts. Source evidence, exclusive ownership, both audits, approved selections, and v00-v03 remain mandatory.
 
-The bundled Case 001 is a historical documentation snapshot. It retains the original recorded model and is not rewritten to appear to have used these newly added selection flags. This implementation was validated locally with mocked calls; no comparison of live model quality or new paid API test is claimed.
+The bundled Case 001 showcase is a static documentation sample; it is not a resumable run, a live API access test, or a comparative benchmark of model quality.

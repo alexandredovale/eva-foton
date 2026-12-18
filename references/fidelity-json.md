@@ -14,6 +14,16 @@ For every observable surface/component record shape, contour, planes, linearity/
 
 Record the functional front, operator side, and control position when confirmed. Camera-facing is not necessarily operator-facing. Scenes must retain controls on the supported operating side. Track movable states separately from permanent markings. Preserve official symbols rather than replacing them with similar icons or guessed fonts.
 
+## Material evidence and uncertainty
+
+For each relevant component/surface, distinguish confirmed material identity, observed appearance, and unresolved material hypotheses. Use `surfaces_and_textures`, component descriptions, limitations, and global traceable attributes; do not add fields, change schemas, or introduce a new evidence status. A confirmed observation such as "dark glossy surface" does not confirm glass, a coating, or a chemical composition. Unsupported material identities remain unknown with null values; describe the supported appearance separately. Hypotheses belong in limitations, never in confirmed attributes or mandatory criteria.
+
+Record visible gloss, apparent roughness, grain, brushing direction, reflection sharpness, transparency, translucency, finish, and differences between surfaces only when observable. Separate these observations from lighting and capture effects. Link observations to their original source regions and stable component/surface IDs. Preserve disagreement across views until reconciled rather than averaging incompatible finishes.
+
+Do not infer numeric IOR, roughness values, thickness, composition, spectral response, or physical camera settings from appearance. A numeric material property needs supplied, verified documentation applicable to the exact material/component, with its provenance and limitations retained in the existing support records. A category default or remembered reference value is not documentation for this product. This stage does not authorize external research; record its absence when none was performed.
+
+During extraction record evidence, not lighting prescriptions. After description reconciliation and approved description conformity, the agent may use [adaptive material direction](art-direction.md#adaptive-material-optical-and-photographic-intelligence) to choose how light reveals those surfaces. In auto modes, record those choices in the case fields before saving/freezing the ready contract, as defined in [material-aware case authorship](execution-contract.md#material-aware-case-authorship-auto-only); studio and custom resolve them during prompt composition within the supplied direction, without rewriting the custom description. The complete manifest and evidence still have to pass the existing pre-generation gate before reservation. This interpretation cannot upgrade an unknown property, rewrite approved evidence, or bypass a blocked description audit.
+
 ## Individual plus global reconciliation
 
 Use the extraction and review prompts below before approving descriptions. Their purpose is precise, testable evidence, not a longer catalog description. Keep the existing individual/global schemas and do not add guessed product facts to fill fields.
@@ -87,6 +97,12 @@ the object's structural geometry or product revision.
 FOURTH PASS: SURFACES AND LIMITATIONS
 Record observable color, finish, grain, texture, and relevant differences
 between parts, separating them from light, reflections, noise, and dirt.
+Distinguish confirmed material identity from observed appearance and
+unresolved hypotheses. Describe visible gloss, apparent roughness,
+reflection sharpness, transparency, and translucency only as supported.
+Do not infer material composition, IOR, numeric roughness, thickness,
+or spectral response. Keep unsupported identities/properties unknown
+and hypotheses in limitations, using the existing schema only.
 For each uncertain detail distinguish visible/readable, visible/unreadable,
 partly occluded, fully hidden, and conflicting evidence. State limitations
 explicitly; do not convert an observation into an unsupported fact.
@@ -113,6 +129,10 @@ For every relevant component, reconcile geometry and connections first.
 Then reconcile counts per assembly instance, not just product totals.
 Match surfaces across views only with observed contour, cutout, fixing,
 control, or neighboring-part anchors. Preserve variant/state conflicts.
+Reconcile material identity separately from appearance. A confirmed
+gloss/texture observation must not confirm an unresolved material or
+numeric physical property. Retain source regions and provenance for
+supported properties, and explicit limitations for unknown ones.
 
 For each marked surface choose the original that actually resolves the
 literal content and artwork. Retain the wide view's local unreadability
@@ -151,7 +171,7 @@ is a blocker, not authorization to invent content or lower fidelity.
 
 Complete reconciliation before the first raster reservation. Once generation has started, do not rewrite frozen descriptions/truth to match a generated defect. Preserve the finding and stop dependent generation if new evidence or a source-description correction is needed; do not silently reset the run or its attempt budget.
 
-Create one `original_NNN.json` per original. Preserve extraction versions, then consolidate `product_truth.json` once without redundant shared values. Audit each individual description against the global record in `description_audit.json`, resolve omissions and factual conflicts, and consolidate the individual files to retain view-specific information and global links. Version corrections instead of overwriting earlier evidence.
+The extraction and reconciliation prompts implement one workflow, not additional extraction/audit cycles. Keep one current `original_NNN.json` per original with preserved earlier revisions, one nonredundant `product_truth.json`, and the corresponding `description_audit.json`. Retain view-specific information and global links. Reuse approved records for adaptive lighting; do not repeat extraction or approval solely to select presentation techniques. Newly discovered omissions/conflicts follow the stop/reconciliation rules above.
 
 Propagate confirmed geometry, construction, counts per assembly and instance, joints, textures, inscriptions, and graphics across every applicable view of the same component. Cite the confirming source and the target view; do not invent parts hidden in all sources. Apply [cross-view consistency](cross-view-consistency.md) for a close-up that resolves an inscription or graphic unreadable in a wider view. Local unreadability is not global ignorance: preserve the target's reading limitation while linking to the confirmed global attribute. The target controls viewpoint, surface, occlusion, and movable state; the clearer original controls confirmed content and artwork.
 

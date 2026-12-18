@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Version:** 2.0.2. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 2.0.3. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
 
-**See the workflow before installing: original photographs and two custom scenes audited under 2.0.2.**
+**See the workflow before installing: original photographs and two audited custom scenes.**
 
 <table>
   <tr><th>Original photograph</th><th>Scene 001 / v00</th><th>Scene 002 / v00</th></tr>
@@ -61,6 +61,8 @@ $eva-foton advanced ugc auto --res 4K --ratio 9:16 --cases 3
 
 Supported resolution classes are `1K`, `2K`, `4K`, `8K`; supported adapter ratios are `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. Scene descriptions do not require delivery dimensions. See [HOW_TO_USE.md](HOW_TO_USE.md) for all supported command families, options, delivery combinations, and conflict rules; see the [execution contract](references/execution-contract.md) for the normalized schema.
 
+Custom scene files are used directly, preserving the original bytes, path, and creative decisions under the direction-input hash freeze. Materials, lighting, and camera guidance operate within the supplied brief. See [custom scene file direction](references/execution-contract.md#custom-scene-file-direction).
+
 ## Multilingual users; unchanged product inscriptions
 
 The skill understands requests in the user's language and preserves their original wording. Before execution, the agent prepares and reviews an equivalent English operational layer. This translation applies to instructions, never to product inscriptions: labels, scales, logos, warnings, and other source text retain their original language, spelling, exact graphic design, artwork, and placement unaltered, while recognizable brand logos or wordmarks remain strictly confined to their designated physical surfaces so pretrained brand/edition priors never alter the photographed object's structural geometry. A request in Portuguese or Spanish can therefore drive an English operational prompt while the photographed product's text and emblems remain exactly as evidenced.
@@ -72,6 +74,7 @@ Original photographs and measured hashes
   -> individual source descriptions (pure topology, no inferred brand/edition class nouns)
   -> product_truth.json with traceable shared attributes and surface_scoped_mark anchors
   -> description_audit.json and descriptions_conform=true
+  -> adaptive surface/material analysis and contextual optical/lighting selection
   -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
   -> reserved native generation or visual-first Gemini API call
   -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
@@ -82,9 +85,11 @@ Keep counts per set and every visible instance, geometry, articulations, materia
 
 Every output requires visual inspection. v00 permits up to three corrections, v01-v03, with complete history. Reservations and errors consume attempts. Valid JSON, a high-resolution label, matching hashes, or a convincing preview do not independently establish product fidelity.
 
+Adaptive material guidance selects compatible lighting and camera directions from evidence-backed surface observations after evidence approval and before prompt composition. It distinguishes confirmed material identity from observed appearance and unknown properties, selecting only useful compatible light/camera directions—including none when appropriate—without changing backgrounds, scenes, or style. Standard and Advanced studio retain neutral backgrounds without scenery, props, or people. Rendering terms guide appearance; they do not prove a particular engine or simulation ran. See [art direction](references/art-direction.md#adaptive-material-optical-and-photographic-intelligence).
+
 ## Documented white-label case
 
-The [2.0.2 showcase](docs/showcase/case-001/README.md) contains five original photographs, two custom scene briefs, two `v00` JPEG results, and a normalized snapshot of every textual run artifact from `run_002`. Both `scene_001_v00` and `scene_002_v00` were approved on their first attempt after Pass 1 overview and Pass 2 100%-crop inspection (`exact_mark_fidelity` + `mark_isolated_structure`). Heavy native PNGs and PNG crops remain outside the distribution. Public identifiers are neutral, local paths/session IDs are normalized, and provider operation IDs are removed. Demonstration images never become default evidence for other products.
+The [Case 001 showcase](docs/showcase/case-001/README.md) contains five original photographs, two custom scene briefs, two `v00` JPEG results, and a normalized snapshot of every textual run artifact from `run_002`. Both `scene_001_v00` and `scene_002_v00` were approved on their first attempt after Pass 1 overview and Pass 2 100%-crop inspection (`exact_mark_fidelity` + `mark_isolated_structure`). Heavy native PNGs and PNG crops remain outside the distribution. Public identifiers are neutral, local paths/session IDs are normalized, and provider operation IDs are removed. Demonstration images never become default evidence for other products.
 
 ## Package and verification
 
@@ -101,7 +106,7 @@ The [2.0.2 showcase](docs/showcase/case-001/README.md) contains five original ph
 
 Maintainer regression checks are run locally with isolated directories, mocked calls, and no personal credentials or external APIs; their test directory is excluded from the published version. The user-facing synthetic comparator benchmark does not measure performance on real photographs. The evaluation reference describes real-photo cases, repeated blinded audits, coverage, false positives/negatives, and agreement.
 
-The canonical package, public contracts, filenames, and operational documentation are English; Brazilian Portuguese reading editions [README.pt-BR.md](README.pt-BR.md) and [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) mirror README and HOW_TO_USE while preserving executable commands. Product literals and original multilingual user inputs remain unchanged as evidence. This version applies to new runs only and includes no previous-format compatibility or migration layer.
+The canonical package, public contracts, filenames, and operational documentation are English; Brazilian Portuguese reading editions [README.pt-BR.md](README.pt-BR.md) and [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) mirror README and HOW_TO_USE while preserving executable commands. Product literals and original multilingual user inputs remain unchanged as evidence.
 
 ## License
 

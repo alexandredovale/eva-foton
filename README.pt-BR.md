@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 2.0.2. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 2.0.3. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
-**Veja o fluxo antes de instalar: fotografias originais e dois cenários personalizados auditados na 2.0.2.**
+**Veja o fluxo antes de instalar: fotografias originais e dois cenários personalizados auditados.**
 
 <table>
   <tr><th>Fotografia original</th><th>Cenário 001 / v00</th><th>Cenário 002 / v00</th></tr>
@@ -61,6 +61,8 @@ $eva-foton advanced ugc auto --res 4K --ratio 9:16 --cases 3
 
 As classes de resolução aceitas são `1K`, `2K`, `4K`, `8K`; as proporções aceitas pelo adaptador são `1:1`, `3:2`, `2:3`, `16:9`, `9:16`. Descrições de cenário não exigem dimensões de entrega. Consulte [HOW_TO_USE.md](HOW_TO_USE.md) para conhecer todas as famílias de comandos, opções, combinações de entrega e regras de conflito aceitas; consulte o [contrato de execução](references/execution-contract.md) para conhecer o esquema normalizado.
 
+Arquivos de cena custom são usados diretamente, preservando os bytes, o caminho e as decisões criativas originais sob o congelamento por hash de direção. As diretrizes de materiais, iluminação e câmera atuam dentro do briefing fornecido. Consulte [direção de arquivos de cena custom](references/execution-contract.md#custom-scene-file-direction).
+
 ## Usuários de diferentes idiomas; inscrições do produto preservadas
 
 A skill compreende solicitações no idioma do usuário e preserva sua redação original. Antes da execução, o agente prepara e revisa uma camada operacional equivalente em inglês. Essa tradução aplica-se às instruções, nunca às inscrições do produto: etiquetas, escalas, logotipos, avisos e outros textos das fontes mantêm o idioma, a grafia, o desenho gráfico exato e o posicionamento originais inalterados, enquanto logotipos ou marcas reconhecíveis ficam estritamente confinados às suas superfícies físicas de destino para que priors externos pré-treinados de marca ou edição nunca alterem a geometria estrutural fotografada. Assim, uma solicitação em português ou espanhol pode orientar um prompt operacional em inglês enquanto o texto e os emblemas do produto fotografado permanecem exatamente como demonstrado pelas evidências.
@@ -72,6 +74,7 @@ Original photographs and measured hashes
   -> individual source descriptions (pure topology, no inferred brand/edition class nouns)
   -> product_truth.json with traceable shared attributes and surface_scoped_mark anchors
   -> description_audit.json and descriptions_conform=true
+  -> adaptive surface/material analysis and contextual optical/lighting selection
   -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
   -> reserved native generation or visual-first Gemini API call
   -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
@@ -82,9 +85,11 @@ Preserve contagens por conjunto e por instância visível, geometria, articulaç
 
 Toda saída exige inspeção visual. A v00 permite até três correções, v01-v03, com histórico completo. Reservas e erros consomem tentativas. JSON válido, uma indicação de alta resolução, hashes correspondentes ou uma prévia convincente não comprovam isoladamente a fidelidade do produto.
 
+A direção adaptativa de materiais seleciona diretrizes compatíveis de iluminação e câmera a partir das observações de superfície aprovadas antes da composição do prompt. Distingue materiais confirmados de aparência observada e propriedades desconhecidas, selecionando apenas diretrizes úteis e compatíveis de luz e câmera — inclusive nenhuma quando adequado — sem alterar fundos, cenários ou estilo. Standard e Advanced studio mantêm fundo neutro, sem cenário, adereços ou pessoas. Termos de renderização orientam a aparência; não comprovam a execução de um motor ou simulação. Consulte a [direção de arte](references/art-direction.md#adaptive-material-optical-and-photographic-intelligence).
+
 ## Caso white label documentado
 
-A [demonstração da versão 2.0.2](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, dois resultados JPEG `v00` e uma edição normalizada de todos os artefatos textuais do lote `run_002`. Tanto `scene_001_v00` quanto `scene_002_v00` foram aprovadas na primeira tentativa após o Passe 1 de visão geral e o Passe 2 com recortes a 100% (`exact_mark_fidelity` + `mark_isolated_structure`). Os PNGs nativos pesados e os recortes PNG ficam fora da distribuição. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
+A [demonstração Case 001](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, dois resultados JPEG `v00` e uma edição normalizada de todos os artefatos textuais do lote `run_002`. Tanto `scene_001_v00` quanto `scene_002_v00` foram aprovadas na primeira tentativa após o Passe 1 de visão geral e o Passe 2 com recortes a 100% (`exact_mark_fidelity` + `mark_isolated_structure`). Os PNGs nativos pesados e os recortes PNG ficam fora da distribuição. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
 
 ## Pacote e verificação
 
@@ -101,7 +106,7 @@ A [demonstração da versão 2.0.2](docs/showcase/case-001/README.pt-BR.md) cont
 
 As verificações de regressão dos mantenedores são executadas localmente com diretórios isolados, chamadas simuladas e nenhuma credencial pessoal ou API externa; seu diretório de testes é excluído da versão publicada. O benchmark do comparador sintético disponível ao usuário não mede desempenho em fotografias reais. A referência de avaliação descreve casos com fotos reais, auditorias repetidas sem identificação da condição de geração, cobertura, falsos positivos e negativos e concordância.
 
-O pacote canônico, os contratos públicos, os nomes de arquivos e a documentação operacional estão em inglês; as edições de leitura em português brasileiro [README.pt-BR.md](README.pt-BR.md) e [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) espelham README e HOW_TO_USE, preservando os comandos executáveis. Os textos literais do produto e as entradas originais do usuário em diferentes idiomas permanecem inalterados como evidência. Esta versão aplica-se somente a novos lotes e não inclui camada de compatibilidade ou migração de formatos anteriores.
+O pacote canônico, os contratos públicos, os nomes de arquivos e a documentação operacional estão em inglês; as edições de leitura em português brasileiro [README.pt-BR.md](README.pt-BR.md) e [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) espelham README e HOW_TO_USE, preservando os comandos executáveis. Os textos literais do produto e as entradas originais do usuário em diferentes idiomas permanecem inalterados como evidência.
 
 ## Licença
 

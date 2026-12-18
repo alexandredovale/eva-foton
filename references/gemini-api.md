@@ -34,7 +34,7 @@ Explicit run parameters override defaults. Resolution in prompt prose alone does
 
 ## One reserved raster attempt
 
-Prepare inventory, all source descriptions, global truth, description audit, English prompt, source/graphic references, planned manifest, and the resolved execution request first. The latter must contain `generation_backend="gemini_api"`, resolved from `--api`. The API adapter refuses a native contract before loading personal configuration or decrypting a credential. All runs require current English evidence fields and `evidence_version=1`; progress and the description audit must both have `descriptions_conform=true`. There is no previous-format bypass. Pending/unknown reservations block subsequent versions until reconciled.
+Prepare inventory, all source descriptions, global truth, description audit, English prompt, source/graphic references, planned manifest, and the resolved execution request first. The latter must contain `generation_backend="gemini_api"`, resolved from `--api`. The API adapter refuses a native contract before loading personal configuration or decrypting a credential. All runs require English evidence fields and `evidence_version=1`; progress and the description audit must both have `descriptions_conform=true`. Pending/unknown reservations block subsequent versions until reconciled.
 
 Save a raster operation request in `SKU/sys/RUN/requests/studio_001_v00.json`; its paths are relative to the authorized parent root:
 

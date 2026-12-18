@@ -150,6 +150,8 @@ $eva-foton advanced scene custom --scene "scene.json" --style "Premium editorial
 
 Custom mode requires usable scene direction before raster execution, supplied through the file, structured description, or semantically resolved natural language. It does not silently delegate missing direction to autonomous planning. A supplied scene file can be combined with additional constraints; record how the agent resolves them without dropping requirements.
 
+Custom scene files are read directly, preserving their bytes, path, case count, scene, camera, style, framing, and explicit restrictions. Material/lighting guidance operates only within the supplied brief. Direction hashes and freeze are required; unresolved conflicts block execution. Camera guidance and the auto workflow below remain available. See [custom scene file direction](references/execution-contract.md#custom-scene-file-direction).
+
 ## 7. UGC auto and scene auto combinations
 
 ```text
@@ -161,6 +163,8 @@ $eva-foton advanced scene auto --cases 2 --style "Premium editorial photography"
 ```
 
 The AI reads and audits product evidence first, authors the requested number of distinct English scene cases, states each case's confirmed evidence IDs and supported use basis, checks camera/interaction feasibility, and preserves premium advertising execution. It saves the complete plan before generation and executes the requested cases within the already-authorized tool/API scope. It does not ask the user to fill the creative details delegated to auto mode. Unknown technical use conditions remain unresolved rather than being invented.
+
+For `scene auto`, `ugc auto`, and `lifestyle auto`, the AI fills each case's existing lighting, camera, and material restriction fields from approved observations, retaining scene and photographic style from the authorized mode/brief planning before saving/freezing the ready contract. Shared user constraints are carried into each case; unsupported optional values stay null. The selected case supplies those same decisions to the prompt, including its exact lighting instruction, without a second selection or a default-light overlay. See [material-aware case authorship and prompt mapping](references/execution-contract.md#material-aware-case-authorship-auto-only); this is agent authorship, not automatic inference by the Python normalizer.
 
 Auto can use a configuration and partial creative constraints. It cannot use a manual `--scene` file or explicit `custom` strategy. `--cases` counts distinct scene outputs, not correction attempts; each item still has at most v00-v03. Default case count is 1. No extra cases or generations are added without a request.
 
@@ -210,6 +214,12 @@ Creative options such as `--lighting`, `--style`, `--camera-*`, `--framing`, `--
 | Input & contract (`scripts/request_contract.py`) | Validates nonempty strings, rejects creative options when `standard` is forced, rejects environmental scene fields in `studio`, promotes omitted profile to `advanced` when creative flags are present, and validates JSON field types. | Translates instructions, resolves natural-language phrasing into English fields, detects semantic contradictions across prose and flags, and compiles `--lighting` and other direction fields into the six-block prompt (`LIGHTING`, `COMPOSITION`, `BACKGROUND`, etc.). |
 | Pre-generation & freeze (`scripts/generate_image.py`, `scripts/evidence.py`) | Freezes the SHA-256 of `execution_request.json` inside `image_settings.json` so creative direction cannot silently drift mid-run; validates evidence links and six-block anti-prior/mark-preservation guards (`--prompt`). | Verifies that the authored scene or lighting brief does not contradict confirmed product evidence (e.g., operator orientation or supported states). |
 | Output inspection (`scripts/audit_regions.py`, Pass 1 & Pass 2) | Compares isolated RGB mean or aligned pixels only under declared controlled conditions, or extracts deterministic 100% native-pixel crops (`--extract-crops`). Does **not** measure light direction, photographic style, or scene mood. | Opens the generated image in **Pass 1** and **Pass 2** to visually judge whether the rendered lighting, framing, style, and scene match the requested creative direction and product evidence. |
+
+### Adaptive material direction
+
+After approved description reconciliation, material-aware direction is selected once: during case authorship for auto modes as described above, or during prompt composition for standard/Advanced studio and custom requests. The [art-direction library](references/art-direction.md#adaptive-material-optical-and-photographic-intelligence) guides only useful compatible choices, including no additional technique. Auto prompts compile the selected case's saved decisions; other modes resolve one direction within their existing brief. Reuse approved material records, preserve unknowns, and retain evidence once in OBJECT and limitations once in RESTRICTIONS. No repeated extraction, extra model call/audit cycle, new flag, or user-facing standard-studio creative control is introduced.
+
+Adaptive material direction applies strictly to lighting, camera, and evidence-backed materials. It does not rewrite scene descriptions, backgrounds, style, people, or action. Standard and Advanced studio keep a neutral background without scenery, props, or people, including when the source photographs show an environment. This combines semantic interpretation with two-pass visual auditing; it is not a Python material classifier or renderer control. Never invent IOR, physical roughness values, thickness, composition, aperture, or ISO. PBR, Ray Tracing, and AgX terminology alone does not prove those algorithms were used. Preserve contracts, reservations, v00-v03, frozen evidence/settings, and prompt traceability.
 
 ## 11. Editable templates and local normalization
 
@@ -276,4 +286,4 @@ python scripts/audit_regions.py --root AUTHORIZED_SKU --extract-crops sys/RUN/re
 python scripts/benchmark.py --self-test
 ```
 
-The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing (separating `exact_mark_fidelity` unaltered logo checks from `mark_isolated_structure` topological sub-assembly checks when recognizable marks exist) and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md). This release uses new English contracts only.
+The optional Pillow benchmark checks controlled synthetic defects; it does not establish real-photo generation quality. Full-resolution region auditing (separating `exact_mark_fidelity` unaltered logo checks from `mark_isolated_structure` topological sub-assembly checks when recognizable marks exist) and the existing propagation of geometry, pieces, counts, textures, text, and graphics remain required in every mode. See [output contract](references/output-contract.md), [verifiable audit](references/verifiable-audit.md), and [cross-view consistency](references/cross-view-consistency.md).

@@ -1,6 +1,6 @@
 # Output, Audit, Reservation, and Resume Contract
 
-All paths in run documents are relative to the SKU directory unless a raster request explicitly uses paths relative to its authorized parent root. New runs use English filenames and fields only. There is no previous-format compatibility or migration. Use an exclusive RUN identifier containing only letters, digits, underscores, or hyphens.
+All paths in run documents are relative to the SKU directory unless a raster request explicitly uses paths relative to its authorized parent root. Run documents use English filenames and fields. Use an exclusive RUN identifier containing only letters, digits, underscores, or hyphens.
 
 ## Layout
 
@@ -103,7 +103,7 @@ Use the exact lock fields `{"owner":"SESSION_ID","run":"RUN","time":"UTC_TIMESTA
 Before each raster call:
 
 1. Save the full English operational prompt and unchanged product literals, actual reference order, resolved execution contract, and next cumulative version.
-2. Create `attempts/ITEM_vNN.json` exclusively with `status="reserved"`; reservation consumes the version. The API adapter also acquires its exclusive per-SKU `raster-api.lock`.
+2. The selected raster executor creates `attempts/ITEM_vNN.json` exclusively with `status="reserved"`; reservation consumes the version. Native orchestration reserves before its tool call; API orchestration lets the adapter acquire `raster-api.lock` and create its own reservation. Never pre-reserve an adapter attempt.
 3. Make one generation call. If asynchronous, follow the same operation ID. Polling is not a second generation.
 4. Save returned bytes exclusively without overwriting another attempt. Measure dimensions and hash, open the image, and audit it before selection.
 5. Update attempt/manifest/progress using a unique same-directory temporary file plus atomic replacement. Preserve cumulative history, finalized records, and selected outputs; preserve earlier audit revisions when revising a judgment.
@@ -116,9 +116,11 @@ Before any further generation in the run, reconcile every existing output with i
 
 ## Frozen settings and resume
 
-The initial snapshot also freezes `source_hashes`, `evidence_document_hashes` (inventory, global truth, and individual descriptions), `description_audit_sha256`, and `planned_items` (IDs, types, source/description links, and case IDs). Manifest statuses/attempts and progress may evolve; the evidence baseline and output plan may not. Compare this snapshot before every attempt. Existing history with missing or incomplete frozen evidence is blocked for reconciliation, never silently rebaselined. Do not migrate old formats or create a new run to bypass this refusal.
+The initial snapshot also freezes `source_hashes`, `evidence_document_hashes` (inventory, global truth, and individual descriptions), `description_audit_sha256`, and `planned_items` (IDs, types, source/description links, and case IDs). Manifest statuses/attempts and progress may evolve; the evidence baseline and output plan may not. Compare this snapshot before every attempt. Existing history with missing or incomplete frozen evidence is blocked for reconciliation, never silently rebaselined; do not create a new run to bypass this refusal.
 
 `image_settings.json` freezes generation backend, resolution, ratio, model, the resolved execution contract hash, and external direction input hashes once a run starts. Native generation follows the same rule as the API. `--api` selects the Gemini backend; its absence selects native generation, regardless of configured credentials. Resume an API run with `--api` again; an invocation without it cannot switch that existing run to native. Backend, delivery, or creative changes require a new explicitly requested run; never create one just to hide pending work. Record the selected backend in attempt metadata and the delivery report.
+
+For custom files, freeze and recheck the selected `scene_file` through `direction_input_hashes` together with the execution contract. An incompatible frozen run remains blocked for reconciliation.
 
 On resume, preserve the same SKU/RUN, mode, sources/hashes, model, settings, IDs, reservations, reviewed translation, scene plan, and all selections. Save a support checkpoint of existing artifact hashes and the manifest before new writes. Reconcile outputs without audits before calling again; count versions across manifest, output files, reservations, and audit records. Verify frozen source hashes and keep finalized history as a prefix. Do not regenerate approved items. Report history separately by presentation mode.
 
