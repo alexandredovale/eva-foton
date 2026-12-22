@@ -1,5 +1,7 @@
 # Product Fidelity: Original Photographs to English JSON
 
+Internal agent reference for EVA Foton Chat. Inputs are photographs/briefs attached in the conversation; delivery is in that conversation. Any paths, JSON files, SKU/RUN identifiers, locks, or Python commands below are internal runtime details managed by the agent, never folders or commands the user must provide.
+
 Apply this white-label protocol to any product. Inspect every original whole and in relevant close-ups. Do not analyze without vision, invent unreadable content, estimate physical measurements from appearance, or treat generated images as primary evidence. Record hashes and pixel dimensions only when measured; unknown values remain null with explicit limitations. Base64 is optional and must round-trip to the exact original bytes/hash when included.
 
 ## Source precedence and extraction
@@ -207,6 +209,6 @@ This is an unfilled shape, not a product description. Unknowns remain null and l
 
 ## Pre-generation gate and output audit
 
-Validate JSON syntax, source/hash correspondence, Base64 when present, counts per instance, textures, graphic elements, literal inscriptions, and all critical criteria against the originals. Valid syntax alone is not visual correctness. Set `descriptions_conform=true` in `progress.json` and `description_audit.json` only after reconciliation. Run `scripts/evidence.py` under exclusive SKU ownership before the raster call; the API adapter repeats it under its own lock.
+Validate JSON syntax, source/hash correspondence, Base64 when present, counts per instance, textures, graphic elements, literal inscriptions, and all critical criteria against the originals. Valid syntax alone is not visual correctness. Set `descriptions_conform=true` in `progress.json` and `description_audit.json` only after reconciliation. Run `scripts/evidence.py` under exclusive SKU ownership before the raster call; the native reservation helper repeats it under its lock.
 
 Generation and auditing consume the individual plus global records and pertinent original attachments. Preserve mandatory attributes in the full six-block prompt. After each output/correction compare the whole image and enlarged details against originals. Text and graphics propagated from a close-up also require regions from the integral output at 100%, checked for literal content separately from artwork and layout. Knowing what should be written or having a correct JSON does not prove the pixels. Record unresolved mandatory criteria as unverified and do not approve them. Retain v00-v03 and complete history; at the limit report pending/rejected status honestly.

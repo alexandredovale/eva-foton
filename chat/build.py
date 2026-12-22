@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import secrets
 import zipfile
@@ -13,7 +14,26 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PACKAGE = HERE / 'eva-foton-chat'
 VERSION = '2.0.3'
-DISTRIBUTION_REVISION = 2
+DISTRIBUTION_REVISION = 3
+GEMINI_TEXT_NAMES = {'CITATION.cff': 'CITATION.txt', 'LICENSE': 'LICENSE.txt', 'NOTICE': 'NOTICE.txt'}
+# File-upload types documented by Gemini; secrets remain refused by validate_files.
+GEMINI_EXTENSIONS = frozenset({
+    '.docx', '.pdf', '.rtf', '.tex', '.log', '.md', '.rst', '.txt', '.markdown', '.odt',
+    '.csv', '.ods', '.xlsx', '.odp', '.pptx', '.jpg', '.png', '.svg', '.gif', '.heic',
+    '.ico', '.jpeg', '.tif', '.webp', '.py', '.sh', '.ipynb', '.js', '.css', '.html',
+    '.htm', '.json', '.toml', '.xml', '.yaml', '.yml',
+})
+OMITTED_SOURCE_FILES = frozenset({
+    'README.md', 'README.pt-BR.md', 'scripts/install.py',
+    'references/gemini-api.md', 'references/gemini-model-selection.md',
+})
+CHAT_ADAPTED_DOCUMENTS = frozenset({
+    'SKILL.md', 'HOW_TO_USE.md', 'HOW_TO_USE.pt-BR.md',
+    'references/execution-contract.md', 'references/fidelity-json.md',
+    'references/art-direction.md', 'references/cross-view-consistency.md',
+    'references/output-contract.md', 'references/scene-modes.md',
+    'references/verifiable-audit.md',
+})
 
 
 def digest(data: bytes) -> str:
@@ -61,13 +81,20 @@ def validate_local_baseline() -> dict:
     if digest((ROOT / installer['file']).read_bytes()) != installer['sha256']:
         raise ValueError('The local INSTALL.cmd changed.')
     records = []
-    adapted = {'scripts/generate_image.py', 'agents/openai.yaml'}
+    adapted = {'scripts/generate_image.py', 'agents/openai.yaml'} | CHAT_ADAPTED_DOCUMENTS
     aliases = {'SKILL.md': 'CORE.md', 'README.md': 'LOCAL-README.md', 'README.pt-BR.md': 'LOCAL-README.pt-BR.md'}
     for name, entry in baseline['files'].items():
         source = (ROOT / name).read_bytes()
         if digest(source) != entry['sha256'] or len(source) != entry['bytes']:
             raise ValueError('The original 2.0.3 baseline changed: ' + name)
         packaged = aliases.get(name, name)
+        if name in OMITTED_SOURCE_FILES:
+            if (PACKAGE / packaged).exists():
+                raise ValueError('Local-only instructions must not be shipped in Chat: ' + packaged)
+            records.append({'source': name, 'source_sha256': entry['sha256'], 'packaged': None,
+                'packaged_sha256': None, 'retained': False, 'adapted': False,
+                'reason': 'Local-only user guide, API setup manual or installer; original retained in the local edition.'})
+            continue
         current = (PACKAGE / packaged).read_bytes()
         if name not in adapted and current != source:
             raise ValueError('An unadapted core file changed: ' + name)
@@ -82,11 +109,13 @@ def validate_local_baseline() -> dict:
             if current.decode('utf-8').replace('\r\n', '\n') != expected.replace('\r\n', '\n'):
                 raise ValueError('Unexpected change to the adapted core resolver.')
         records.append({'source': name, 'packaged': packaged, 'source_sha256': entry['sha256'],
-                        'packaged_sha256': digest(current), 'adapted': name in adapted})
+                        'packaged_sha256': digest(current), 'adapted': name in adapted, 'retained': True})
     return {'product_name': 'EVA Foton Chat', 'core_version': '2.0.3', 'version': VERSION,
             'edition': 'chat', 'distribution_revision': DISTRIBUTION_REVISION, 'files': records,
             'adaptations': {'scripts/generate_image.py': 'Optional native resolver selector; API default/history/evidence code retained.',
-                            'agents/openai.yaml': 'EVA Foton Chat display name and attachment invocation, with no version in the product name.'}}
+                            'agents/openai.yaml': 'EVA Foton Chat display name and attachment invocation, with no version in the product name.',
+                            'chat_documentation': 'Attachment-based user guides and native-only internal agent references; core fidelity/audit controls preserved.',
+                            'omitted_local_only': sorted(OMITTED_SOURCE_FILES)}}
 
 
 def validate_files() -> dict:
@@ -102,7 +131,8 @@ def validate_files() -> dict:
         elif path.suffix == '.json':
             json.loads(data.decode('utf-8-sig'))
             json_files += 1
-    new_docs = ['SKILL.md', 'README.md', 'README.pt-BR.md', 'references/chat-workflow.md', 'references/host-compatibility.md']
+    new_docs = ['SKILL.md', 'CORE.md', 'README.md', 'README.pt-BR.md', 'HOW_TO_USE.md', 'HOW_TO_USE.pt-BR.md']
+    new_docs += [p.relative_to(PACKAGE).as_posix() for p in (PACKAGE / 'references').glob('*.md')]
     for name in new_docs:
         path = PACKAGE / name
         text = path.read_text(encoding='utf-8')
@@ -116,7 +146,56 @@ def validate_files() -> dict:
             'new_document_links_checked': len(new_docs)}
 
 
-def make_zip(target: Path, members: dict[str, Path]) -> dict:
+def member_bytes(source: Path | bytes) -> bytes:
+    return source if isinstance(source, bytes) else source.read_bytes()
+
+
+def gemini_members(members: dict[str, Path | bytes], maximum_bytes: int = 100_000_000) -> dict[str, bytes]:
+    """Only adapt documentation transport; runtime/evidence/image bytes stay intact."""
+    result = {}
+    for name, source in members.items():
+        destination = GEMINI_TEXT_NAMES.get(name, name)
+        if destination in result:
+            raise ValueError('Gemini filename mapping would overwrite another file.')
+        if Path(destination).suffix.lower() not in GEMINI_EXTENSIONS:
+            raise ValueError('Unsupported Gemini upload type: ' + name)
+        data = member_bytes(source)
+        if name.endswith('.md'):
+            def retarget(match):
+                target = match[2]
+                if target.startswith(('https:', 'http:', 'mailto:', '#', '//')):
+                    return match[0]
+                path, separator, fragment = target.partition('#')
+                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+                if resolved not in GEMINI_TEXT_NAMES:
+                    return match[0]
+                mapped = posixpath.relpath(GEMINI_TEXT_NAMES[resolved], posixpath.dirname(name) or '.')
+                return match[1] + mapped + (separator + fragment if separator else '') + match[3]
+            data = re.sub(r'(\]\()([^\n)]+)(\))', retarget, data.decode('utf-8')).encode('utf-8')
+        result[destination] = data
+    if 'SKILL.md' not in result:
+        raise ValueError('Gemini skill archive requires SKILL.md at its root.')
+    if 'CORE-PROVENANCE.json' in result:
+        provenance = json.loads(result['CORE-PROVENANCE.json'].decode('utf-8'))
+        for record in provenance['files']:
+            original = record['packaged']
+            if original is None:
+                continue
+            packaged = GEMINI_TEXT_NAMES.get(original, original)
+            packaged_hash = digest(result[packaged])
+            if packaged_hash != record['packaged_sha256'] or packaged != original:
+                record['distribution_transform'] = ('markdown_link_targets' if original.endswith('.md') else 'text_filename_only')
+                record['adapted'] = True
+            record.update(packaged=packaged, packaged_sha256=packaged_hash)
+        provenance['distribution'] = {'profile': 'gemini', 'text_filename_mapping': GEMINI_TEXT_NAMES,
+            'runtime_scripts_unchanged': True, 'original_source_files_unchanged': True}
+        result['CORE-PROVENANCE.json'] = (json.dumps(provenance, indent=2) + '\n').encode('utf-8')
+    if sum(map(len, result.values())) > maximum_bytes:
+        raise ValueError('Gemini upload exceeds the supported total file size.')
+    return result
+
+
+def make_zip(target: Path, members: dict[str, Path | bytes]) -> dict:
     staging = target.with_name(target.name + '.' + secrets.token_hex(8) + '.tmp')
     try:
         with staging.open('xb') as stream:
@@ -125,14 +204,14 @@ def make_zip(target: Path, members: dict[str, Path]) -> dict:
                     info = zipfile.ZipInfo(name, date_time=(2026, 12, 22, 0, 0, 0))
                     info.compress_type = zipfile.ZIP_DEFLATED
                     info.external_attr = 0o100644 << 16
-                    archive.writestr(info, source.read_bytes())
+                    archive.writestr(info, member_bytes(source))
             stream.flush()
             os.fsync(stream.fileno())
         with zipfile.ZipFile(staging) as archive:
             if archive.testzip() is not None or set(archive.namelist()) != set(members):
                 raise ValueError('Release ZIP integrity failure.')
             for name, source in members.items():
-                if archive.read(name) != source.read_bytes():
+                if archive.read(name) != member_bytes(source):
                     raise ValueError('Release ZIP differs from package files.')
         os.replace(staging, target)
     finally:
@@ -153,15 +232,21 @@ def build() -> dict:
     releases = HERE / 'releases'
     releases.mkdir(exist_ok=True)
     members = {p.relative_to(PACKAGE).as_posix(): p for p in PACKAGE.rglob('*') if p.is_file()}
-    outputs = [make_zip(releases / 'eva-foton-chat.zip', members)]
+    gemini = gemini_members(members)
+    outputs = [make_zip(releases / 'eva-foton-chat.zip', gemini)]
     plugin_members = {'plugin.json': HERE / 'plugin.json', 'LICENSE': PACKAGE / 'LICENSE', 'NOTICE': PACKAGE / 'NOTICE'}
     plugin_members.update({'skills/eva-foton-chat/' + name: path for name, path in members.items()})
     outputs.append(make_zip(releases / 'eva-foton-chat-openai.zip', plugin_members))
     report = {'product_name': 'EVA Foton Chat', 'version': VERSION, 'edition': 'chat',
         'distribution_revision': DISTRIBUTION_REVISION, 'local_baseline_unchanged': True,
         'local_installer_unchanged': True, 'original_files_verified': len(provenance['files']),
-        'core_files_byte_identical': sum(not entry['adapted'] for entry in provenance['files']),
+        'core_files_byte_identical': sum(entry['retained'] and not entry['adapted'] for entry in provenance['files']),
+        'omitted_local_only_files': sorted(OMITTED_SOURCE_FILES),
         'frontmatter': frontmatter, 'package_checks': files, 'releases': outputs,
+        'gemini_upload_profile': {'text_filename_mapping': GEMINI_TEXT_NAMES,
+            'extensions': sorted({Path(name).suffix.lower() for name in gemini}),
+            'uncompressed_bytes': sum(map(len, gemini.values())), 'runtime_scripts_unchanged': True,
+            'markdown_links_retargeted': True},
         'validation_limits': ['The upstream quick_validate.py needs PyYAML, which is not installed; stdlib package checks were used.',
                               'No live Gemini/Codex web import or real image generation was performed.',
                               'Offline transport tests use synthetic images and do not certify photographic fidelity.']}

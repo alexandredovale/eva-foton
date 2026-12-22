@@ -23,7 +23,7 @@ from inspect_files import confined, inventory
 
 VERSION = "2.0.3"
 EDITION = "chat"
-DISTRIBUTION_REVISION = 2
+DISTRIBUTION_REVISION = 3
 LEGACY_EDITION = "2.0.3-online.1"
 
 

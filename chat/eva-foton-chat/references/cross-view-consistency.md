@@ -1,5 +1,7 @@
 # Cross-View Detail Consistency
 
+Internal agent reference for EVA Foton Chat. Inputs are photographs/briefs attached in the conversation; delivery is in that conversation. Any paths, JSON files, SKU/RUN identifiers, locks, or Python commands below are internal runtime details managed by the agent, never folders or commands the user must provide.
+
 Extend the existing propagation of same-SKU geometry, components, per-set/per-instance counts, articulation, observable materials, and textures with explicit text/symbol/graphic reference roles. This applies to studio, scene, UGC, and Lifestyle. Keep the package white-label and preserve original-language product inscriptions literally.
 
 ## Known content and target-view readability
@@ -42,7 +44,7 @@ enlarge markings or reveal hidden areas.
 Documented limitations: {LIMITATIONS}.
 ```
 
-JSON preserves confirmed content/relationships; original image attachments carry visual design. Neither alone guarantees exact output pixels. The adapter forwards prompt/references and does not perform deterministic registration, texture projection, or graphic compositing.
+JSON preserves confirmed content/relationships; original image attachments carry visual design. Neither alone guarantees exact output pixels. The agent passes the saved prompt and original references to the native tool. Neither the transport helpers nor the tool invocation perform deterministic registration, texture projection, or graphic compositing.
 
 ## Integral-output audit
 

@@ -2,7 +2,7 @@
 
 **Versão:** 2.0.3. Distribuição separada para fotos anexadas à conversa. O nome público é apenas EVA Foton Chat; a revisão técnica fica nos metadados internos. A versão local 2.0.3 e seu `INSTALL.cmd` permanecem intactos.
 
-**Canal:** pré-release `chat-v2.0.3-rc.1`, para testes e aprovações. A promoção para 2.0.4 está pendente e não é automática. [Instalação](INSTALLATION.pt-BR.md), [notas da pré-release](RELEASE-NOTES.pt-BR.md) e [plano de aceitação](ACCEPTANCE.md).
+**Canal:** pré-release `chat-v2.0.3-rc.2`, para testes e aprovações. A promoção para 2.0.4 está pendente e não é automática. [Instalação](INSTALLATION.pt-BR.md), [notas da pré-release](RELEASE-NOTES.pt-BR.md) e [plano de aceitação](ACCEPTANCE.md).
 
 - `eva-foton-chat/`: skill completa para instalação em um host compatível, com chamada `$eva-foton-chat`.
 - `releases/eva-foton-chat.zip`: pacote com `SKILL.md` na raiz, destinado à importação de skill, incluindo Gemini quando disponível.
@@ -11,6 +11,8 @@
 - `tests/`: testes offline com arquivos isolados em `.validation/`; não entram nos ZIPs.
 
 Os ZIPs atuais têm nomes fixos, sem versão no nome. A versão 2.0.3 é registrada nos metadados e nas informações da release; a revisão do pacote é interna. `releases/archive/` conserva os pacotes anteriores apenas para histórico.
+
+Na rc.2, o ZIP de skill usa um perfil de upload para o Gemini: `CITATION.cff`, `LICENSE` e `NOTICE` são distribuídos com extensão `.txt`, preservando seu texto, e os links Markdown correspondentes são ajustados. O build verifica todos os tipos internos. O pacote OpenAI mantém os nomes canônicos. Os originais no repositório continuam intactos. O erro real de importação da rc.1 está registrado em `HOST-TESTS.json`; a nova tentativa ainda depende do teste na conta do usuário.
 
 Após instalar pelo mecanismo suportado na plataforma, anexe as fotos e escreva:
 
@@ -24,7 +26,7 @@ Chat usa o gerador nativo disponibilizado pela plataforma e não oferece cadastr
 
 O host precisa fornecer gerador nativo, visão, bytes completos dos anexos/resultados, Python 3.11+, Pillow e armazenamento interno. Se faltar algum recurso, a skill informa o bloqueio sem reduzir os controles. Importar um ZIP não concede ferramentas ausentes. O plugin não foi publicado no catálogo nem instalado em uma conta online.
 
-Os contratos, referências e algoritmos da 2.0.3 foram copiados. A única adaptação ao script original `generate_image.py` é permitir que o transporte nativo reutilize o resolvedor; o comportamento do código legado e os gates de histórico/evidências continuam preservados. A interface recebe o nome próprio EVA Foton Chat. Documentação e helpers legados de API permanecem como parte do core preservado, sem serem oferecidos como execução da edição Chat. O manifesto `CORE-PROVENANCE.json` registra as diferenças. [Instruções de uso](eva-foton-chat/README.pt-BR.md).
+Os algoritmos e controles da 2.0.3 foram preservados. A única adaptação ao script original `generate_image.py` permite que o transporte nativo reutilize o resolvedor; o comportamento do código legado e os gates de histórico/evidências continuam preservados. Os guias de uso, o documento do core e os contratos foram adaptados para fotos anexadas e resultados na conversa. Caminhos, travas e comandos restantes são exclusivamente internos ao agente. Os guias exclusivos da edição local, o instalador e os manuais de configuração de API foram retirados do pacote Chat, mantendo seus originais locais intactos. O caso demonstrativo e o changelog original são arquivos históricos, não instruções de uso da edição Chat. O manifesto `CORE-PROVENANCE.json` registra adaptações e omissões. [Instruções de uso](eva-foton-chat/README.pt-BR.md).
 
 Verificações locais:
 

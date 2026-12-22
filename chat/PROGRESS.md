@@ -1,57 +1,69 @@
 # EVA Foton Chat preparation
 
-## Authorized pre-release preparation
+## Current candidate: chat-v2.0.3-rc.2
 
-Prepare a GitHub pre-release in the existing `alexandredovale/eva-foton`
-repository, based on local/core 2.0.3. Include both ZIPs and installation
-instructions. Keep the stable main branch, local 2.0.3 and INSTALL.cmd intact.
-Use a separate `codex/` branch and `chat-v2.0.3-rc.1` tag. Do not promote to
-2.0.4 before real-host tests and explicit approvals. No image generation or
-OpenAI/Gemini account installation is authorized by this publication step.
+Package/core version remains 2.0.3. The local edition, INSTALL.cmd, stable main
+and v2.0.3 release are preserved. Promotion to 2.0.4 is blocked pending actual
+host tests and explicit user approval. Only chat/ changes belong to this work.
+Unrelated sales/ files are outside scope.
 
-Completed for this candidate: installation/release notes, acceptance gates,
-31 passing offline tests, regenerated/verified ZIPs and SHA-256 manifest.
-Pending publication steps: source commit, remote asset upload and verification.
-The publication result is recorded in ignored `.publication/result.json` and
-on the GitHub pre-release page; it is not an approval of a live image workflow.
+The user reported an actual rc.1 Gemini import failure: CITATION.cff was refused.
+HOST-TESTS.json records that failure and leaves rc.2 import/generation pending.
+The rc.1 release and its assets remain historical records, not overwritten.
 
-Current update: the public product is EVA Foton Chat, with version 2.0.3 stored
-separately and distinct `eva-foton-chat` identity. Chat uses native generation
-without API-key setup/storage and retains compatibility with previous attachment
-checkpoints. All 31 offline tests pass. ZIP names are fixed without a version suffix.
-Only `chat/` changes; local 2.0.3 and INSTALL.cmd are checked against their hashes.
+Completed corrections:
+- Gemini ZIP maps citation/license/notice to supported .txt filenames without
+  changing their text; Markdown targets and provenance follow the mapping.
+- Upload types, root SKILL.md, expanded size, mapping collisions and ZIP bytes
+  are checked. The OpenAI wrapper retains canonical filenames and structure.
+- Both user guides and package READMEs use attached photos, conversational
+  direction, chat delivery and checkpoint reattachment without user directories.
+- CORE and references explicitly assign paths/JSON/locks/helper calls to the
+  internal agent runtime. Active execution uses native reservation/return only.
+- Local-only guides, installer and API-setup manuals are omitted from Chat;
+  original local files and shared validation algorithms remain intact.
+- Evidence, material-aware authorship, exact marks/topology, six-block prompts,
+  source coverage, double visual audits, v00-v03, unknown outcomes, ownership,
+  frozen settings and checkpoint controls are retained.
+- All 41 offline tests passed (31 transport, 10 packaging); hashes of tested
+  sources are in TEST-REPORT.json. No real image generation or image credentials.
+- Build checked 67 original source files and the local installer baseline,
+  compiled Python, parsed JSON, checked active documentation links and read both
+  generated ZIPs back. No local source changes or dependency installation.
 
-Scope: a separate chat-attachment edition based on the working local 2.0.3.
-All new files and validation artifacts stay under `chat/` (renamed by the user).
+Publication uses the existing codex/chat-prerelease-2.0.3 branch, a new rc.2 tag,
+both ZIPs, installation instructions and SHA256SUMS.txt. Candidate source is
+ready for commit/publication. Durable publication stages and the final remote
+verification are recorded in ignored .publication/result-rc2.json, with the
+published state independently visible on GitHub. Do not infer publication from
+this preparation log alone.
 
-Completed:
-- Read the local skill, deterministic core, evidence/audit contracts, and art direction.
-- Confirmed that local desktop dependencies are separate from the skill runtime.
+## Earlier work
 
-Completed implementation:
-- Preserved a measured baseline of 67 original files and copied the core into an isolated package.
-- Added chat intake, internal workspace handling, native reservation/return controls, and checkpoint export/restore.
-- Documented capability blockers and chat delivery/resume without manual folders.
-- Passed 31 offline synthetic transport tests; no model calls or private credentials.
-- Added a portable OpenAI plugin manifest and an offline packaging/validation command.
-- Verified parallel reservations consume exactly one attempt and exports share the native mutation lock.
-- Verified resumed return recording preserves the original request under reconciled ownership transfer.
-- Built and read back both release ZIPs; every archived file matches the source package.
-- Rechecked all 67 original files against their initial hashes; local 2.0.3 is unchanged.
-- Added a separate integrity baseline for the local INSTALL.cmd.
-- Renamed the skill folder, invocation, public metadata, plugin and documentation to EVA Foton Chat.
-- Kept version 2.0.3 and distribution revision in metadata, without version suffixes in public product or ZIP names.
-- Preserved legacy checkpoint history and verified that the Chat transport refuses API contracts before credential access.
+The attachment edition was isolated from the measured 67-file local 2.0.3 base.
+It introduced internal attachment staging, native reservation/recording, exact
+return preservation and a core-compatible PNG carrier, export/restore, ownership
+transfer reconciliation, and 31 offline transport tests. The public product was
+renamed EVA Foton Chat; the user renamed its parent directory to chat/.
 
-Local preparation is complete. Release hashes and package checks are in `BUILD-REPORT.json`.
+The rc.1 prerelease was published from commit
+32cb2925ae553e90843532d012b4add344fd6240 on the separate codex branch. Four release
+assets were downloaded anonymously and hash-verified. The subsequent user import
+failure is the reason for rc.2. Original publication details remain in ignored
+.publication/result.json and the rc.1 GitHub release.
 
-Remaining platform validation:
-- Import/install through the target account's supported Gemini/OpenAI mechanism.
-- Verify the actual chat exposes the required native generator, source/result bytes,
-  Python/Pillow, full-resolution vision and file delivery.
-- Run a real-photo workflow and inspect both audit passes in that host.
+## Remaining acceptance
 
-The bundled upstream skill validator could not run because PyYAML is absent.
-The build performs explicit standard-library checks for the package's frontmatter, interface, links, JSON and Python syntax without installing dependencies.
+- Re-import rc.2 through the actual Gemini account's supported interface.
+- Validate OpenAI installation/distribution through a supported account workflow;
+  GitHub publication does not register a catalog plugin.
+- Check native generation, source/result bytes, Python/Pillow, full-resolution
+  inspection and file delivery in each host claimed to work.
+- Process authorized real photos and inspect both visual passes; evaluate modes,
+  corrections and checkpoint continuation before claiming compatibility.
+- Obtain explicit functional approval and separate authorization for 2.0.4.
 
-Live Gemini/Codex web import and image generation are not performed by this local build.
+The upstream validator needs PyYAML, absent locally; documented stdlib checks
+were used without installing dependencies. Offline fixtures do not establish
+photographic fidelity or online compatibility. Missing host capabilities remain
+blockers rather than permission to weaken controls.

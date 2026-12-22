@@ -1,5 +1,7 @@
 # Art Direction for Faithful Product Photography
 
+Internal agent reference for EVA Foton Chat. Inputs are photographs/briefs attached in the conversation; delivery is in that conversation. Any paths, JSON files, SKU/RUN identifiers, locks, or Python commands below are internal runtime details managed by the agent, never folders or commands the user must provide.
+
 Studio is the automatic standard presentation. Advanced adds studio controls or `scene`, `ugc`, and `lifestyle` direction. See [scene modes](scene-modes.md) and [execution contract](execution-contract.md). The pipeline produces still images, not videos. Every mode preserves product evidence and cross-view details.
 
 ## Semantic shorthand

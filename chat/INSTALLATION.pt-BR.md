@@ -1,7 +1,7 @@
 # Instalação da EVA Foton Chat
 
 **Status:** pré-release para testes. **Versão do pacote e core:** 2.0.3.
-Identificador desta pré-release: `chat-v2.0.3-rc.1`.
+Identificador desta pré-release: `chat-v2.0.3-rc.2`.
 
 Esta edição recebe fotografias anexadas à conversa e utiliza o gerador nativo
 disponível na plataforma, sem cadastro de chave de API. A versão local EVA Foton
@@ -10,7 +10,7 @@ A promoção para 2.0.4 depende de testes reais e aprovações explícitas.
 
 ## Downloads
 
-Baixe os arquivos na [página desta pré-release](https://github.com/alexandredovale/eva-foton/releases/tag/chat-v2.0.3-rc.1).
+Baixe os arquivos na [página desta pré-release](https://github.com/alexandredovale/eva-foton/releases/tag/chat-v2.0.3-rc.2).
 Em Assets, escolha um pacote:
 
 | Arquivo | Uso |
@@ -24,6 +24,14 @@ GitHub contém o repositório e tem outra estrutura. Cada instalação usa apena
 pacote correspondente ao formato suportado pelo host.
 
 ## Gemini
+
+A rc.2 corrige a rejeição de `CITATION.cff` relatada no upload da rc.1. O ZIP para
+Gemini preserva citação, licença e aviso autoral como `CITATION.txt`, `LICENSE.txt`
+e `NOTICE.txt`, com os links de documentação ajustados. O build verifica os tipos
+de todos os arquivos internos. Os scripts de execução e as evidências mantêm seus
+bytes; os originais do repositório e o formato do pacote OpenAI são preservados.
+Baixe o ZIP desta candidata; o arquivo da rc.1 continua disponível apenas como
+histórico do teste anterior.
 
 Quando a sua conta oferecer importação de skills:
 

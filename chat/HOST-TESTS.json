@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "reports": [
+    {
+      "candidate": "chat-v2.0.3-rc.1",
+      "host": "Gemini web",
+      "stage": "skill_import",
+      "status": "failed",
+      "reported_by": "user",
+      "message": "Não foi possível enviar \"CITATION.cff\". Tente usar outro tipo de arquivo.",
+      "account_details": null,
+      "photo_processing": "not_tested_in_this_report"
+    }
+  ],
+  "next_candidate": "chat-v2.0.3-rc.2",
+  "next_import_status": "pending_user_retest",
+  "promotion_to_2_0_4": "pending_explicit_user_approval"
+}

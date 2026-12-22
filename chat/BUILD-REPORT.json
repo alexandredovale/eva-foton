@@ -2,36 +2,62 @@
   "product_name": "EVA Foton Chat",
   "version": "2.0.3",
   "edition": "chat",
-  "distribution_revision": 2,
+  "distribution_revision": 3,
   "local_baseline_unchanged": true,
   "local_installer_unchanged": true,
   "original_files_verified": 67,
-  "core_files_byte_identical": 65,
+  "core_files_byte_identical": 50,
+  "omitted_local_only_files": [
+    "README.md",
+    "README.pt-BR.md",
+    "references/gemini-api.md",
+    "references/gemini-model-selection.md",
+    "scripts/install.py"
+  ],
   "frontmatter": {
     "name": "eva-foton-chat",
     "description_length": 459,
     "validation": "stdlib checks for the package YAML subset"
   },
   "package_checks": {
-    "files": 75,
-    "python_scripts_compiled": 10,
+    "files": 70,
+    "python_scripts_compiled": 9,
     "json_files_parsed": 28,
-    "new_document_links_checked": 5
+    "new_document_links_checked": 15
   },
   "releases": [
     {
       "file": "releases/eva-foton-chat.zip",
-      "bytes": 12375452,
-      "sha256": "4810f087734f9f5d18748933e3e19f60fac7a3133a7b9f886e35a46d5d080437",
-      "members": 75
+      "bytes": 12343962,
+      "sha256": "30514c9c90ffbf7f73f93180cc54bb62ab9bee1d4ce58543225487f4a9db76e9",
+      "members": 70
     },
     {
       "file": "releases/eva-foton-chat-openai.zip",
-      "bytes": 12383523,
-      "sha256": "a6949d60f7d3fdc207115dfa3516d54e6cd42e9f294626ce1897706fc47c0fb0",
-      "members": 78
+      "bytes": 12351644,
+      "sha256": "a1da6541ed16c1bfb3f08ee2684adbb70049b91118bed7b8760058264b2ca339",
+      "members": 73
     }
   ],
+  "gemini_upload_profile": {
+    "text_filename_mapping": {
+      "CITATION.cff": "CITATION.txt",
+      "LICENSE": "LICENSE.txt",
+      "NOTICE": "NOTICE.txt"
+    },
+    "extensions": [
+      ".jpeg",
+      ".jpg",
+      ".json",
+      ".md",
+      ".py",
+      ".txt",
+      ".yaml"
+    ],
+    "uncompressed_bytes": 12696185,
+    "runtime_scripts_unchanged": true,
+    "markdown_links_retargeted": true
+  },
   "validation_limits": [
     "The upstream quick_validate.py needs PyYAML, which is not installed; stdlib package checks were used.",
     "No live Gemini/Codex web import or real image generation was performed.",

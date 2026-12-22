@@ -5,7 +5,7 @@ metadata:
   version: "2.0.3"
   core_version: "2.0.3"
   edition: "chat"
-  distribution_revision: "2"
+  distribution_revision: "3"
 description: >-
   Create audited studio, scene, UGC or Lifestyle product photographs from original photos attached to the current chat. Preserve product geometry, materials, original logos and inscriptions using the EVA Foton 2.0.3 evidence workflow. Receive attachments and deliver images in the conversation without asking the user to create folders or install software. Requires native image generation, visual inspection and an internal file/code runtime for full controls.
 ---
@@ -14,7 +14,7 @@ description: >-
 
 This is the chat-attachment edition of EVA Foton 2.0.3, not an instruction to deploy a website or work in user-created product folders. The user installs the skill once, attaches original photographs in the conversation, and asks to process them. Deliver the resulting photographs in that same chat. Handle the workspace, contracts, locks and checkpoints internally.
 
-Before execution, read [CORE.md](CORE.md), the preserved 2.0.3 operational instructions, and [chat workflow](references/chat-workflow.md). All evidence, translation, topology, surface-scoped exact marks, cross-view propagation, creative modes, six-block prompts, description gate, measured delivery, exclusive ownership, v00-v03, both visual audit passes and resume controls remain mandatory. The Chat rules below replace only the local intake, installer interaction, native reservation/return transport and delivery interface. They never relax a fidelity gate. Interpret native `$eva-foton` examples in the preserved core as `$eva-foton-chat` here; platform skill mentions may use `/` or `@` instead of `$`. API installation/configuration and `--api` examples in the preserved local documentation are outside this edition's workflow.
+Before execution, read [CORE.md](CORE.md), the 2.0.3 evidence controls adapted to Chat, and [chat workflow](references/chat-workflow.md). User guides are [HOW_TO_USE.md](HOW_TO_USE.md) and [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md): users attach photos, describe the result and receive images in the conversation. All evidence, translation, topology, surface-scoped exact marks, cross-view propagation, creative modes, six-block prompts, description gate, measured delivery, exclusive ownership, v00-v03, both visual audit passes and resume controls remain mandatory. All paths, JSON records, locks and Python commands in CORE and references are internal agent instructions for the host runtime, never setup tasks for the user. The skill name is `$eva-foton-chat`; platform mentions may use `/` or `@` instead of `$`.
 
 ## Start from the attachments
 
@@ -22,7 +22,7 @@ An invocation such as "Use EVA Foton Chat on these attached photos" is enough fo
 
 Only photos explicitly supplied/selected for this task are primary evidence. Use all the selected originals, including detail views. Earlier generated results, thumbnails, screenshots of attachments, package/showcase images and unrelated chat history are not originals. Distinct products must not share evidence: when grouping cannot be established, clarify before dependent work. A generated reference requested only for style is not product truth.
 
-EVA Foton Chat uses the native image tool exposed in the active conversation, with `generation_backend="native"`. A native Gemini image tool remains native regardless of its vendor. This edition offers no API-key registration, storage or external API execution. If asked for `--api` or a credential-based provider, explain that API setup belongs to the separate local EVA Foton 2.0.3 edition; do not route the request to the retained legacy adapter. A natural-language model name never authorizes a provider switch. Never run the local installer, read personal credential settings, ask for credentials in chat, install dependencies automatically or use network scripts as a workaround for a host restriction. Shared contracts/helpers and local documentation are retained only to preserve the 2.0.3 core; they do not enable key setup in Chat.
+EVA Foton Chat uses the native image tool exposed in the active conversation, with `generation_backend="native"`. A native Gemini image tool remains native regardless of its vendor. This edition offers no API-key registration, storage or external API execution. If asked for `--api` or a credential-based provider, explain that API setup belongs to the separate local EVA Foton 2.0.3 edition; do not route to the shared module's legacy API implementation. A natural-language model name never authorizes a provider switch. Never read personal credential settings, ask for credentials in chat, install dependencies automatically or use network scripts as a workaround for a host restriction. The local installer, local user guides and API-setup manuals are not included in Chat. Shared validation helpers retain the core algorithms; the native transport is the only Chat execution path.
 
 ## Check the actual host before spending an attempt
 

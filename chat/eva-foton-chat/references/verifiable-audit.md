@@ -1,5 +1,7 @@
 # Traceable Evidence, Selective Checks, and Evaluation
 
+Internal agent reference for EVA Foton Chat. Inputs are photographs/briefs attached in the conversation; delivery is in that conversation. Any paths, JSON files, SKU/RUN identifiers, locks, or Python commands below are internal runtime details managed by the agent, never folders or commands the user must provide.
+
 These executable checks validate documentary consistency and narrowly defined comparisons. They do not independently prove correct visual interpretation. Python standard-library tools provide evidence validation; optional Pillow provides region comparisons and the synthetic benchmark. No automatic dependency installation, OCR, or C2PA is implemented.
 
 ## Attribute evidence
@@ -44,7 +46,7 @@ python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN
 python scripts/evidence.py --root AUTHORIZED_ROOT --sku SKU --run RUN --prompt sys/RUN/prompts/studio_001_v00.txt
 ```
 
-The validator only reads and prints JSON. Exit 0 means documentary conformity; exit 1 means refusal. It checks original hashes, coverage, source regions, states, IDs, confirmed links, surface-scoped mark rules, output/source links, and document stability. When `--prompt` is supplied (and automatically inside the API adapter whenever `surface_scoped_mark` attributes exist), it also verifies the six operational blocks, explicit `target_surface` anchoring, exact original mark-design preservation wording, and anti-prior edition-lock wording, while rejecting destructive logo-removal instructions. The API adapter repeats this under its lock and also requires `descriptions_conform=true` in progress and the description audit. Native orchestration applies the same validation before calling.
+The validator only reads and prints JSON. Exit 0 means documentary conformity; exit 1 means refusal. It checks original hashes, coverage, source regions, states, IDs, confirmed links, surface-scoped mark rules, output/source links, and document stability. When `--prompt` is supplied (and automatically during native reservation whenever `surface_scoped_mark` attributes exist), it also verifies the six operational blocks, explicit `target_surface` anchoring, exact original mark-design preservation wording, and anti-prior edition-lock wording, while rejecting destructive logo-removal instructions. The native reservation helper repeats this under its lock and also requires `descriptions_conform=true` in progress and the description audit before calling.
 
 ## Selective region checks
 
@@ -118,4 +120,4 @@ The current executable benchmark scores its seven synthetic cases only. This rea
 
 ## Traceability
 
-Record provider/model/revision, actual parameters, time, reference hashes/order, prompt/request/global/contract hashes, and real operation IDs when available. The adapter records `parameters_sent`, `payload_sha256`, `reserved_at`, `completed_at`, and evidence validation; it does not log keys, raw responses, error bodies, or image Base64. Seed is unsupported by this adapter: it is refused rather than ignored, recorded as null, and never claimed as used. Native tools record only available parameters. SHA-256 detects byte changes, not storage immutability or exact reproduction after provider changes.
+Record provider/model/revision, actual parameters, time, reference hashes/order, prompt/request/global/contract hashes, and real operation IDs when available. Native transport records reservations, returned-byte hashes/dimensions, timestamps, factual tool metadata, and evidence validation. Never log keys, arbitrary raw responses/error bodies, or image Base64. Record parameters or seed only when actually exposed and used by the native tool; otherwise retain null. Do not infer API payload metadata from the native workflow. SHA-256 detects byte changes, not storage immutability or exact reproduction after provider changes.

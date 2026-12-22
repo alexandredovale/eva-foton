@@ -1,6 +1,6 @@
 # Chat attachment transport
 
-This document defines the EVA Foton Chat interface around the 2.0.3 core. Commands are internal agent operations, never commands the user must type. Resolve absolute helper locations relative to this skill; do not assume the working directory is the skill directory. Chat uses native generation without API-key setup/storage. Legacy credential/API examples in the retained local core are outside the Chat interface.
+This document defines the EVA Foton Chat interface around the 2.0.3 core. Commands are internal agent operations, never commands the user must type. Resolve absolute helper locations relative to this skill; do not assume the working directory is the skill directory. Chat uses native generation without API-key setup/storage. Local-only guides, installer and API-setup manuals are not distributed in Chat. Shared validation modules retain legacy implementation details for source compatibility; invoke only the native transport documented here.
 
 ## Intake and provenance
 

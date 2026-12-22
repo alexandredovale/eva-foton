@@ -1,6 +1,6 @@
 # EVA Foton Chat pre-release acceptance
 
-Candidate: `chat-v2.0.3-rc.1`. Package/core version: **2.0.3**.
+Candidate: `chat-v2.0.3-rc.2`. Package/core version: **2.0.3**.
 Stable baseline: `v2.0.3` / `2721429177ac4f1d021fbd25f43d6f92cee7333b`.
 
 This candidate distributes Chat for evaluation. It does not approve platform
@@ -9,10 +9,10 @@ catalog plugin or promote to 2.0.4. No promotion is automated.
 
 | Gate | Status | Required evidence |
 |---|---|---|
-| Offline transport regression | Passed: 31 tests | `TEST-REPORT.json`, tested source hashes and zero failures/errors. |
+| Offline transport and upload packaging regression | Passed: 41 tests, zero failures/errors | `TEST-REPORT.json`, tested source hashes and zero failures/errors. |
 | ZIP structure and contents | Checked by build | `BUILD-REPORT.json`, archive readback and release asset hashes. |
 | Local 2.0.3 / INSTALL.cmd preservation | Checked by build | Source baseline hashes; source commit changes confined to `chat/`. |
-| Gemini skill import | Pending | Actual account/host, import result and any findings. |
+| Gemini skill import | rc.1 failed: rejected CITATION.cff; rc.2 retest pending | User report in `HOST-TESTS.json`; actual new import result. |
 | OpenAI plugin/skill distribution | Pending | Actual supported installation path; catalog/workspace approval when required. |
 | Native generation and full bytes | Pending per host | Original reference attachment mapping, actual tool, one reserved call and returned bytes. |
 | Full evidence and both visual audits | Pending per host | Whole-image and 100% detail inspection, traceable criteria and honest selection. |

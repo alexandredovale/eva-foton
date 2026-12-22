@@ -1,6 +1,6 @@
 # Output, Audit, Reservation, and Resume Contract
 
-All paths in run documents are relative to the SKU directory unless a raster request explicitly uses paths relative to its authorized parent root. Run documents use English filenames and fields. Use an exclusive RUN identifier containing only letters, digits, underscores, or hyphens.
+Internal agent reference. The user attaches photos and receives results/checkpoints in the conversation. The agent creates the following isolated layout inside the host runtime; never ask the user for a directory, SKU/RUN, terminal command, or API key. All paths in run documents are relative to that internal SKU directory unless a raster request explicitly uses paths relative to its authorized parent root. Run documents use English filenames and fields. Use an exclusive RUN identifier containing only letters, digits, underscores, or hyphens.
 
 ## Layout
 
@@ -27,7 +27,7 @@ SKU/
     REPORT.md
 ```
 
-Mode item prefixes/types are `studio`, `scene`, `ugc`, and `lifestyle`. Preserve every rejected image and attempt. Crops, scene plans, artwork conversions, logs, and other support belong in `sys/RUN`, never in the source inventory. Original sources are supplied photographs in the SKU root; do not discover previous outputs as inputs. Do not alter other SKUs, `sys/status.json`, server/application state, or originals.
+Mode item prefixes/types are `studio`, `scene`, `ugc`, and `lifestyle`. Preserve every rejected image and attempt. Crops, scene plans, artwork conversions, logs, and other support belong in `sys/RUN`, never in the source inventory. Original sources are exact attached photograph bytes staged by `chat_inputs.py`, with attachment IDs/names/roles in its transport record; do not discover previous outputs as inputs. Do not alter unrelated workspaces, `sys/status.json`, server/application state, or originals.
 
 ## Source coverage and planned items
 
@@ -65,7 +65,7 @@ An approved attempt records integer `version`, `image`, measured `sha256`, `widt
 
 ## Evidence and audit gates
 
-All runs require `evidence_version=1` in both global truth and progress, `traceable_attributes`, and criterion links as defined in [verifiable audit](verifiable-audit.md). Before generating, `progress.json` and `description_audit.json` must both have `descriptions_conform=true`, based on actual reconciliation. The adapter verifies these under its lock before reserving an operation. It does not grant visual approval.
+All runs require `evidence_version=1` in both global truth and progress, `traceable_attributes`, and criterion links as defined in [verifiable audit](verifiable-audit.md). Before generating, `progress.json` and `description_audit.json` must both have `descriptions_conform=true`, based on actual reconciliation. The native reservation helper verifies these under its lock before reserving an operation. It does not grant visual approval.
 
 An initial audit is deliberately not approved:
 
@@ -98,27 +98,27 @@ Approval requires actual inspection, both passes true, no defects, evidence-back
 
 The orchestrating agent acquires `sys/eva-foton.skill.lock` through exclusive creation and records only owner/session ID, RUN, and time. Confirm that no application queue or independent executor is processing the same SKU; the skill lock is not automatically shared with a server. Keep ownership throughout orchestration. Release only a lock owned by the current executor and only when no call remains active. After a crash, reconcile process ownership, external operation IDs, reservations, and existing files before clearing a lock; age alone proves nothing.
 
-Use the exact lock fields `{"owner":"SESSION_ID","run":"RUN","time":"UTC_TIMESTAMP"}`. Owner IDs contain 1-128 letters, digits, underscores, or hyphens. Include the same `owner` in each raster operation request; it is an internal session identifier, not a credential or a user configuration requirement. The API adapter requires the matching lock before reading configuration and checks its unchanged contents under its raster lock and again before reservation/call. It never acquires, replaces, or releases the agent's orchestration lock. The agent must check matching ownership before every run-document update and retain it across extraction, generation, auditing, and delivery, including native execution.
+Use the exact lock fields `{"owner":"SESSION_ID","run":"RUN","time":"UTC_TIMESTAMP"}`. Owner IDs contain 1-128 letters, digits, underscores, or hyphens. Include the same `owner` in each raster operation request; it is an internal session identifier, not a credential or a user configuration requirement. Chat staging acquires the orchestration lock. Native reservation/record helpers require matching unchanged ownership and serialize mutation under their shared lock. No helper may steal or replace a competing owner's lock. The agent must check matching ownership before every run-document update and retain it across extraction, generation, auditing, and delivery. This path does not read API configuration.
 
 Before each raster call:
 
 1. Save the full English operational prompt and unchanged product literals, actual reference order, resolved execution contract, and next cumulative version.
-2. The selected raster executor creates `attempts/ITEM_vNN.json` exclusively with `status="reserved"`; reservation consumes the version. Native orchestration reserves before its tool call; API orchestration lets the adapter acquire `raster-api.lock` and create its own reservation. Never pre-reserve an adapter attempt.
+2. Run `scripts/native_attempt.py reserve` internally. It validates evidence/history/settings under the shared mutation lock and creates `attempts/ITEM_vNN.json` exclusively with `status="reserved"`; reservation consumes the version. Do not manually create or overwrite a reservation. Invoke the native tool only after successful reservation.
 3. Make one generation call. If asynchronous, follow the same operation ID. Polling is not a second generation.
-4. Save returned bytes exclusively without overwriting another attempt. Measure dimensions and hash, open the image, and audit it before selection.
+4. Run `scripts/native_attempt.py record` internally to save returned bytes exclusively without overwriting another attempt. Preserve the exact native PNG/JPEG/WebP return and the core-compatible PNG carrier, with no resizing or upscaling. Measure dimensions and both hashes, open the image, and audit it before selection.
 5. Update attempt/manifest/progress using a unique same-directory temporary file plus atomic replacement. Preserve cumulative history, finalized records, and selected outputs; preserve earlier audit revisions when revising a judgment.
 
 Timeout does not prove a provider failed to generate. A reserved, errored, or unknown-outcome call consumes its version. Reconcile using the saved operation ID and files; never resend the same reservation automatically. Unknown pending outcomes block subsequent calls. Service/authentication/quota failures suspend raster work without switching provider or automatically spending the remaining attempts.
 
 Versions are contiguous integers 0-3, filenames v00-v03. A prepared prompt/request without a reservation/call does not consume an attempt. Never create v04, restart IDs, or rename outputs to escape the limit. At the limit use `rejected_at_limit` and no selected image.
 
-Before any further generation in the run, reconcile every existing output with its attempt hash and a completed audit bound to the same image/hash, even when the pending output belongs to another item. Pending/unknown attempts also block the run. A completed rejected audit permits a bounded correction; approval must agree with the manifest selection and prevents regeneration. Preserve adapter return metadata as factual delivery history; the visual judgment belongs in the audit and manifest.
+Before any further generation in the run, reconcile every existing output with its attempt hash and a completed audit bound to the same image/hash, even when the pending output belongs to another item. Pending/unknown attempts also block the run. A completed rejected audit permits a bounded correction; approval must agree with the manifest selection and prevents regeneration. Preserve native return metadata as factual delivery history; the visual judgment belongs in the audit and manifest.
 
 ## Frozen settings and resume
 
 The initial snapshot also freezes `source_hashes`, `evidence_document_hashes` (inventory, global truth, and individual descriptions), `description_audit_sha256`, and `planned_items` (IDs, types, source/description links, and case IDs). Manifest statuses/attempts and progress may evolve; the evidence baseline and output plan may not. Compare this snapshot before every attempt. Existing history with missing or incomplete frozen evidence is blocked for reconciliation, never silently rebaselined; do not create a new run to bypass this refusal.
 
-`image_settings.json` freezes generation backend, resolution, ratio, model, the resolved execution contract hash, and external direction input hashes once a run starts. Native generation follows the same rule as the API. `--api` selects the Gemini backend; its absence selects native generation, regardless of configured credentials. Resume an API run with `--api` again; an invocation without it cannot switch that existing run to native. Backend, delivery, or creative changes require a new explicitly requested run; never create one just to hide pending work. Record the selected backend in attempt metadata and the delivery report.
+`image_settings.json` freezes the native backend, resolution, ratio, null `generation_model`, resolved execution contract hash, and direction input hashes once a run starts. The native tool identity is frozen in `native_generator`; record only actually exposed metadata. Neither an API flag nor saved configuration can change Chat's native-only route. Backend, native binding, delivery, or creative changes require a new explicitly requested run; never create one just to hide pending work. Record factual backend/tool metadata in attempts and the delivery report.
 
 For custom files, freeze and recheck the selected `scene_file` through `direction_input_hashes` together with the execution contract. An incompatible frozen run remains blocked for reconciliation.
 
@@ -126,4 +126,4 @@ On resume, preserve the same SKU/RUN, mode, sources/hashes, model, settings, IDs
 
 ## Delivery
 
-Verify JSON, paths confined to SKU, full source description coverage, planned item counts, original/output hashes, PNG chunks/CRC, actual dimensions, attempt limits, and audit/selection links. Byte integrity checks do not replace pixel decoding and visual inspection. `references.md` records actual source roles and any authorized research or its absence. `REPORT.md` states known models, sources, approved/planned counts per mode, selected images, measured delivery, evidence/audit locations, limitations, and next steps. Incomplete work is partial; missing tools/access/permissions have specific blockers. Do not describe a planned action as completed.
+Verify JSON, paths confined to the internal SKU, full source description coverage, planned item counts, original/output hashes, PNG chunks/CRC, actual dimensions, attempt limits, and audit/selection links. Byte integrity checks do not replace pixel decoding and visual inspection. `references.md` records actual source roles and any authorized research or its absence. `REPORT.md` states known models, sources, approved/planned counts per mode, selected images, measured delivery, evidence/audit locations, limitations, and next steps. Return selected images plus a concise status directly in the conversation, and export the internal artifacts as a portable checkpoint. For resume, the user continues the conversation or reattaches that checkpoint; the agent restores and validates it without asking for internal paths. Incomplete work is partial; missing tools/access/permissions have specific blockers. Do not describe a planned action as completed.

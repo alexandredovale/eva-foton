@@ -1,24 +1,24 @@
 # Execution Contract: Standard and Advanced
 
-This is the English operational contract for the single `eva-foton` skill. Original multilingual requests and product literals are preserved as provenance, not translated into different product content.
+Internal agent reference for `eva-foton-chat`. Users supply original photographs and direction as conversation attachments/messages. Paths, JSON contracts, locks, and Python calls below are managed by the agent inside the host runtime; never ask the user to create folders, provide paths, or execute commands. Original multilingual requests and product literals are preserved as provenance, not translated into different product content.
 
 ## Routing and ownership
 
-`$eva-foton` automatically selects standard studio; users need not choose parameters or create JSON. The skill obtains authorized product inputs, resolves generator defaults, and completes the evidence/generation/audit workflow. `advanced` exposes editable direction and parameterization. Modes are `studio`, `scene`, `ugc`, and `lifestyle`; `auto` and `custom` are strategies for scene/UGC/Lifestyle. UGC defaults to custom when no strategy is supplied. Premium advertising execution applies to all generated scenes, including documentary UGC, without fabricating claims or changing the product.
+`$eva-foton-chat` with attached originals automatically selects standard studio; users need not choose parameters or create JSON. The agent stages the attachments, resolves known host preferences, and completes the evidence/generation/audit workflow. `advanced` exposes editable direction and parameterization within the conversation. Modes are `studio`, `scene`, `ugc`, and `lifestyle`; `auto` and `custom` are strategies for scene/UGC/Lifestyle. UGC defaults to custom when no strategy is supplied. Premium advertising execution applies to all generated scenes, including documentary UGC, without fabricating claims or changing the product.
 
 The agent handles natural language, translation, reference inspection, scene authorship, prompt construction, and semantic review. `scripts/request_contract.py` handles deterministic option/JSON normalization and structural validation only. It never calls a language or image model, reads credentials, or writes artifacts. A normalized request can still require translation/semantic review or an authored scene plan.
 
 ## Normalized fields
 
-Backend selection is independent of profile, mode, strategy, and delivery: `--api` in the current invocation resolves `generation_backend="gemini_api"`; its absence resolves `"native"`. A configured key, saved JSON, or natural-language scene instruction cannot activate the API. The flag itself authorizes this request's Gemini calls/reference uploads; no extra authorization sentence is required. The agent must carry that resolved field into the saved contract and route to the selected executor.
+Chat always resolves `generation_backend="native"` and `generation_model=null`, independently of profile, mode, strategy, and delivery. A saved JSON, model selector, or API flag cannot activate the shared legacy API implementation. Do not read or configure credentials. Bind the native tool and any actually exposed model identity through `native_generator` before the first reservation and preserve that binding on resume. Requests needing API configuration belong to the separate local edition.
 
 | Field | Contract |
 |---|---|
 | `contract_version` | Integer `1`. |
 | `profile` | `standard` or `advanced`. |
 | `mode` | `studio`, `scene`, `ugc`, or `lifestyle`. |
-| `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`. Derived at intake, overriding any saved configuration value. |
-| `generation_model` | Full Gemini API model ID when using `gemini_api`; default `gemini-nano-banana-3`. Null for native. Set through one catalog flag (`--nano3`, `--nano2.1`, etc.), `--model`, or execution JSON; explicit options override JSON. |
+| `generation_backend` | Always `native` in Chat. Derived at intake, overriding any saved configuration value. |
+| `generation_model` | Always null in Chat. Record only factual native tool/model identity in the separate frozen native binding. |
 | `delivery.resolution` | `1K`, `2K`, `4K`, or `8K`. |
 | `delivery.aspect_ratio` | `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`. |
 | `direction.scene.type`, `description` | Optional English scene direction. Not product truth. |
@@ -26,7 +26,7 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 | `direction.camera` | Optional `position`, `height`, `angle`, `framing`, and a `reference_frame` defaulting to `object_functional_front`. Creative values are directions, not inferred measurements or EXIF. |
 | `direction.lighting`, `people`, `action` | Optional English creative constraints. |
 | `direction.visual_restrictions` | List of nonempty English restrictions. |
-| `scene_file` | Optional custom scene JSON path relative to the SKU; no delivery dimensions required. |
+| `scene_file` | Optional internal path assigned by the agent when staging an attached custom JSON brief; preserve its bytes. Never a user-supplied directory requirement. No delivery dimensions required. |
 | `autonomous_scene.enabled` | Boolean; enabled by `auto` or `--auto-scene`. |
 | `autonomous_scene.case_count` | Positive integer, default 1; distinct planned outputs, not attempts. |
 | `autonomous_scene.quality` | `premium_advertising`. |
@@ -38,7 +38,7 @@ Unknown fields and invalid types are refused. Null optional direction fields add
 
 ## Multilingual processing
 
-For model selection and future aliases read [Gemini model selection](gemini-model-selection.md). Model choice does not imply Advanced or authorize an API call without current `--api`. Known delivery restrictions are checked locally. The resolved full model ID, rather than an alias whose meaning can later change, is sent and frozen for the run.
+Check known native-tool delivery restrictions before reservation. Never infer capabilities from an API catalog or model alias, silently change the native binding, or downgrade the requested delivery.
 
 1. Capture the exact original request and identify its language in `user_input.original_text` and `original_language`.
 2. Prepare `user_input.english_text` for the operational layer. Translate instructions only; preserve identifiers, paths, filenames, exact quantities/units, negation, camera relationships, and quoted literals. This is an agent responsibility, not an automatic Python translation feature.
@@ -113,11 +113,11 @@ Select exactly the case named by the item's `scene_case_id`. Its populated `dire
 
 Freeze the reviewed execution contract through the existing start-of-run mechanism. On resume, reuse the frozen case and reserved prompt; do not backfill new fields, re-author decisions, or rewrite an existing plan. Permitted corrections reinforce the same case decisions and address recorded defects within v01-v03, without changing frozen direction. A requested change to the plan follows the existing new-run authorization rules, never a reset to bypass pending outcomes or consumed attempts. Standard/Advanced studio and custom requests retain their existing direction workflow.
 
-Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning; only `--api` selects and authorizes the Gemini backend.
+Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The internal raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning and does not expand native tool access or the attempt budget.
 
 ## Custom scene file direction
 
-Use the supplied custom JSON directly through `scene_file`; preserve its bytes and path. Read the whole brief, compile its original requirements and resolved explicit execution constraints once into the English prompt, and retain translation review without creative rewriting. Evidence-backed material/lighting guidance must fit the supplied camera, style, framing, scene, case count, and restrictions. Do not replace the brief or treat custom as auto. Resolve contradictions before reservation; an unresolved conflict remains a blocker.
+For custom JSON attached in the conversation, stage the supplied bytes and bind the internal path through `scene_file`; preserve both thereafter. Ordinary chat prose can also supply custom direction without a file. Read the whole brief, compile its original requirements and resolved explicit execution constraints once into the English prompt, and retain translation review without creative rewriting. Evidence-backed material/lighting guidance must fit the supplied camera, style, framing, scene, case count, and restrictions. Do not replace the brief or treat custom as auto. Resolve contradictions before reservation; an unresolved conflict remains a blocker.
 
 Scene-object validation, confined paths, direction-input hashes, pre-call stability checks, and the start-of-run freeze apply directly to the selected file. On resume, verify that same frozen direction and reuse reserved prompts.
 
