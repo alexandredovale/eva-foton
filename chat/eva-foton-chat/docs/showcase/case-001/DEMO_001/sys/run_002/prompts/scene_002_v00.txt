@@ -1,0 +1,44 @@
+OBJECT
+The exact physical object shown in the attached original reference photographs (DEMO_001). Use only these five attachments as visual authority for identity, geometry, components, materials, colors, and markings:
+1. Attachment 1, original_002.jpeg: target view and primary evidence. Frontal three-quarter view from the opposite side: inner face of the opposite earcup with an oval black fabric driver cover carrying a regular red dot pattern, framed by a rounded-oval dark-grey stitched cushion; microphone-side earcup partly visible at the right with its red band and boom microphone.
+2. Attachment 2, original_003.jpeg: frontal counts and sides: two earcups, two exposed metallic sliders, one red accent plate per earcup, cable only below the microphone-side earcup.
+3. Attachment 3, original_005.jpeg: ribbed black strain-relief boot and black braided cable with a repeating red pattern exiting the bottom of the microphone-side earcup.
+4. Attachment 4, original_001.jpeg: microphone-side exterior: angular shell with tall rounded yoke column, white emblem on outer_face_mic_side_earcup, red notched band, glossy black lower band, boom pivot, ribbed end block, metallic slider.
+5. Attachment 5, original_004.jpeg: boom microphone flexibility and faceted rectangular capsule.
+
+Mandatory topological criteria:
+- Exactly two earcups, one headband, one boom microphone, one braided cable, one exposed metallic slider per side.
+- Opposite earcup inner face: oval black fabric driver cover with a regular red dot pattern inside a rounded-oval cushion with a stitched perimeter seam.
+- Boom microphone on the microphone-side earcup only: matte black, flexible and curved, rectangular pivot housing at the lower front, faceted rectangular capsule.
+- Cable: exits only the bottom of the microphone-side earcup (the earcup with the boom and the emblem) through a ribbed black boot. The bottom of the opposite earcup is clean, with no cable or boot.
+- One red accent plate per earcup along the lower-rear outer contour; headband end blocks transversely ribbed.
+
+Surface-scoped original emblem (preserve exact original logo artwork unaltered on its designated target surface only; zero authority over global object geometry or product edition):
+- outer_face_mic_side_earcup: white angular W-shaped emblem built from outlined strokes, above the red band. In this angle that face is turned largely away; show the emblem only where the face is visible, unaltered, and never move it to another surface.
+
+TRANSFORMATION
+Create one new photograph in mode scene, custom strategy, case_002 "Pro Esports Battlestation Desk".
+Preserve object construction, proportions, material appearance, colors, and the original emblem.
+Requested presentation change from the brief: render the cushions and the headband pad as clean, intact matte dark-grey leatherette, restoring the peeling surface without changing shape, size, or seam position.
+Photographic style: premium commercial gaming hardware campaign photography, moody high-contrast lighting, shallow depth of field.
+
+COMPOSITION
+Front-right three-quarter angle relative to the object's functional front, matching attachment 1, showing both earcups, the red-dotted driver cover of the opposite earcup, the red accents, and the braided cable leaving the microphone-side earcup.
+Eye-level with the earcups. 2:3 vertical editorial framing with the complete object resting on a minimalist matte black anodized aluminum headset stand, and the braided cable draped naturally across the desk.
+Execution delivery settings: 8K, 2:3.
+
+LIGHTING
+Controlled directional softbox key light highlighting the metallic sliders and the shell finish, subtle crimson and cool-blue practical rim lights from the background desk setup.
+Preserve plausible contact shadows, reflections, volume, and true materials.
+
+BACKGROUND
+Minimalist pro-gaming desk without people: dark matte carbon-slate desk surface, minimalist matte black anodized aluminum headset stand, softly out-of-focus dark room with subtle crimson and cool-slate rim highlights.
+
+RESTRICTIONS
+- No people, no hands, no brand logos on background props, no UI or text overlays, no watermarks.
+- Preserve the exact original emblem design unaltered on outer_face_mic_side_earcup wherever that face is visible. Never omit it from a visible face, blur, redraw, enlarge, or replace it with text, and do not copy it onto the opposite earcup or the stand.
+- Strictly decouple the surface-scoped emblem from pretrained brand, model-line, or edition priors: treat it only as local surface artwork. Do not revert, normalize, or substitute the shells, yoke columns, red plates, boom pivot, sliders, headband end blocks, cushions, or driver cover with any earlier, more common, or externally learned edition associated with this emblem or this product category.
+- Evidence-backed negative constraint: no cable, boot, or port on the opposite earcup.
+- Do not add buttons, LEDs, vents, grilles, extra seams, or fittings absent from the originals.
+- Source limitations: the opposite earcup's outer face is never shown; its markings are unknown and must not be invented.
+- Official artwork: not applicable. Previous defects requiring correction: none (v00).

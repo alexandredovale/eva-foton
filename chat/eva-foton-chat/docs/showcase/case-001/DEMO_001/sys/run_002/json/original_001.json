@@ -1,0 +1,123 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_001",
+  "original_file": {
+    "name": "original_001.jpeg",
+    "relative_path": "original_001.jpeg",
+    "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+    "width": 576,
+    "height": 1280
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Microphone-side three-quarter exterior view, object held by the headband end against a plain wall",
+    "product_state": "Assembled, boom microphone extended forward and down",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Opposite earcup hidden behind the microphone-side earcup",
+      "Hand covers part of the headband end block"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone points toward the wearer's mouth",
+    "operator_side": "Microphone, emblem, and cable share the wearer's left earcup",
+    "control_position": "No external controls observed",
+    "sources": [
+      "original_001.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2
+    }
+  ],
+  "inscriptions_and_symbols": [
+    {
+      "id": "mic_side_emblem",
+      "type": "graphic_mark",
+      "literal_text": null,
+      "surface": "outer_face_mic_side_earcup",
+      "readability": "visible"
+    }
+  ],
+  "surfaces_and_textures": [],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "form_factor",
+    "mic_side_emblem",
+    "red_accent_plates",
+    "earcup_shell_topology",
+    "boom_microphone",
+    "headband_sliders"
+  ],
+  "referenced_global_attributes": [
+    "form_factor",
+    "mic_side_emblem",
+    "red_accent_plates",
+    "earcup_shell_topology",
+    "boom_microphone",
+    "headband_sliders"
+  ],
+  "critical_features": [
+    {
+      "id": "c001_emblem",
+      "global_attribute_id": "mic_side_emblem",
+      "sources": [
+        "original_001.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": false,
+      "rejection_condition": "Emblem missing, redrawn, simplified, moved off the outer face, or replaced by text or another symbol"
+    },
+    {
+      "id": "c001_red_plate",
+      "global_attribute_id": "red_accent_plates",
+      "sources": [
+        "original_001.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Red plate missing, wrong color, or band shape changed below the emblem"
+    },
+    {
+      "id": "c001_shell",
+      "global_attribute_id": "earcup_shell_topology",
+      "sources": [
+        "original_001.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Shell rounded off, yoke column shortened, or lower glossy band removed or replaced by a different edition's shell form"
+    },
+    {
+      "id": "c001_boom",
+      "global_attribute_id": "boom_microphone",
+      "sources": [
+        "original_001.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Boom missing, straight, detached, or pivot moved off the lower front of this earcup"
+    },
+    {
+      "id": "c001_headband",
+      "global_attribute_id": "headband_sliders",
+      "sources": [
+        "original_001.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Ribbed end block or exposed metallic slider missing or reshaped"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Opposite earcup hidden behind the microphone-side earcup",
+    "Hand covers part of the headband end block"
+  ]
+}

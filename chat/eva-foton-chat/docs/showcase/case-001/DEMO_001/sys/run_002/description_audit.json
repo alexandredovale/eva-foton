@@ -1,0 +1,20 @@
+{
+  "descriptions_conform": true,
+  "evidence_version": 1,
+  "reviewed_sources": [
+    "original_001.jpeg",
+    "original_002.jpeg",
+    "original_003.jpeg",
+    "original_004.jpeg",
+    "original_005.jpeg"
+  ],
+  "review": "Second inspection of all five originals against individual and global records in both directions.",
+  "findings": [
+    "Structural descriptions use observed topology only; inferred brand or edition naming removed by policy.",
+    "Emblem recorded as surface_scoped_mark on outer_face_mic_side_earcup with preserve_exact_mark_design=true.",
+    "Opposite-earcup absence of a cable exit confirmed only from the adequately visible bottom region in original_003.",
+    "Emblem on the opposite earcup outer face is unknown (never shown) and is not a criterion.",
+    "Cushion wear is an observed condition; restoration comes from the custom brief, not evidence."
+  ],
+  "unresolved": []
+}

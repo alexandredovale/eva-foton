@@ -1,0 +1,284 @@
+{
+  "schema_version": "4.0",
+  "evidence_version": 1,
+  "product_id": "DEMO_001",
+  "traceable_attributes": [
+    {
+      "id": "form_factor",
+      "attribute": "overall_topology",
+      "value": "Over-ear wired headset with two earcups joined by one adjustable headband, one articulated boom microphone, and one braided cable",
+      "status": "confirmed",
+      "application_conditions": [
+        "Whole object or both earcups visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Whole object, frontal view with both earcups",
+          "observed_value": "Over-ear wired headset with two earcups joined by one adjustable headband, one articulated boom microphone, and one braided cable",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_004.jpeg",
+          "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+          "region": "Whole object, frontal view with microphone rotated",
+          "observed_value": "Over-ear wired headset with two earcups joined by one adjustable headband, one articulated boom microphone, and one braided cable",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "mic_side_emblem",
+      "attribute": "surface_mark",
+      "value": "White angular W-shaped emblem built from outlined strokes, centered on the upper outer face of the microphone-side earcup above the red accent plate",
+      "status": "confirmed",
+      "application_conditions": [
+        "Outer face of the microphone-side earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Upper middle of the outer shell face, above the red plate",
+          "observed_value": "White angular W-shaped emblem built from outlined strokes, centered on the upper outer face of the microphone-side earcup above the red accent plate",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Lower edge of the outer shell face near the yoke",
+          "observed_value": "White angular W-shaped emblem built from outlined strokes, centered on the upper outer face of the microphone-side earcup above the red accent plate",
+          "visibility": "partial",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": [],
+      "surface_scoped_mark": true,
+      "target_surface": "outer_face_mic_side_earcup",
+      "preserve_exact_mark_design": true
+    },
+    {
+      "id": "red_accent_plates",
+      "attribute": "accent_plate_topology",
+      "value": "One glossy red accent plate per earcup, inset along the lower-rear contour of the outer shell; on the microphone-side outer face it forms a wide notched band directly below the emblem",
+      "status": "confirmed",
+      "application_conditions": [
+        "Outer shell contour of either earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Band below the emblem on the microphone-side outer shell",
+          "observed_value": "One glossy red accent plate per earcup, inset along the lower-rear contour of the outer shell; on the microphone-side outer face it forms a wide notched band directly below the emblem",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Outer rear contours of both earcups",
+          "observed_value": "One glossy red accent plate per earcup, inset along the lower-rear contour of the outer shell; on the microphone-side outer face it forms a wide notched band directly below the emblem",
+          "visibility": "partial",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "earcup_shell_topology",
+      "attribute": "shell_geometry",
+      "value": "Angular matte-black outer shell that tapers upward into a tall rounded yoke column, with a glossy black lower band beneath the red accent plate",
+      "status": "confirmed",
+      "application_conditions": [
+        "Outer shell of an earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Whole microphone-side shell from yoke top to lower band",
+          "observed_value": "Angular matte-black outer shell that tapers upward into a tall rounded yoke column, with a glossy black lower band beneath the red accent plate",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Microphone-side shell resting on the desk",
+          "observed_value": "Angular matte-black outer shell that tapers upward into a tall rounded yoke column, with a glossy black lower band beneath the red accent plate",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "boom_microphone",
+      "attribute": "microphone_topology",
+      "value": "One matte-black flexible boom microphone pivoting from a rectangular housing at the lower front of the microphone-side earcup, curving forward and ending in a faceted rectangular capsule",
+      "status": "confirmed",
+      "application_conditions": [
+        "Lower front of the microphone-side earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Pivot housing and full boom arm",
+          "observed_value": "One matte-black flexible boom microphone pivoting from a rectangular housing at the lower front of the microphone-side earcup, curving forward and ending in a faceted rectangular capsule",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_004.jpeg",
+          "sha256": "83ca75f80a8b6fa1f84a82f817d53f19f2012af9dd762e403595c9d417464a56",
+          "region": "Boom rotated across the front",
+          "observed_value": "One matte-black flexible boom microphone pivoting from a rectangular housing at the lower front of the microphone-side earcup, curving forward and ending in a faceted rectangular capsule",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "cable_exit",
+      "attribute": "cable_topology",
+      "value": "One black braided cable with a repeating red pattern exiting the bottom of the microphone-side earcup through a ribbed black strain-relief boot; the opposite earcup has no cable exit",
+      "status": "confirmed",
+      "application_conditions": [
+        "Bottom of either earcup or the cable visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Ribbed boot and braid at the microphone-side earcup",
+          "observed_value": "One black braided cable with a repeating red pattern exiting the bottom of the microphone-side earcup through a ribbed black strain-relief boot; the opposite earcup has no cable exit",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Bottoms of both earcups; cable only below the microphone side",
+          "observed_value": "One black braided cable with a repeating red pattern exiting the bottom of the microphone-side earcup through a ribbed black strain-relief boot; the opposite earcup has no cable exit",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "headband_sliders",
+      "attribute": "headband_topology",
+      "value": "Black headband with transversely ribbed rectangular end blocks and one flat metallic slider bar exposed between each end block and its earcup yoke",
+      "status": "confirmed",
+      "application_conditions": [
+        "Headband ends or sliders visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_001.jpeg",
+          "sha256": "3c37fde013c4777626988c7140efb7ecff3841f7a0123d892d671be1abed12c4",
+          "region": "Ribbed end block and exposed metallic slider",
+          "observed_value": "Black headband with transversely ribbed rectangular end blocks and one flat metallic slider bar exposed between each end block and its earcup yoke",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Both slider sections",
+          "observed_value": "Black headband with transversely ribbed rectangular end blocks and one flat metallic slider bar exposed between each end block and its earcup yoke",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "inner_driver_cover",
+      "attribute": "inner_face_topology",
+      "value": "Oval black fabric driver cover with a regular red dot pattern, framed by the cushion opening",
+      "status": "confirmed",
+      "application_conditions": [
+        "Inner face of an earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_002.jpeg",
+          "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+          "region": "Inner face of the opposite earcup",
+          "observed_value": "Oval black fabric driver cover with a regular red dot pattern, framed by the cushion opening",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_005.jpeg",
+          "sha256": "f5147344b40538f04dec2b7ad893b5a543ca76c83125953e7baf4316738edec0",
+          "region": "Inner face of the far earcup",
+          "observed_value": "Oval black fabric driver cover with a regular red dot pattern, framed by the cushion opening",
+          "visibility": "partial",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "earpad_shape",
+      "attribute": "cushion_geometry",
+      "value": "Rounded-oval dark-grey leatherette cushions with a stitched perimeter seam, one per earcup",
+      "status": "confirmed",
+      "application_conditions": [
+        "Cushion of an earcup visible"
+      ],
+      "evidence": [
+        {
+          "file": "original_003.jpeg",
+          "sha256": "d29d6a32cfb82f69f41909cce384a80d8d98a3f029b0fe7dc56cefe75e7e4e4d",
+          "region": "Both cushions, frontal view",
+          "observed_value": "Rounded-oval dark-grey leatherette cushions with a stitched perimeter seam, one per earcup",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "confirmed"
+        },
+        {
+          "file": "original_002.jpeg",
+          "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+          "region": "Opposite cushion, inner view",
+          "observed_value": "Rounded-oval dark-grey leatherette cushions with a stitched perimeter seam, one per earcup",
+          "visibility": "visible",
+          "confidence": "high",
+          "status": "corroborated"
+        }
+      ],
+      "conflicts": []
+    }
+  ],
+  "observed_condition_notes": [
+    "Cushions and the headband underside show peeling and frayed leatherette in every original (002, 003, 004, 005). The custom brief requests cosmetic restoration of these surfaces without changing shape; this is scene direction, not product evidence."
+  ],
+  "description_policy": "Pure observed topology; no inferred commercial brand, model, or edition names. The emblem is a surface-scoped mark preserved exactly and carries no authority over structural geometry."
+}

@@ -1,0 +1,44 @@
+{
+  "contract_version": 1,
+  "profile": "advanced",
+  "mode": "studio",
+  "generation_backend": "native",
+  "generation_model": null,
+  "delivery": {
+    "resolution": "4K",
+    "aspect_ratio": "3:2"
+  },
+  "direction": {
+    "scene": {
+      "type": null,
+      "description": null
+    },
+    "photographic_style": "Premium studio product photography",
+    "camera": {
+      "position": null,
+      "reference_frame": "object_functional_front",
+      "height": null,
+      "angle": null,
+      "framing": null
+    },
+    "lighting": null,
+    "people": null,
+    "action": null,
+    "visual_restrictions": []
+  },
+  "scene_file": null,
+  "autonomous_scene": {
+    "enabled": false,
+    "case_count": 1,
+    "quality": "premium_advertising",
+    "plan": []
+  },
+  "user_input": {
+    "original_text": "",
+    "original_language": null,
+    "english_text": "",
+    "translation_status": "not_required",
+    "protected_literals": []
+  },
+  "semantic_review_required": false
+}

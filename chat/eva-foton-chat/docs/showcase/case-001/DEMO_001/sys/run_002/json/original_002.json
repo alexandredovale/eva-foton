@@ -1,0 +1,93 @@
+{
+  "schema_version": "4.0",
+  "product_id": "DEMO_001",
+  "photo_id": "original_002",
+  "original_file": {
+    "name": "original_002.jpeg",
+    "relative_path": "original_002.jpeg",
+    "sha256": "ecab22240b1e2efe0289ec5d40cd9c2ad188b2329fb61522374331d49c4687a1",
+    "width": 576,
+    "height": 1280
+  },
+  "image_base64": null,
+  "view": {
+    "description": "Frontal three-quarter view from the opposite side, showing the inner face of the opposite earcup",
+    "product_state": "Assembled, boom microphone extended",
+    "structural_source": "original_photograph",
+    "limitations": [
+      "Microphone-side outer face only partly visible at the right edge",
+      "Emblem visible only as a cropped fragment"
+    ]
+  },
+  "functional_orientation": {
+    "functional_front": "Boom microphone points toward the wearer's mouth",
+    "operator_side": "Microphone, emblem, and cable share the wearer's left earcup",
+    "control_position": "No external controls observed",
+    "sources": [
+      "original_002.jpeg"
+    ],
+    "limitations": []
+  },
+  "components": [],
+  "repeated_assemblies": [
+    {
+      "id": "earcups",
+      "unit": "earcup",
+      "confirmed_count": 2
+    }
+  ],
+  "inscriptions_and_symbols": [],
+  "surfaces_and_textures": [],
+  "original_graphics": [],
+  "inherited_sku_invariants": [
+    "form_factor",
+    "inner_driver_cover",
+    "earpad_shape",
+    "boom_microphone",
+    "red_accent_plates"
+  ],
+  "referenced_global_attributes": [
+    "form_factor",
+    "inner_driver_cover",
+    "earpad_shape",
+    "boom_microphone",
+    "red_accent_plates"
+  ],
+  "critical_features": [
+    {
+      "id": "c002_driver",
+      "global_attribute_id": "inner_driver_cover",
+      "sources": [
+        "original_002.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Driver cover not black fabric with a regular red dot pattern, or not oval"
+    },
+    {
+      "id": "c002_pad",
+      "global_attribute_id": "earpad_shape",
+      "sources": [
+        "original_002.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Cushion shape not rounded-oval or perimeter seam missing"
+    },
+    {
+      "id": "c002_boom",
+      "global_attribute_id": "boom_microphone",
+      "sources": [
+        "original_002.jpeg"
+      ],
+      "verifiable_in_this_photo": true,
+      "mark_isolated_audit": true,
+      "rejection_condition": "Boom on the wrong earcup or missing"
+    }
+  ],
+  "source_conflicts": [],
+  "limitations": [
+    "Microphone-side outer face only partly visible at the right edge",
+    "Emblem visible only as a cropped fragment"
+  ]
+}

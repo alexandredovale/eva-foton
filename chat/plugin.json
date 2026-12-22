@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eva-foton-chat",
+  "version": "2.0.3",
+  "description": "Audited product photography from chat attachments using the EVA Foton 2.0.3 evidence workflow.",
+  "author": {
+    "name": "Alexandre do Vale Brostel"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["product-photography", "visual-evidence", "image-generation"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "EVA Foton Chat",
+        "shortDescription": "Audited product photos from chat attachments",
+        "developerName": "Alexandre do Vale Brostel",
+        "defaultPrompt": ["Use EVA Foton Chat on the product photos attached to this chat."]
+      }
+    }
+  }
+}

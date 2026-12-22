@@ -1,0 +1,25 @@
+{
+  "repository": "alexandredovale/eva-foton",
+  "branch": "codex/chat-prerelease-2.0.3",
+  "tag": "chat-v2.0.3-rc.1",
+  "title": "EVA Foton Chat (pré-release)",
+  "version": "2.0.3",
+  "core_version": "2.0.3",
+  "prerelease": true,
+  "make_latest": false,
+  "stable_base_commit": "2721429177ac4f1d021fbd25f43d6f92cee7333b",
+  "stable_release": "v2.0.3",
+  "notes": "RELEASE-NOTES.pt-BR.md",
+  "assets": [
+    "releases/eva-foton-chat.zip",
+    "releases/eva-foton-chat-openai.zip",
+    "INSTALLATION.pt-BR.md",
+    "SHA256SUMS.txt"
+  ],
+  "promotion": {
+    "target_version": "2.0.4",
+    "status": "blocked_pending_tests_and_approvals",
+    "automatic": false,
+    "required": ["real_host_validation", "recorded_test_results", "explicit_user_approval"]
+  }
+}

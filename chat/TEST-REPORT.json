@@ -1,0 +1,28 @@
+{
+  "scope": "offline_synthetic_transport",
+  "status": "passed",
+  "tests_run": 31,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "run_at": "2026-12-22T14:32:11.965877+00:00",
+  "python": "3.14.2",
+  "pillow": "12.3.0",
+  "real_image_generation": false,
+  "image_credentials_used": false,
+  "real_host_approval": false,
+  "tested_source_sha256": {
+    "chat/eva-foton-chat/scripts/audit_regions.py": "4a951584b7b05e0198ad6afb1b6cca3c8bbe62677f670edcbc40684998e281de",
+    "chat/eva-foton-chat/scripts/benchmark.py": "4cb7e0f77aa10de02979e29dee0c93f2ec1d36035fff05fa7fac67bfe03797db",
+    "chat/eva-foton-chat/scripts/chat_inputs.py": "aa7b4285df3705049bd31f941e62290ec8f27977aa0874cc45d61b30968421d2",
+    "chat/eva-foton-chat/scripts/configuration.py": "ae1528e8f51447f86f2b0c10a3a34e9b18a8bb3111046f929c1af321490becd9",
+    "chat/eva-foton-chat/scripts/evidence.py": "9d3679ae45abcebcd75a65bfdcd29d57c7b8cb22883bd0dfce922c23e3bc2f84",
+    "chat/eva-foton-chat/scripts/generate_image.py": "fafbe763f59c1299823a494dc96a347d76d4ff4ac2c49c067dd832b4d5363846",
+    "chat/eva-foton-chat/scripts/inspect_files.py": "46d35c590e091a5555643fcf26afd26e9af8a3ffbba681fde07cf8b2db776409",
+    "chat/eva-foton-chat/scripts/install.py": "f0eada511ceef2cd27a179944461764042afa693a1ddd1f177f7b4a09bb5ecd5",
+    "chat/eva-foton-chat/scripts/native_attempt.py": "783b56909682b4fcf1d4cf12be11fe1769774ebc42a3e86456bcad57fca9ba6a",
+    "chat/eva-foton-chat/scripts/request_contract.py": "63fd43fbe4a443ffc73de0fe58ad57073c8034ec4ce2b529bb8db57b3d9c69cf",
+    "chat/build.py": "33f5d194430a48e1a1b422df439fa38f625472789aa8380739b42753047b5846",
+    "chat/tests/test_chat_workflow.py": "e5fea518a12d81b7c1267760ae78f03a183f81fa90cc714beef1c18594be1cdd"
+  }
+}

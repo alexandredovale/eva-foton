@@ -1,0 +1,2 @@
+# Preserve the measured byte copies and packaged evidence on every checkout.
+eva-foton-chat/** -text

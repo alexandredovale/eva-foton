@@ -1,0 +1,81 @@
+{
+  "image": "img/run_002/scene_002_v00.png",
+  "sha256": "5f2b7f50c4e62d0516da621187138aa578bc5ded5a9d438a74eeaed146b1f17b",
+  "visually_inspected": true,
+  "double_verification": {
+    "pass_1_view_and_structure": true,
+    "pass_2_details_and_sku_invariants": true
+  },
+  "status": "approved",
+  "defects": [],
+  "defect_details": [],
+  "unverified": [],
+  "checks": [
+    {
+      "criterion": "c002_driver",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Inner face of opposite earcup (black perforated fabric with regular red-dot pattern)",
+      "crop_pair": "sys/run_002/crops/scene_002_v00/inner_driver_pad_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c002_pad",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_003.jpeg",
+        "scene.json"
+      ],
+      "region": "Rounded-oval cushion and perimeter seam (cosmetically restored matte dark-grey leatherette)",
+      "crop_pair": "sys/run_002/crops/scene_002_v00/inner_driver_pad_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "c002_boom",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_002.jpeg",
+        "original_004.jpeg"
+      ],
+      "region": "Curved matte-black boom microphone on microphone-side earcup lower-front pivot",
+      "method": "visual_inspection_full_res",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_002_cable_exit",
+      "source_evidence": [
+        "original_002.jpeg",
+        "original_003.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "Ribbed black boot and black-and-red braided cable exiting microphone-side earcup; opposite earcup bottom clean",
+      "crop_pair": "sys/run_002/crops/scene_002_v00/cable_exit_mic_side_*.png",
+      "method": "mark_isolated_structure_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_002_emblem_fidelity",
+      "source_evidence": [
+        "original_001.jpeg",
+        "original_005.jpeg"
+      ],
+      "region": "outer_face_mic_side_earcup",
+      "crop_pair": "sys/run_002/crops/scene_002_v00_mark/emblem_fidelity_*.png",
+      "method": "exact_mark_fidelity_100pct_crop",
+      "result": "conformant"
+    },
+    {
+      "criterion": "scene_002_integration",
+      "source_evidence": [
+        "scene.json"
+      ],
+      "region": "Full 2:3 frame (6656x9984) on matte black anodized aluminum stand and dark carbon-slate desk",
+      "method": "visual_inspection_pass_1",
+      "result": "conformant"
+    }
+  ]
+}

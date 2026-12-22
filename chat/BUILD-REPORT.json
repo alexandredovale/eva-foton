@@ -1,0 +1,40 @@
+{
+  "product_name": "EVA Foton Chat",
+  "version": "2.0.3",
+  "edition": "chat",
+  "distribution_revision": 2,
+  "local_baseline_unchanged": true,
+  "local_installer_unchanged": true,
+  "original_files_verified": 67,
+  "core_files_byte_identical": 65,
+  "frontmatter": {
+    "name": "eva-foton-chat",
+    "description_length": 459,
+    "validation": "stdlib checks for the package YAML subset"
+  },
+  "package_checks": {
+    "files": 75,
+    "python_scripts_compiled": 10,
+    "json_files_parsed": 28,
+    "new_document_links_checked": 5
+  },
+  "releases": [
+    {
+      "file": "releases/eva-foton-chat.zip",
+      "bytes": 12375452,
+      "sha256": "4810f087734f9f5d18748933e3e19f60fac7a3133a7b9f886e35a46d5d080437",
+      "members": 75
+    },
+    {
+      "file": "releases/eva-foton-chat-openai.zip",
+      "bytes": 12383523,
+      "sha256": "a6949d60f7d3fdc207115dfa3516d54e6cd42e9f294626ce1897706fc47c0fb0",
+      "members": 78
+    }
+  ],
+  "validation_limits": [
+    "The upstream quick_validate.py needs PyYAML, which is not installed; stdlib package checks were used.",
+    "No live Gemini/Codex web import or real image generation was performed.",
+    "Offline transport tests use synthetic images and do not certify photographic fidelity."
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "EVA Foton Chat"
+  short_description: "Audited product photography from chat attachments"
+  default_prompt: "Use $eva-foton-chat on the original product photos attached to this chat and deliver the audited images here."

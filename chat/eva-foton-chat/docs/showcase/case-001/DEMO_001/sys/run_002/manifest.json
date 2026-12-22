@@ -1,0 +1,73 @@
+{
+  "sku": "DEMO_001",
+  "model": null,
+  "reasoning_effort": null,
+  "image_tool": "gemini_api_adapter",
+  "raster_model": "gemini-nano-banana-3",
+  "source_descriptions": [
+    {
+      "source": "original_001.jpeg",
+      "source_json": "sys/run_002/json/original_001.json"
+    },
+    {
+      "source": "original_002.jpeg",
+      "source_json": "sys/run_002/json/original_002.json"
+    },
+    {
+      "source": "original_003.jpeg",
+      "source_json": "sys/run_002/json/original_003.json"
+    },
+    {
+      "source": "original_004.jpeg",
+      "source_json": "sys/run_002/json/original_004.json"
+    },
+    {
+      "source": "original_005.jpeg",
+      "source_json": "sys/run_002/json/original_005.json"
+    }
+  ],
+  "items": [
+    {
+      "id": "scene_001",
+      "type": "scene",
+      "scene_case_id": "case_001",
+      "source": "original_001.jpeg",
+      "source_json": "sys/run_002/json/original_001.json",
+      "status": "approved",
+      "selected": "img/run_002/scene_001_v00.png",
+      "attempts": [
+        {
+          "version": 0,
+          "image": "img/run_002/scene_001_v00.png",
+          "sha256": "9983b58baab979ec5992ed3b7926f92e1c0e6e00a8a4f087d87a32d59d5a80f7",
+          "width": 6656,
+          "height": 9984,
+          "prompt": "sys/run_002/prompts/scene_001_v00.txt",
+          "audit": "sys/run_002/audit/scene_001_v00.json",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "id": "scene_002",
+      "type": "scene",
+      "scene_case_id": "case_002",
+      "source": "original_002.jpeg",
+      "source_json": "sys/run_002/json/original_002.json",
+      "status": "approved",
+      "selected": "img/run_002/scene_002_v00.png",
+      "attempts": [
+        {
+          "version": 0,
+          "image": "img/run_002/scene_002_v00.png",
+          "sha256": "5f2b7f50c4e62d0516da621187138aa578bc5ded5a9d438a74eeaed146b1f17b",
+          "width": 6656,
+          "height": 9984,
+          "prompt": "sys/run_002/prompts/scene_002_v00.txt",
+          "audit": "sys/run_002/audit/scene_002_v00.json",
+          "status": "approved"
+        }
+      ]
+    }
+  ]
+}
