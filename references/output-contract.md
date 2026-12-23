@@ -10,6 +10,7 @@ SKU/
   detail.png
   img/RUN/
     studio_001_v00.png
+    studio_001_v00.md
   sys/RUN/
     inventory.json
     execution_request.json
@@ -105,7 +106,7 @@ Before each raster call:
 1. Save the full English operational prompt and unchanged product literals, actual reference order, resolved execution contract, and next cumulative version.
 2. The selected raster executor creates `attempts/ITEM_vNN.json` exclusively with `status="reserved"`; reservation consumes the version. Native orchestration reserves before its tool call; API orchestration lets the adapter acquire `raster-api.lock` and create its own reservation. Never pre-reserve an adapter attempt.
 3. Make one generation call. If asynchronous, follow the same operation ID. Polling is not a second generation.
-4. Save returned bytes exclusively without overwriting another attempt. Measure dimensions and hash, open the image, and audit it before selection.
+4. Save returned PNG bytes exclusively without overwriting another attempt. Finalize embedded metadata and the adjacent generation Markdown as described below, measure dimensions and the final metadata-bearing hash, then open the image and audit it before selection.
 5. Update attempt/manifest/progress using a unique same-directory temporary file plus atomic replacement. Preserve cumulative history, finalized records, and selected outputs; preserve earlier audit revisions when revising a judgment.
 
 Timeout does not prove a provider failed to generate. A reserved, errored, or unknown-outcome call consumes its version. Reconcile using the saved operation ID and files; never resend the same reservation automatically. Unknown pending outcomes block subsequent calls. Service/authentication/quota failures suspend raster work without switching provider or automatically spending the remaining attempts.
@@ -127,3 +128,23 @@ On resume, preserve the same SKU/RUN, mode, sources/hashes, model, settings, IDs
 ## Delivery
 
 Verify JSON, paths confined to SKU, full source description coverage, planned item counts, original/output hashes, PNG chunks/CRC, actual dimensions, attempt limits, and audit/selection links. Byte integrity checks do not replace pixel decoding and visual inspection. `references.md` records actual source roles and any authorized research or its absence. `REPORT.md` states known models, sources, approved/planned counts per mode, selected images, measured delivery, evidence/audit locations, limitations, and next steps. Incomplete work is partial; missing tools/access/permissions have specific blockers. Do not describe a planned action as completed.
+
+## Per-generation Markdown and embedded metadata
+
+Every raster attempt writes `img/RUN/ITEM_vNN.md` inside the generation folder. Each successful attempt lists its PNG and Markdown filenames, measured dimensions, final image SHA-256, requested resolution/ratio, technical status, equivalent routing/delivery command and its description, complete resolved execution configuration, all auto cases, the selected case ID, full custom scene configuration and source hash when used, actual generator parameters when available, reference hashes, prompt/request/contract hashes, backend/model, and timestamps. Corrections use separate v01-v03 Markdown files, preserving the preceding records. Failed API attempts also record a Markdown audit without claiming a confirmed image. Native orchestration must record the same failure information if no image returns. The run-wide `sys/RUN/REPORT.md` and visual audits remain required.
+
+The built-in delivery default is 1K/3:2 for native Antigravity/Codex generation. Before generation, inform the user in their language: for the expected EVA Foton quality, prefer 2K or higher using an API key and explicit `--api`. This recommendation does not block native 1K or silently change delivery/backend.
+
+Generated deliverables follow the existing PNG contract. `scripts/generation_artifacts.py` adds UTF-8 PNG iTXt fields: `Copyright`, `Author`, `Software`, `Creation Time`, `Image Width`, `Image Height`, `Resolution`, `Aspect Ratio`, `EVA Foton Copyright`, and a structured `EVA Foton` JSON record. Existing provider fields are retained; standard fields are added only when absent. The EVA-specific fields always carry the EVA provenance. Copyright attribution is `EVA Foton - Evidence Algorithm; Alexandre do Vale Brostel`. The structured record preserves full resolved/custom configuration, actual parameters when recorded, measured dimensions, resolution/ratio, backend/model, references, time, and prompt/request/contract hashes. Do not add a visible watermark or alter product pixels. IDAT, EXIF, color profiles, and other non-EVA chunks remain byte-identical. Do not invent DPI, calibrated camera EXIF, or a provider-native resolution guarantee. Embedded attribution does not replace the required visual audit.
+
+Finalize metadata before measuring the hash used in manifest/audit/selection records. All final hashes refer to the metadata-bearing file; do not embed a self-referential final hash inside that same PNG. Never add/change metadata after visual auditing. Historical runs and showcase artifacts retain their original bytes; do not retrofit them.
+
+The API adapter finalizes metadata, measures the final hash, and writes Markdown automatically under the existing raster lock. It persists the attempt before writing Markdown so an interrupted report can be repaired locally. If PNG CRC/metadata finalization fails, preserve the received PNG unchanged in `sys/RUN/returns/ITEM_vNN.png`, recording `returned_file` and `returned_sha256`; the consumed attempt remains blocked for reconciliation and is never resent automatically. For native generation, the orchestrating agent follows the existing evidence gate, ownership, freeze, and exclusive reservation before calling the native tool. Use the same raster operation request format and root-relative paths as the API, with a ready native `execution_request.json`. Native reservations must include `status="reserved"`, matching `prompt_sha256` and `execution_sha256`, plus the actual `parameters_sent` if identifiable (otherwise null). Save returned PNG bytes exclusively as `img/RUN/ITEM_vNN.png`, then run:
+
+```text
+python scripts/generation_artifacts.py --root AUTHORIZED_ROOT --request SKU/sys/RUN/requests/studio_001_v00.json
+```
+
+The helper verifies ownership, exclusive raster locking, frozen native settings/direction, reference stability and reservation hashes; it makes no API or generation call and reads no personal configuration. It updates the attempt with final measured delivery/hash, embedded metadata type, and `generation_audit`. A dimension/ratio mismatch remains `rejected_resolution`; otherwise the technical status is `generated_requires_visual_audit`. Native parameters must be the real tool arguments, never inferred from the contract. Do not claim the normalizer or helper proves that an unavailable native tool can meet a requested delivery.
+
+Use this same helper to recreate a missing generation Markdown from an already finalized native/API attempt; it verifies the image hash and does not modify finalized pixels/metadata or spend another attempt. Reconcile a pending report before generating again. If finalization was interrupted before its attempt record was saved, preserve the returned image and reconcile locally under ownership; never regenerate to repair metadata or Markdown. Missing, changed, audited, or unknown-outcome artifacts must not be silently overwritten. Keep finalization and visual approval separate.

@@ -25,6 +25,7 @@ FILES = (
     "scripts/generate_image.py", "scripts/inspect_files.py",
     "scripts/evidence.py", "scripts/audit_regions.py", "scripts/benchmark.py",
     "scripts/request_contract.py", "references/execution-contract.md",
+    "scripts/generation_artifacts.py",
     "references/verifiable-audit.md", "references/cross-view-consistency.md",
     "references/scene-modes.md", "examples/advanced-studio.json",
     "examples/advanced-ugc.json", "examples/autonomous-ugc.json", "examples/advanced-lifestyle.json",
@@ -80,7 +81,7 @@ def ask_key() -> str:
 
 
 def install(source: Path, destination: Path, directory: Path, *, configure_only: bool = False,
-            resolution: str = "4K", ratio: str = "3:2", key_reader=ask_key) -> None:
+            resolution: str = config.DEFAULT_RESOLUTION, ratio: str = "3:2", key_reader=ask_key) -> None:
     config.dimensions(resolution, ratio)
     config.no_links(destination)
     if configure_only:
@@ -126,7 +127,7 @@ def main() -> int:
     codex_root = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
     parser.add_argument('--destination', type=Path, default=codex_root / "skills" / config.NAME)
     parser.add_argument("--config-dir", type=Path, default=config.config_directory())
-    parser.add_argument('--resolution', choices=config.RESOLUTIONS, default="4K")
+    parser.add_argument('--resolution', choices=config.RESOLUTIONS, default=config.DEFAULT_RESOLUTION)
     parser.add_argument('--aspect-ratio', choices=tuple(config.SIZES), default="3:2")
     parser.add_argument('--configure', action="store_true", help='Request the key again without replacing the skill')
     args = parser.parse_args()
@@ -145,6 +146,7 @@ def main() -> int:
         print('Default: ' + args.resolution + ', aspect ratio ' + args.aspect_ratio + '. Credential not tested with a paid call.')
         print('In your assistant or IDE, use $eva-foton studio --api --res 4K --ratio 3:2 for Gemini API generation.')
         print('Without --api, the skill uses the native image generator.')
+        print('For the expected EVA Foton quality, prefer 2K or higher with a configured API key and --api.')
         return 0
     except (OSError, ValueError, getpass.GetPassWarning, EOFError):
         print('Installation incomplete. Check the destination and configuration and use an interactive terminal; no secret was displayed.')

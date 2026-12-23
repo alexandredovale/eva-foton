@@ -19,7 +19,7 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 | `mode` | `studio`, `scene`, `ugc`, or `lifestyle`. |
 | `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`. Derived at intake, overriding any saved configuration value. |
 | `generation_model` | Full Gemini API model ID when using `gemini_api`; default `gemini-nano-banana-3`. Null for native. Set through one catalog flag (`--nano3`, `--nano2.1`, etc.), `--model`, or execution JSON; explicit options override JSON. |
-| `delivery.resolution` | `1K`, `2K`, `4K`, or `8K`. |
+| `delivery.resolution` | `1K` by default; `2K`, `4K`, or `8K` when explicitly selected. |
 | `delivery.aspect_ratio` | `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`. |
 | `direction.scene.type`, `description` | Optional English scene direction. Not product truth. |
 | `direction.photographic_style` | Optional English photographic language. |
@@ -34,7 +34,7 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 | `user_input` | Original wording/language, English operational wording, translation status, and protected user literals. |
 | `semantic_review_required` | Boolean; must be false before raster execution. |
 
-Unknown fields and invalid types are refused. Null optional direction fields add no explicit instruction. Defaults are 4K/3:2; existing configured generator preferences are resolved by the agent and passed explicitly when different. JSON configuration overrides defaults; explicit options override JSON. Ambiguous contradictions involving prose remain pending rather than being silently overridden. Never use a scene's embedded delivery suggestions as an automatic settings override.
+Unknown fields and invalid types are refused. Null optional direction fields add no explicit instruction. Defaults are 1K/3:2 for direct native Antigravity/Codex execution. Saved API preferences do not replace the native default. Recommend 2K or higher with an API key and explicit `--api` for the expected EVA Foton quality; the recommendation does not change routing or delivery automatically. JSON configuration overrides defaults; explicit options override JSON. Ambiguous contradictions involving prose remain pending rather than being silently overridden. Never use a scene's embedded delivery suggestions as an automatic settings override.
 
 ## Multilingual processing
 

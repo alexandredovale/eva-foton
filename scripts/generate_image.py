@@ -24,6 +24,7 @@ from evidence import (
     audit_complete, audit_ready, read_json, stable_bytes, validate_evidence, validate_prompt_prior_guard,
 )
 from request_contract import validate_contract
+from generation_artifacts import annotate_png, generation_configuration, write_audit
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
@@ -61,7 +62,7 @@ def api_call(key: str, payload: dict | None, timeout: int, interaction: str | No
         raise ValueError('API connection or response failure. Outcome may be unknown; do not resend the reservation.') from None
 
 
-def resolve_job(root: Path, request_path: Path) -> dict:
+def resolve_job(root: Path, request_path: Path, *, backend: str | None = "gemini_api") -> dict:
     request_path = confined(root, request_path)
     request_data = stable_bytes(request_path)
     request = json.loads(request_data.decode("utf-8-sig"))
@@ -89,7 +90,7 @@ def resolve_job(root: Path, request_path: Path) -> dict:
             raise ValueError("Execution contract must belong to this run.")
         execution_data = stable_bytes(execution_path)
         execution = validate_contract(json.loads(execution_data.decode("utf-8-sig")), require_ready=True)
-        if execution["generation_backend"] != "gemini_api":
+        if backend is not None and execution["generation_backend"] != backend:
             raise ValueError("This request selects the native generator. Use --api to select the Gemini API.")
         if execution["mode"] != mode:
             raise ValueError("Item mode does not match the execution contract.")
@@ -220,6 +221,10 @@ def verify_prior_audits(job: dict, manifest: dict) -> tuple[set[int], bool]:
             relative = image.relative_to(sku).as_posix()
             if not metadata and not entry:
                 raise ValueError('Reconcile the output with its attempt record first.')
+            if metadata.get('embedded_metadata'):
+                report = image.with_suffix('.md')
+                if metadata.get('artifact_audit_pending') or not report.is_file():
+                    raise ValueError('Repair the generation Markdown locally before another raster call.')
             for record in (metadata, entry):
                 if record and (record.get('image') != relative or record.get('sha256') != digest):
                     raise ValueError('Generated image differs from its recorded attempt.')
@@ -416,6 +421,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
                                 "api_revision": "2026-05-20", "input_ordering": "references_before_prompt"},
             "payload_sha256": hashlib.sha256(json.dumps(payload).encode("utf-8")).hexdigest(),
             "seed": None, "seed_supported_by_adapter": False, "exact_reproduction_guaranteed": False,
+            "generation_configuration": generation_configuration(job),
         }
         job["metadata"].parent.mkdir(parents=True, exist_ok=True)
         with job["metadata"].open("x", encoding="utf-8") as stream:
@@ -453,31 +459,58 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             with mismatch.open("xb") as stream:
                 stream.write(data)
             raise ValueError('API returned another format; bytes were preserved in support without renaming them to PNG.')
+        info["completed_at"] = datetime.now(timezone.utc).isoformat()
+        # Add provenance without decoding/re-encoding pixels, before the final hash/audit binding.
+        try:
+            data, measured = annotate_png(data, job, info)
+        except Exception:
+            # Metadata/CRC failure must not discard an already received raster result.
+            verify_ownership(job)
+            returned = job["support"] / "returns" / (job["tag"] + ".png")
+            config.no_links(returned)
+            returned.parent.mkdir(parents=True, exist_ok=True)
+            with returned.open("xb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+            info["returned_file"] = returned.relative_to(job["sku"]).as_posix()
+            info["returned_sha256"] = hashlib.sha256(data).hexdigest()
+            save_attempt(job, info)
+            raise
         job["output"].parent.mkdir(parents=True, exist_ok=True)
         with job["output"].open("xb") as stream:
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
-        width, height = png_dimensions(job["output"])
-        ratio_matches = width * job["minimum_height"] == height * job["minimum_width"]
-        meets = width >= job["minimum_width"] and height >= job["minimum_height"] and ratio_matches
+        png_dimensions(job["output"])
         info.update({
             "image": job["output"].relative_to(job["sku"]).as_posix(),
-            "width": width, "height": height, "sha256": hashlib.sha256(data).hexdigest(),
-            "meets_requested_resolution": meets,
-            "matches_requested_aspect_ratio": ratio_matches,
-            "status": "generated_requires_visual_audit" if meets else "rejected_resolution",
-            "completed_at": datetime.now(timezone.utc).isoformat(),
+            **measured, "sha256": hashlib.sha256(data).hexdigest(),
+            "generation_audit": job["output"].with_suffix(".md").relative_to(job["sku"]).as_posix(),
+            "artifact_audit_pending": True,
         })
+        save_attempt(job, info)
+        verify_ownership(job)
+        write_audit(job, info)
+        info.pop("artifact_audit_pending")
         save_attempt(job, info)
         return info
     except Exception:
         if reserved:
             # HTTP bodies, provider text, and arbitrary exceptions may contain secrets.
-            info.update(status="error", error='Attempt consumed. Check authentication, quota, files, and operation ID; do not retry automatically.', outcome_unknown=True)
+            if not info.get("image"):
+                info.update(status="error", error='Attempt consumed. Check authentication, quota, files, and operation ID; do not retry automatically.', outcome_unknown=True)
             # If ownership was lost, leave the exclusive reservation untouched.
             # It remains pending and must be reconciled rather than resent.
             save_attempt(job, info)
+            # Preserve a readable audit of failures too. A report-write failure must not hide the reservation.
+            try:
+                verify_ownership(job)
+                info["generation_audit"] = write_audit(job, info)
+                info.pop("artifact_audit_pending", None)
+                save_attempt(job, info)
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
         raise ValueError('Generation interrupted. Check configuration, history, lock, paths, and metadata; no retry was made.') from None
     finally:
         key = None

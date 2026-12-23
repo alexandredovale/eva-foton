@@ -2,6 +2,28 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [2.0.4] - 2026-12-23
+
+### Added
+- Per-attempt `img/RUN/ITEM_vNN.md` generation audits listing generated filenames, command description, complete resolved execution and custom scene configuration, selected auto case, backend/model, actual recorded parameters, timestamps, measured delivery, reference/prompt/contract hashes, and the final image SHA-256. API failures retain an audit without claiming a confirmed image. Each correction keeps a separate record.
+- Embedded `EVA Foton - Evidence Algorithm` copyright/creator/software metadata and complete generation configuration in PNG UTF-8 iTXt, including measured dimensions and requested resolution/ratio. Preserve pixel data and existing provider chunks without image re-encoding; compute final hashes after inserting metadata and before visual auditing. No dependency added.
+- Local `scripts/generation_artifacts.py` finalization for native generations and idempotent Markdown repair for finalized native/API outputs. Preserve orchestration ownership, exclusive raster locks, frozen settings, reservation hashes, final image integrity, and separate visual approval. Interrupted report writes remain repairable without a new raster call or image rewrite.
+- User-facing recommendation, including a pre-generation notice in the skill and bilingual guides: prefer **2K or higher using an API key and `--api`** for the expected EVA Foton quality. The notice does not block native 1K or silently activate API access.
+
+### Changed
+- Set the built-in default to **1K / 3:2** for direct native Antigravity/Codex use, updating normalization, configuration/installer defaults, native JSON templates, and operational documentation. Explicit delivery choices remain supported; saved API preferences do not replace the native default.
+- Integrate metadata and Markdown finalization into the API adapter before final image hashing; block further raster work while a generation Markdown is missing or pending. Preserve the existing evidence gates, exact-mark guards, selected backend/model, exclusive reservations, unknown-outcome handling, two visual passes, and v00-v03 budget.
+- Align release and citation metadata. Prepare distribution exclusively from the installer file list plus root Git text settings; exclude `sales/`, deleted `chat/`, Git internals, local work, tests, caches, credentials, and other unlisted paths. Historical showcase files remain unchanged.
+
+### Fixed
+- Final review restores received-image preservation when CRC/metadata finalization fails: retain the unchanged PNG under `sys/RUN/returns/`, record its path/hash, consume the existing reservation, and keep reconciliation mandatory without a new generation call.
+
+### Validation
+- 22 offline regression tests pass, covering native CLI execution, API calls with simulated responses, 2K custom configuration, complete Unicode/long scene metadata, PNG decoding/pixel and original-chunk preservation, final hashes, interrupted Markdown repair, cumulative v01 correction history, missing-report gates, ownership/concurrent locks, frozen direction/settings, delivery rejection, malformed PNG refusal/preservation, credential-shaped field redaction, installer defaults, and explicit package contents.
+- Differential review against release `2721429` (2.0.3): 50 files remain byte-identical, 20 change, and one helper is added. Evidence/region auditing, extraction/material/cross-view guidance, and model catalogs remain byte-identical. All 51 explicit request/conflict comparisons agree; three API scenarios send identical payloads and preserve decoded pixels/legacy attempt fields apart from the expected final image hash. Ten pre-call blocking scenarios agree in both versions, and all 48 visual-approval flag/result/evidence combinations retain both mandatory passes. Skill workflow steps 1-7 and 9-11 are identical; step 8 adds local artifact finalization.
+- All 65 catalog delivery combinations validate. All Python scripts parse; the existing seven-case synthetic comparator passes with no false positives or false negatives. The 33 file entries in the historical showcase checksum manifest retain their measured bytes and SHA-256.
+- No live generation/API calls, personal configuration reads, or external environment changes. These checks verify local behavior and interoperability, not real-photo output quality or current provider/account availability.
+
 ## [2.0.3] - 2026-12-18
 
 ### Added

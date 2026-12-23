@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 2.0.3. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 2.0.4. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
@@ -21,10 +21,12 @@ Cinco originais. Dois cenários selecionados na primeira tentativa (`v00`). JPEG
 
 ## Operação standard automática
 
+**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api`). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
+
 Acione `$eva-foton` com o diretório do produto ou as fotografias originais. O processamento standard de estúdio é executado automaticamente, sem seleção de modo, configuração JSON, instalador ou chave de API. Seu equivalente explícito é:
 
 ```text
-$eva-foton studio --res 4K --ratio 3:2
+$eva-foton studio --res 1K --ratio 3:2
 ```
 
 Sem `--api`, use o gerador de imagens nativo do ambiente, mesmo quando uma chave de API estiver salva. Para a [integração opcional com a API Gemini](references/gemini-api.md), configure a chave uma vez com `INSTALL.cmd` ou `scripts/install.py` e depois acione:
@@ -33,7 +35,7 @@ Sem `--api`, use o gerador de imagens nativo do ambiente, mesmo quando uma chave
 $eva-foton studio --api --res 4K --ratio 3:2
 ```
 
-`--api` seleciona e autoriza a API Gemini configurada para aquela solicitação; não são necessárias uma frase adicional de autorização nem a execução manual de comandos. Funciona no standard e em todos os modos Advanced, incluindo as estratégias auto/custom. Os padrões iniciais de entrega são 4K e 3:2; solicitações explícitas e configurações do gerador têm prioridade. A resolução solicitada é verificada nos bytes reais da saída.
+`--api` seleciona e autoriza a API Gemini configurada para aquela solicitação; não são necessárias uma frase adicional de autorização nem a execução manual de comandos. Funciona no standard e em todos os modos Advanced, incluindo as estratégias auto/custom. Os padrões iniciais de entrega são 1K e 3:2; solicitações explícitas de execução têm prioridade. Preferências salvas da API não substituem o padrão nativo. A resolução solicitada é verificada nos bytes reais da saída.
 
 ## Escolha do modelo de imagens Gemini
 
@@ -52,9 +54,9 @@ O modelo fica fixo durante o lote. Combinações conhecidas como incompatíveis 
 Uma única skill aceita opções estruturadas, JSON editável, linguagem natural ou uma combinação dessas formas:
 
 ```text
-$eva-foton advanced studio --res 4K --ratio 1:1 --lighting "Soft directional studio light"
+$eva-foton advanced studio --api --res 4K --ratio 1:1 --lighting "Soft directional studio light"
 $eva-foton advanced ugc custom --config "request.json" --ratio 9:16
-$eva-foton advanced ugc auto --res 4K --ratio 9:16 --cases 3
+$eva-foton advanced ugc auto --api --res 4K --ratio 9:16 --cases 3
 ```
 
 `studio` preserva a apresentação de estúdio. `scene` insere o produto em um ambiente sem pessoas. `ugc` oferece linguagem UGC natural e espontânea, com execução publicitária premium; `lifestyle` mostra uso ou interação humana com produção profissional. Nos modos scene, UGC e Lifestyle, `custom` segue a direção do usuário, enquanto `auto` delega à IA o planejamento criativo do cenário com base nas evidências auditadas do produto. Em seguida, a IA executa os casos solicitados dentro do escopo de geração autorizado. O planejamento automático de cenários não inventa atributos, alegações, capacidades ou depoimentos sobre o produto.
@@ -90,6 +92,10 @@ A direção adaptativa de materiais seleciona diretrizes compatíveis de ilumina
 ## Caso white label documentado
 
 A [demonstração Case 001](docs/showcase/case-001/README.pt-BR.md) contém cinco fotografias originais, dois briefings personalizados, dois resultados JPEG `v00` e uma edição normalizada de todos os artefatos textuais do lote `run_002`. Tanto `scene_001_v00` quanto `scene_002_v00` foram aprovadas na primeira tentativa após o Passe 1 de visão geral e o Passe 2 com recortes a 100% (`exact_mark_fidelity` + `mark_isolated_structure`). Os PNGs nativos pesados e os recortes PNG ficam fora da distribuição. Os identificadores públicos são neutros, caminhos locais e IDs de sessão foram normalizados, e IDs de operações do provedor foram removidos. As imagens demonstrativas não se tornam evidência padrão de outros produtos.
+
+## Auditoria de geração e metadados das imagens
+
+Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/`, com nomes dos arquivos gerados, descrição do comando, configuração resolvida completa (incluindo cenas custom), gerador/modelo, horários, dimensões medidas, resolução/proporção solicitadas e SHA-256 final da imagem. Os PNGs incorporam copyright `EVA Foton - Evidence Algorithm` e a mesma configuração em metadados UTF-8 iTXt antes da medição do hash e da auditoria visual; pixels e metadados existentes do provedor são preservados. O agente nativo executa `scripts/generation_artifacts.py`; a API finaliza automaticamente. Esse registro não concede aprovação visual nem inventa DPI ou dados de câmera física. Consulte [artefatos de geração](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
 
 ## Pacote e verificação
 

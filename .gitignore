@@ -13,6 +13,7 @@ work/
 /*.zip
 /tests/
 /dist/
+/sales/
 
 # Operating system files
 .DS_Store

@@ -5,7 +5,7 @@
   "generation_backend": "native",
   "generation_model": null,
   "delivery": {
-    "resolution": "4K",
+    "resolution": "1K",
     "aspect_ratio": "9:16"
   },
   "direction": {

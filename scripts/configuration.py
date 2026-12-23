@@ -11,7 +11,8 @@ import re
 import secrets
 
 NAME = "eva-foton"
-VERSION = "2.0.3"
+VERSION = "2.0.4"
+DEFAULT_RESOLUTION = "1K"
 MODEL = "gemini-nano-banana-3"
 SIZES = {
     "1:1": ((1024, 1024), (2048, 2048), (4096, 4096), (8192, 8192)),
@@ -135,7 +136,7 @@ def atomic_json(path: Path, value: dict, private: bool = False) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def save(directory: Path, key: str, resolution: str = "4K", ratio: str = "3:2") -> None:
+def save(directory: Path, key: str, resolution: str = DEFAULT_RESOLUTION, ratio: str = "3:2") -> None:
     valid_key(key)
     dimensions(resolution, ratio)
     no_links(directory)

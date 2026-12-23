@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from configuration import dimensions, model_catalog, resolve_model, validate_model_delivery, RESOLUTIONS, SIZES
+from configuration import DEFAULT_RESOLUTION, dimensions, model_catalog, resolve_model, validate_model_delivery, RESOLUTIONS, SIZES
 from inspect_files import confined
 
 MODES = ("studio", "scene", "ugc", "lifestyle")
@@ -37,7 +37,7 @@ def default_contract(defaults: dict | None = None) -> dict:
         "contract_version": 1, "profile": "standard", "mode": "studio",
         "generation_backend": "native",
         "generation_model": None,
-        "delivery": {"resolution": defaults.get("resolution", "4K"),
+        "delivery": {"resolution": defaults.get("resolution", DEFAULT_RESOLUTION),
                      "aspect_ratio": defaults.get("aspect_ratio", "3:2")},
         "direction": copy.deepcopy(DEFAULT_DIRECTION), "scene_file": None,
         "autonomous_scene": {"enabled": False, "case_count": 1,

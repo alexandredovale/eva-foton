@@ -4,20 +4,22 @@ EVA Foton é uma única skill white label. `standard` e `advanced` são perfis d
 
 ## 1. Execução standard automática
 
+**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api`). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
+
 Acione a skill com as entradas do produto. Nenhuma configuração ou parâmetro adicional é necessário:
 
 ```text
 Use $eva-foton with the original photographs in the authorized SKU directory.
 ```
 
-A skill realiza automaticamente a geração de estúdio, com uma saída por original, usando o fluxo existente de evidências e auditoria. Os padrões de entrega incorporados são 4K e 3:2; os padrões configurados do gerador e as solicitações explícitas do usuário têm prioridade. Formas explícitas equivalentes:
+A skill realiza automaticamente a geração de estúdio, com uma saída por original, usando o fluxo existente de evidências e auditoria. Os padrões de entrega incorporados são 1K e 3:2; solicitações explícitas de execução têm prioridade. Preferências salvas da API não substituem o padrão nativo. Formas explícitas equivalentes:
 
 ```text
 $eva-foton
 $eva-foton standard
 $eva-foton studio
 $eva-foton standard studio
-$eva-foton studio --res 4K --ratio 3:2
+$eva-foton studio --res 1K --ratio 3:2
 ```
 
 ### Comparação rápida: `standard` vs `advanced`
@@ -103,9 +105,9 @@ O adaptador define 20 combinações de resolução/proporção. Nano Banana 3 ac
 
 ```text
 $eva-foton studio --res 1K --ratio 1:1
-$eva-foton advanced studio --res 2K --ratio 16:9
-$eva-foton advanced ugc auto --res 4K --ratio 9:16
-$eva-foton advanced scene custom --scene "scene.json" --res 8K --ratio 2:3
+$eva-foton advanced studio --api --res 2K --ratio 16:9
+$eva-foton advanced ugc auto --api --res 4K --ratio 9:16
+$eva-foton advanced scene custom --api --scene "scene.json" --res 8K --ratio 2:3
 ```
 
 Parâmetros arbitrários de largura e altura não estão implementados. Escolha uma combinação aceita de resolução e proporção. Um JSON de cenário não precisa conter dimensões de entrega; sugestões dentro da descrição do cenário não substituem silenciosamente os parâmetros de execução.
@@ -115,11 +117,11 @@ Parâmetros arbitrários de largura e altura não estão implementados. Escolha 
 Use qualquer combinação de entrega com quaisquer campos criativos de estúdio aceitos, por JSON, opções, linguagem natural ou uma combinação dessas formas:
 
 ```text
-$eva-foton advanced studio --res 4K --ratio 1:1 --style "Premium catalog photography" --lighting "Broad soft light with controlled reflections" --framing "Complete object with generous margins"
+$eva-foton advanced studio --api --res 4K --ratio 1:1 --style "Premium catalog photography" --lighting "Broad soft light with controlled reflections" --framing "Complete object with generous margins"
 ```
 
 ```text
-$eva-foton advanced studio --config "request.json" --res 2K --ratio 3:2
+$eva-foton advanced studio --api --config "request.json" --res 2K --ratio 3:2
 ```
 
 ```text
@@ -132,11 +134,11 @@ O estúdio exclui campos de ambientação, arquivos de cenário e planejamento a
 ## 6. Combinações de UGC custom e scene custom
 
 ```text
-$eva-foton advanced ugc custom --scene "scene.json" --res 4K --ratio 9:16
+$eva-foton advanced ugc custom --api --scene "scene.json" --res 4K --ratio 9:16
 ```
 
 ```text
-$eva-foton advanced ugc custom --scene-type "Product-use setting" --scene-description "Show the audited object in a plausible setting that supports its documented use." --style "Documentary UGC with premium advertising execution" --camera-position "Supported three-quarter frontal position" --camera-height "Slightly above the object" --camera-angle "Gently downward" --lighting "Plausible soft available light" --people "No people" --framing "Complete object with clear margins" --res 4K --ratio 2:3
+$eva-foton advanced ugc custom --api --scene-type "Product-use setting" --scene-description "Show the audited object in a plausible setting that supports its documented use." --style "Documentary UGC with premium advertising execution" --camera-position "Supported three-quarter frontal position" --camera-height "Slightly above the object" --camera-angle "Gently downward" --lighting "Plausible soft available light" --people "No people" --framing "Complete object with clear margins" --res 4K --ratio 2:3
 ```
 
 ```text
@@ -145,7 +147,7 @@ Use the supplied scene direction and prioritize a clear reading of the product's
 ```
 
 ```text
-$eva-foton advanced scene custom --scene "scene.json" --style "Premium editorial photography" --res 4K --ratio 16:9
+$eva-foton advanced scene custom --api --scene "scene.json" --style "Premium editorial photography" --res 4K --ratio 16:9
 ```
 
 O modo custom exige uma direção de cenário utilizável antes da execução raster, fornecida pelo arquivo, pela descrição estruturada ou pela linguagem natural resolvida semanticamente. Ele não delega silenciosamente a direção ausente ao planejamento autônomo. Um arquivo de cenário fornecido pode ser combinado com restrições adicionais; registre como o agente as resolve sem descartar requisitos.
@@ -155,8 +157,8 @@ Arquivos de cena custom são lidos diretamente, preservando bytes, caminho, quan
 ## 7. Combinações de UGC auto e scene auto
 
 ```text
-$eva-foton advanced ugc auto --res 4K --ratio 9:16
-$eva-foton advanced ugc auto --cases 3 --res 4K --ratio 2:3
+$eva-foton advanced ugc auto --api --res 4K --ratio 9:16
+$eva-foton advanced ugc auto --api --cases 3 --res 4K --ratio 2:3
 $eva-foton advanced ugc --auto-scene --cases 2 --style "Premium documentary UGC"
 $eva-foton advanced ugc auto --config "request.json" --people "No people" --framing "Complete object, no accidental cuts"
 $eva-foton advanced scene auto --cases 2 --style "Premium editorial photography" --ratio 16:9
@@ -171,9 +173,9 @@ Auto pode usar uma configuração e restrições criativas parciais. Não pode u
 ## Combinações de Lifestyle e distinções entre modos
 
 ```text
-$eva-foton advanced lifestyle custom --scene "scene.json" --res 4K --ratio 3:2
+$eva-foton advanced lifestyle custom --api --scene "scene.json" --res 4K --ratio 3:2
 $eva-foton advanced lifestyle custom --config "request.json" --action "Show a supported manual interaction" --framing "Hands and the relevant product surface"
-$eva-foton advanced lifestyle auto --cases 2 --res 4K --ratio 9:16
+$eva-foton advanced lifestyle auto --api --cases 2 --res 4K --ratio 9:16
 ```
 
 `scene` insere o produto em um ambiente sem pessoas ou mãos. UGC usa uma linguagem natural e espontânea, semelhante à de um celular, com luz disponível e pessoas opcionais. Lifestyle exige uso ou interação humana sustentada pelas fontes, com produção fotográfica profissional. Tocar, abrir ou operar pode aparecer como uma `--action` em UGC ou Lifestyle, inclusive com enquadramento somente das mãos. A execução premium preserva a linguagem visual de cada modo, em vez de fazer toda imagem parecer um anúncio de estúdio. Esses modos compartilham todas as combinações válidas de entrega, configuração, linguagem natural e auto/custom descritas acima. Consulte [modos de cenário](references/scene-modes.md).
@@ -231,7 +233,7 @@ Os comandos a seguir são auxiliares de terminal, não acionamentos da skill:
 python scripts/request_contract.py
 python scripts/request_contract.py studio --api --res 4K --ratio 3:2
 python scripts/request_contract.py advanced studio --config examples/advanced-studio.json
-python scripts/request_contract.py advanced ugc auto --res 4K --ratio 9:16 --cases 3
+python scripts/request_contract.py advanced ugc auto --api --res 4K --ratio 9:16 --cases 3
 python scripts/request_contract.py advanced ugc custom --root AUTHORIZED_SKU --scene scene.json
 ```
 
@@ -262,7 +264,7 @@ $eva-foton advanced lifestyle custom --api --scene "scene.json" --res 4K --ratio
 $eva-foton advanced lifestyle auto --api --cases 2 --res 4K --ratio 9:16
 ```
 
-`--api` é autorização suficiente para a API configurada e o envio das referências naquela solicitação; não é necessária uma frase adicional de autorização. O agente prepara e executa os comandos internos automaticamente. Remova `--api` de qualquer exemplo para usar a geração nativa, mesmo se houver uma chave salva. `--check` confirma a presença da configuração salva, não o acesso à API ou uma geração 4K bem-sucedida. Siga a referência [API Gemini](references/gemini-api.md); os dois geradores usam as mesmas evidências do produto, medições reais da saída e auditorias.
+`--api` é autorização suficiente para a API configurada e o envio das referências naquela solicitação; não é necessária uma frase adicional de autorização. O agente prepara e executa os comandos internos automaticamente. Para geração nativa, omita `--api` e use `--res 1K`; uma chave salva nunca ativa a API automaticamente. `--check` confirma a presença da configuração salva, não o acesso à API ou uma geração 4K bem-sucedida. Siga a referência [API Gemini](references/gemini-api.md); os dois geradores usam as mesmas evidências do produto, medições reais da saída e auditorias.
 
 ## Seleção do modelo de imagens Gemini
 
@@ -276,6 +278,8 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 Com `--api`, a escolha automática é `--nano3`. O JSON de execução pode definir `generation_model`; uma opção explícita de modelo substitui esse valor. Sem `--api`, um modelo salvo é removido do contrato resolvido e passa a null; opções explícitas de modelo são recusadas. Escolher um modelo não seleciona Advanced. O arquivo público `references/gemini-models.json` define os atalhos e as resoluções conhecidas; `--model` aceita IDs atuais/futuros diretamente, sem uma lista fechada em Python. O ID completo selecionado é enviado, registrado e congelado. Aceitar um ID desconhecido não garante compatibilidade nem acesso da conta; falhas nunca provocam troca de modelo. Preserve modelo e contrato na retomada. Detalhes e fontes oficiais: [seleção de modelos Gemini](references/gemini-model-selection.md).
 
 ## 13. Retomada, auditoria e entrega
+
+Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/`, com nomes dos arquivos gerados, descrição do comando, configuração resolvida completa (incluindo cenas custom), gerador/modelo, horários, dimensões medidas, resolução/proporção solicitadas e SHA-256 final da imagem. Os PNGs incorporam copyright `EVA Foton - Evidence Algorithm` e a mesma configuração em metadados UTF-8 iTXt antes da medição do hash e da auditoria visual; pixels e metadados existentes do provedor são preservados. O agente nativo executa `scripts/generation_artifacts.py`; a API finaliza automaticamente. Esse registro não concede aprovação visual nem inventa DPI ou dados de câmera física. Consulte [artefatos de geração](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
 
 Para retomar, identifique SKU/RUN e peça para continuar. Preserve os hashes do inventário, os contratos em inglês, o modelo, os parâmetros de entrega, as seleções aprovadas, a propriedade exclusiva da execução e o histórico cumulativo de tentativas. Reconcilie imagens existentes sem auditoria e operações de resultado desconhecido antes de novas chamadas. Nunca gere novamente itens aprovados nem produza v04. O fluxo preserva os bytes das fontes, as descrições por original, uma única verdade global sem redundância, critérios rastreáveis, conformidade dos descritivos antes da geração, prompts em seis blocos, reservas, auditorias visuais, saídas medidas e relatórios incrementais.
 
