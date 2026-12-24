@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Local PNG provenance and per-attempt Markdown; never calls a generator or reads credentials."""
+"""Local PNG/JPEG provenance and per-attempt Markdown; never calls a generator or reads credentials."""
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import re
 import secrets
 import struct
 import sys
+from xml.sax.saxutils import escape
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -100,7 +102,126 @@ def png_chunks(data: bytes) -> list[tuple[bytes, bytes, bytes]]:
 def text_chunk(key: str, value: str) -> bytes:
     # Uncompressed UTF-8 iTXt, with empty language and translated keyword.
     body = key.encode("latin-1") + b"\0\0\0\0\0" + value.encode("utf-8")
-    return struct.pack(">I", len(body)) + b"iTXt" + body + struct.pack(">I", zlib.crc32(b"iTXt" + body) & 0xffffffff)
+    return raw_chunk(b"iTXt", body)
+
+
+def raw_chunk(kind: bytes, body: bytes) -> bytes:
+    return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xffffffff)
+
+
+def property_fields(job: dict, info: dict, width: int, height: int) -> dict:
+    """Readable values for the file properties shown by Windows and photo applications."""
+    execution = job["execution"]
+    settings = public_value(info["generation_configuration"])
+    generator = info.get("model") or info.get("raster_model") or info.get("image_tool") or "not reported"
+    comment = "\n".join((
+        IDENTITY, "Command: " + settings["command_equivalent"],
+        "Generator: " + execution["generation_backend"] + "; model: " + str(generator),
+        "Requested: " + job["resolution"] + ", " + job["aspect_ratio"]
+        + "; measured: " + str(width) + " x " + str(height) + " pixels",
+        "Run: " + job["run"] + "; attempt: " + job["tag"] + "; generated at: " + info["completed_at"]))
+    complete = comment + "\nConfiguration: " + json.dumps(settings, ensure_ascii=False, separators=(",", ":"))
+    # One JPEG segment holds 64 KB. Never cut the settings: point to the PNG when they do not fit.
+    if len(complete.encode("utf-16-le")) <= 40000:
+        comment = complete
+    else:
+        comment += "\nComplete configuration: EVA Foton field of " + job["tag"] + ".png and " + job["tag"] + ".md"
+    return public_value({
+        "title": "EVA Foton - " + job["sku"].name + " - " + job["tag"],
+        "subject": settings["command_equivalent"], "comment": comment,
+        "keywords": ["EVA Foton", execution["mode"], execution["generation_backend"],
+                     job["resolution"], job["aspect_ratio"]],
+        "software": "EVA Foton " + config.VERSION,
+        "taken": datetime.fromisoformat(info["completed_at"]).astimezone()})
+
+
+def exif_block(fields: dict) -> bytes:
+    """Standard-library EXIF with the Windows XP* fields. No camera, lens, exposure or DPI is claimed."""
+    def ascii_value(value):
+        return 2, value.encode("utf-8") + b"\0"
+
+    def windows_value(value):
+        return 1, value.encode("utf-16-le") + b"\0\0"
+
+    taken = fields["taken"]
+    offset = taken.strftime("%z")
+    stamp = ascii_value(taken.strftime("%Y:%m:%d %H:%M:%S"))
+    zone = ascii_value(offset[:3] + ":" + offset[3:5])
+    photo = {0x9000: (7, b"0232"), 0x9003: stamp, 0x9004: stamp, 0x9011: zone, 0x9012: zone}
+    main = {0x010E: ascii_value(fields["title"]), 0x0131: ascii_value(fields["software"]),
+            0x0132: stamp, 0x013B: ascii_value(IDENTITY), 0x8298: ascii_value(COPYRIGHT),
+            0x8769: (4, b""), 0x9C9B: windows_value(fields["title"]),
+            0x9C9C: windows_value(fields["comment"]), 0x9C9D: windows_value(IDENTITY),
+            0x9C9E: windows_value(";".join(fields["keywords"])), 0x9C9F: windows_value(fields["subject"])}
+
+    def directory(entries, start):
+        table, extra = bytearray(struct.pack("<H", len(entries))), bytearray()
+        place = start + 2 + 12 * len(entries) + 4
+        for tag, (kind, value) in sorted(entries.items()):
+            count = len(value) // 4 if kind == 4 else len(value)
+            table += struct.pack("<HHI", tag, kind, count)
+            if len(value) <= 4:
+                table += value.ljust(4, b"\0")
+            else:
+                table += struct.pack("<I", place + len(extra))
+                extra += value + b"\0" * (len(value) % 2)
+        return bytes(table + b"\0\0\0\0" + extra)
+
+    main[0x8769] = (4, b"\0\0\0\0")
+    main[0x8769] = (4, struct.pack("<I", 8 + len(directory(main, 8))))
+    first = directory(main, 8)
+    return b"II*\0\x08\0\0\0" + first + directory(photo, 8 + len(first))
+
+
+def xmp_packet(fields: dict) -> bytes:
+    def text(value):  # XML 1.0 cannot carry control characters.
+        return escape(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", " ", value))
+
+    def language(name, value):
+        return "<dc:" + name + '><rdf:Alt><rdf:li xml:lang="x-default">' + text(value) + "</rdf:li></rdf:Alt></dc:" + name + ">"
+
+    keywords = "".join("<rdf:li>" + text(word) + "</rdf:li>" for word in fields["keywords"])
+    return ('<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/">'
+            '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/">'
+            + language("title", fields["title"]) + language("rights", COPYRIGHT)
+            + language("description", fields["title"])
+            + "<dc:creator><rdf:Seq><rdf:li>" + text(IDENTITY) + "</rdf:li></rdf:Seq></dc:creator>"
+            + "<dc:subject><rdf:Bag>" + keywords + "</rdf:Bag></dc:subject>"
+            + "<xmp:CreatorTool>" + text(fields["software"]) + "</xmp:CreatorTool>"
+            + "<xmp:CreateDate>" + fields["taken"].isoformat(timespec="seconds") + "</xmp:CreateDate>"
+            + '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>').encode("utf-8")
+
+
+def write_copy(job: dict, data: bytes, info: dict) -> dict:
+    """JPEG copy whose metadata Windows shows in Properties. The audited deliverable remains the PNG."""
+    path = job["output"].with_suffix(".jpg")
+    result = {"file": None, "sha256": None, "reason": None}
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return {**result, "reason": "pillow_unavailable"}
+    try:
+        fields = property_fields(job, info, info["width"], info["height"])
+        with Image.open(io.BytesIO(data)) as image:
+            profile = image.info.get("icc_profile") if image.mode in {"RGB", "RGBA", "P"} else None
+            image = ImageOps.exif_transpose(image)
+            if image.mode in {"RGBA", "LA", "PA"} or "transparency" in image.info:
+                image = image.convert("RGBA")
+                image = Image.alpha_composite(Image.new("RGBA", image.size, "white"), image)
+            memory = io.BytesIO()
+            image.convert("RGB").save(memory, "JPEG", quality=95, subsampling=0, icc_profile=profile,
+                                      exif=b"Exif\0\0" + exif_block(fields), xmp=xmp_packet(fields))
+        copy = memory.getvalue()
+        digest = hashlib.sha256(copy).hexdigest()
+        recorded = (info.get("metadata_copy") or {}).get("sha256")
+        if path.exists() and hashlib.sha256(stable_bytes(path)).hexdigest() not in {digest, recorded}:
+            return {**result, "reason": "destination_exists"}
+        atomic_bytes(path, copy)
+    except Exception:
+        # The copy is a convenience; its failure must never block or repeat a received generation.
+        return {**result, "reason": "copy_failed"}
+    return {"file": path.relative_to(job["sku"]).as_posix(), "sha256": digest, "reason": None}
 
 
 def annotate_png(data: bytes, job: dict, info: dict) -> tuple[bytes, dict]:
@@ -130,6 +251,13 @@ def annotate_png(data: bytes, job: dict, info: dict) -> tuple[bytes, dict]:
     # Respect provider copyright, EXIF, profiles, provenance, and other existing metadata.
     existing_keys = {body.split(b"\0", 1)[0] for kind, body, _ in chunks
                      if kind in {b"iTXt", b"tEXt", b"zTXt"}}
+    # EXIF and XMP are also read by photo applications; keep any provider block unchanged.
+    properties = property_fields(job, info, width, height)
+    readable = b""
+    if not any(kind == b"eXIf" for kind, _, _ in chunks):
+        readable += raw_chunk(b"eXIf", exif_block(properties))
+    if b"XML:com.adobe.xmp" not in existing_keys:
+        readable += text_chunk("XML:com.adobe.xmp", xmp_packet(properties).decode("utf-8"))
     for key, value in (("Copyright", COPYRIGHT), ("Software", "EVA Foton " + config.VERSION),
                        ("Author", IDENTITY), ("Creation Time", info["completed_at"]),
                        ("Image Width", str(width)), ("Image Height", str(height)),
@@ -139,6 +267,9 @@ def annotate_png(data: bytes, job: dict, info: dict) -> tuple[bytes, dict]:
             fields[key] = value
     output = bytearray(PNG_SIGNATURE)
     for kind, body, raw in chunks:
+        if kind == b"IDAT":  # Before the pixels, never between consecutive IDAT chunks.
+            output.extend(readable)
+            readable = b""
         if kind == b"IEND":
             for key, value in fields.items():
                 output.extend(text_chunk(key, value))
@@ -148,7 +279,7 @@ def annotate_png(data: bytes, job: dict, info: dict) -> tuple[bytes, dict]:
     return bytes(output), {"width": width, "height": height,
                            "meets_requested_resolution": meets,
                            "matches_requested_aspect_ratio": ratio_matches,
-                           "embedded_metadata": "PNG iTXt; EVA Foton schema 1",
+                           "embedded_metadata": "PNG iTXt, eXIf, XMP; EVA Foton schema 1",
                            "status": "generated_requires_visual_audit" if meets else "rejected_resolution"}
 
 
@@ -180,6 +311,12 @@ def write_audit(job: dict, info: dict) -> str:
                   "- Dimensions: " + str(safe["width"]) + " x " + str(safe["height"]) + " pixels",
                   "- Requested resolution: " + safe["resolution"] + "; ratio: " + safe["aspect_ratio"],
                   "- Final SHA-256 (after metadata): " + safe["sha256"]]
+        copy = safe.get("metadata_copy")
+        if copy and copy["file"]:
+            lines += ["- " + Path(copy["file"]).name + ": JPEG copy with the metadata shown in the file properties; "
+                      "the audited original is the PNG", "- JPEG copy SHA-256: " + copy["sha256"]]
+        elif copy:
+            lines += ["- JPEG copy not created: " + copy["reason"]]
     else:
         lines += ["No generated file confirmed; preserve the reservation and reconcile any unknown outcome."]
     lines += ["- " + filename, "", "## Command and complete resolved configuration", "",
@@ -223,6 +360,7 @@ def finalize(root: Path, request: Path) -> dict:
                 raise ValueError("Finalized output changed; do not rewrite an audited image.")
             # Idempotent report repair, including after interrupted API finalization.
             verify_ownership(job)
+            info["metadata_copy"] = write_copy(job, data, info)
             info["generation_audit"] = write_audit(job, info)
             info.pop("artifact_audit_pending", None)
             verify_ownership(job)
@@ -269,6 +407,7 @@ def finalize(root: Path, request: Path) -> dict:
         verify_ownership(job)
         config.atomic_json(job["metadata"], info)
         verify_ownership(job)
+        info["metadata_copy"] = write_copy(job, data, info)
         write_audit(job, info)
         info.pop("artifact_audit_pending")
         verify_ownership(job)

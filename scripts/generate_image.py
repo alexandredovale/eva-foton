@@ -24,7 +24,7 @@ from evidence import (
     audit_complete, audit_ready, read_json, stable_bytes, validate_evidence, validate_prompt_prior_guard,
 )
 from request_contract import validate_contract
-from generation_artifacts import annotate_png, generation_configuration, write_audit
+from generation_artifacts import annotate_png, generation_configuration, write_audit, write_copy
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
@@ -491,6 +491,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
         })
         save_attempt(job, info)
         verify_ownership(job)
+        info["metadata_copy"] = write_copy(job, data, info)
         write_audit(job, info)
         info.pop("artifact_audit_pending")
         save_attempt(job, info)

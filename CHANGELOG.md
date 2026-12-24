@@ -2,6 +2,18 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [2.0.5] - 2026-12-24
+
+### Added
+- `img/RUN/ITEM_vNN.jpg` copy beside each finalized PNG, with title, subject, tags, comments, authors, date, program, and copyright in EXIF (including the Windows `XP*` fields) and XMP, for **Properties > Details** in Windows Explorer. It requires optional Pillow; without it the generation completes and the reason is recorded in `metadata_copy` and the Markdown audit. The PNG remains the only audited and selected deliverable.
+- EXIF (`eXIf`) and XMP in the PNG itself, added before the pixel data only when the provider supplied none. Pixel data and existing chunks stay byte-identical. No camera, lens, exposure, or DPI is claimed.
+
+### Changed
+- The local finalization helper also creates a missing copy for an already finalized attempt, without changing the PNG or spending an attempt.
+
+### Validation
+- 9 offline tests pass: pixel and original-chunk preservation in four color modes, provider EXIF preservation, EXIF/XMP fields, long settings referenced instead of cut, credential redaction, missing Pillow, refusal to replace another JPEG, native finalization and repair, and a simulated API generation with a single call. No live generation was made, and Windows Explorer itself was not run.
+
 ## [2.0.4] - 2026-12-23
 
 ### Added

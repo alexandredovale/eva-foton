@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Version:** 2.0.4. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 2.0.5. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
 
@@ -95,7 +95,7 @@ The [Case 001 showcase](docs/showcase/case-001/README.md) contains five original
 
 ## Generation audit and image metadata
 
-Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/img/RUN/`, listing generated filenames, the command description, complete resolved configuration (including custom scene settings), backend/model, timestamps, measured dimensions, requested resolution/ratio, and final image SHA-256. PNGs embed `EVA Foton - Evidence Algorithm` copyright and the same configuration in UTF-8 iTXt metadata before hash measurement and visual auditing; pixels and existing provider metadata are preserved. The native agent runs `scripts/generation_artifacts.py`; API finalization is automatic. This provenance does not grant visual approval or invent DPI/physical camera data. See [generation artifacts](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
+Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/img/RUN/`, listing generated filenames, the command description, complete resolved configuration (including custom scene settings), backend/model, timestamps, measured dimensions, requested resolution/ratio, and final image SHA-256. PNGs embed `EVA Foton - Evidence Algorithm` copyright and the same configuration in UTF-8 iTXt metadata before hash measurement and visual auditing; pixels and existing provider metadata are preserved. PNGs also carry EXIF and XMP. Because Windows Explorer documents title, author, and copyright properties for JPEG and TIFF but not for PNG, each PNG receives an `ITEM_vNN.jpg` copy with title, subject, tags, comments, authors, date, program, and copyright: right-click it, then **Properties > Details**. The copy needs Pillow; without it the generation finishes normally and the audit records the reason. The PNG remains the audited original. The native agent runs `scripts/generation_artifacts.py`; API finalization is automatic. This provenance does not grant visual approval or invent DPI/physical camera data. See [generation artifacts](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
 
 ## Package and verification
 
