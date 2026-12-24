@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 2.0.6. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 3.0.0. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
@@ -21,7 +21,7 @@ Cinco originais. Dois cenários selecionados na primeira tentativa (`v00`). JPEG
 
 ## Operação standard automática
 
-**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api`). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
+**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api` para Gemini ou `--openai` para OpenAI). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
 
 Acione `$eva-foton` com o diretório do produto ou as fotografias originais. O processamento standard de estúdio é executado automaticamente, sem seleção de modo, configuração JSON, instalador ou chave de API. Seu equivalente explícito é:
 
@@ -29,7 +29,7 @@ Acione `$eva-foton` com o diretório do produto ou as fotografias originais. O p
 $eva-foton studio --res 1K --ratio 3:2
 ```
 
-Sem `--api`, use o gerador de imagens nativo do ambiente, mesmo quando uma chave de API estiver salva. Para a [integração opcional com a API Gemini](references/gemini-api.md), configure a chave uma vez com `INSTALL.cmd` ou `scripts/install.py` e depois acione:
+Sem `--api` ou `--openai`, use o gerador de imagens nativo do ambiente, mesmo quando uma chave de API estiver salva. Para a [integração opcional com a API Gemini](references/gemini-api.md), configure a chave uma vez com `INSTALL.cmd` ou `scripts/install.py` e depois acione:
 
 ```text
 $eva-foton studio --api --res 4K --ratio 3:2
@@ -48,6 +48,17 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 ```
 
 O modelo fica fixo durante o lote. Combinações conhecidas como incompatíveis são recusadas, sem troca de modelo nem redução de resolução. O [catálogo editável e o guia de modelos](references/gemini-model-selection.md) explicam os IDs oficiais, as classes aceitas e como acrescentar modelos futuros compatíveis sem editar Python. As opções de modelo exigem `--api` e funcionam no standard e em todos os modos Advanced.
+
+## API de imagens da OpenAI
+
+`--openai` seleciona e autoriza a API de imagens da OpenAI configurada, com a sua própria chave da OpenAI, como alternativa separada ao `--api`. Configure a chave uma vez com `python scripts/install.py --configure --provider openai`; ela fica guardada separada da chave do Gemini. O modelo automático é `gpt-image-2.6-sunburst`; `--gpt2.6-flare`, `--gpt2.5-sunburst`, `--gpt2.5-flare` ou `--model ID_OFICIAL` escolhem outro:
+
+```text
+$eva-foton studio --openai --res 2K --ratio 3:2
+$eva-foton advanced ugc auto --openai --gpt2.6-flare --cases 2 --res 4K --ratio 9:16
+```
+
+A OpenAI oferece 1K, 2K e 4K com tamanhos exatos em pixels, sem 8K. As mesmas regras de evidência, reserva, auditoria e v00-v03 valem. Veja [OpenAI API](references/openai-api.md).
 
 ## Execução Advanced
 
@@ -78,7 +89,7 @@ Original photographs and measured hashes
   -> description_audit.json and descriptions_conform=true
   -> adaptive surface/material analysis and contextual optical/lighting selection
   -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
-  -> reserved native generation or visual-first Gemini API call
+  -> reserved native generation, or a visual-first Gemini or OpenAI API call
   -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
   -> incremental manifest selection and REPORT.md
 ```
@@ -105,7 +116,7 @@ Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/
 - [JSON de fidelidade](references/fidelity-json.md), [direção de arte](references/art-direction.md), [contrato de saídas](references/output-contract.md) e [auditoria verificável](references/verifiable-audit.md): requisitos de evidência, geração, auditoria e retomada.
 - `scripts/request_contract.py`: normalização local de parâmetros; não traduz por IA, não cria cenários nem realiza chamadas de geração.
 - `scripts/inspect_files.py`, `scripts/evidence.py`: inventário, integridade, validação anti-prior de marcas/prompts e validação de evidências somente para leitura, usando a biblioteca padrão do Python 3.11+.
-- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: integração opcional com a API Gemini (ancorando os pixels de referência antes do texto do prompt) e configuração pessoal protegida.
+- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: integração opcional com a API Gemini (ancorando os pixels de referência antes do texto do prompt), integração opcional com a API de imagens da OpenAI e configuração pessoal protegida.
 - `scripts/audit_regions.py`, `scripts/benchmark.py`: comparação opcional de regiões com Pillow, extração atômica de recortes comparativos 100% isolados em `sys/RUN/` e verificações de sete casos sintéticos. Sem instalação automática de dependências, OCR ou C2PA.
 - `examples/`: modelos de solicitações Advanced em inglês. Seus campos criativos nulos são intencionalmente editáveis.
 - [Demonstração documentada](docs/showcase/case-001/README.pt-BR.md): JPEGs autorizados de originais/resultados, registros completos normalizados, verificações de arquivos e histórico de correção; documentação, não um lote retomável.
@@ -118,8 +129,8 @@ O pacote canônico, os contratos públicos, os nomes de arquivos e a documentaç
 
 - **Fotos e imagens:** ficam na pasta do seu projeto. A skill não tem cadastro nem coleta dados de uso.
 - **Antigravity ou Codex:** o agente que executa a skill lê as fotos da pasta para criar as imagens. O uso desses dados segue as regras de cada um deles.
-- **API do Gemini:** com `--api`, as fotos de referência e o pedido também são enviados ao Google. Sem `--api`, os scripts da skill não enviam nada.
-- **Chave de API:** fica fora da skill, em `~/.config/eva-foton/settings.json`. No Windows, é criptografada para o seu usuário (DPAPI); em outros sistemas, o arquivo só pode ser lido pelo dono, mas não é criptografado. Para removê-la, apague esse arquivo. Para cancelar a chave também no Google, exclua-a no Google AI Studio.
+- **API do Gemini:** com `--api`, as fotos de referência e o pedido também são enviados ao Google. **API da OpenAI:** com `--openai`, eles são enviados à OpenAI. Sem nenhuma das duas opções, os scripts da skill não enviam nada.
+- **Chaves de API:** ficam fora da skill, em `~/.config/eva-foton/settings.json` (Gemini) e `~/.config/eva-foton/openai-settings.json` (OpenAI). No Windows, são criptografadas para o seu usuário (DPAPI); em outros sistemas, os arquivos só podem ser lidos pelo dono, mas não são criptografados. Para remover uma chave, apague o arquivo dela. Para cancelá-la também no fornecedor, exclua-a no Google AI Studio ou no painel da API da OpenAI.
 - **Metadados:** as imagens criadas levam o comando e as opções usadas, inclusive o texto que você escreveu para a cena. Lembre disso ao compartilhar.
 
 Este software foi desenvolvido com auxílio de inteligência artificial e foi supervisionado pelo autor em todas as camadas. A inteligência artificial pode cometer erros. Acompanhe procedimentos e confira os resultados após cada geração de imagens na pasta de projetos, consumos de tokens e gastos do seu painel de chave API. Resultados com melhor acurácia são encontrados a partir de fontes de imagem com resolução 2K ou superior, com qualidade de definição e menos artefatos de compressão.

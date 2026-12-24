@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Version:** 2.0.6. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 3.0.0. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
 
@@ -21,7 +21,7 @@ Five originals. Two scenes selected on their first attempt (`v00`). Display JPEG
 
 ## Automatic standard operation
 
-**Recommended quality:** For the expected EVA Foton quality, prefer **2K or higher using your API key** (`--api`). The default remains **1K** for direct native generation in Antigravity/Codex, where an image tool is available. Example: `$eva-foton studio --api --res 2K --ratio 3:2`. This recommendation does not automatically enable API calls or change an explicit request.
+**Recommended quality:** For the expected EVA Foton quality, prefer **2K or higher using your API key** (`--api` for Gemini or `--openai` for OpenAI). The default remains **1K** for direct native generation in Antigravity/Codex, where an image tool is available. Example: `$eva-foton studio --api --res 2K --ratio 3:2`. This recommendation does not automatically enable API calls or change an explicit request.
 
 Invoke `$eva-foton` with the product directory or original photographs. Standard studio processing runs automatically, without a mode selection, JSON configuration, installer, or API key. Its explicit equivalent is:
 
@@ -29,7 +29,7 @@ Invoke `$eva-foton` with the product directory or original photographs. Standard
 $eva-foton studio --res 1K --ratio 3:2
 ```
 
-Without `--api`, use the environment's native image generator, even when an API key is saved. For the optional [Gemini API path](references/gemini-api.md), configure the key once with `INSTALL.cmd` or `scripts/install.py`, then invoke:
+Without `--api` or `--openai`, use the environment's native image generator, even when an API key is saved. For the optional [Gemini API path](references/gemini-api.md), configure the key once with `INSTALL.cmd` or `scripts/install.py`, then invoke:
 
 ```text
 $eva-foton studio --api --res 4K --ratio 3:2
@@ -48,6 +48,17 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 ```
 
 The model is fixed for the run. Known unsupported combinations are refused; there is no model fallback or resolution downgrade. The [editable catalog and model guide](references/gemini-model-selection.md) describe official IDs, supported classes, and adding compatible future models without editing Python. Model options require `--api` and work in standard and every Advanced mode.
+
+## OpenAI Image API
+
+`--openai` selects and authorizes the configured OpenAI Image API with your own OpenAI key, as a separate alternative to `--api`. Configure the key once with `python scripts/install.py --configure --provider openai`; it is stored apart from the Gemini key. The automatic model is `gpt-image-2.6-sunburst`; `--gpt2.6-flare`, `--gpt2.5-sunburst`, `--gpt2.5-flare`, or `--model OFFICIAL_MODEL_ID` choose another:
+
+```text
+$eva-foton studio --openai --res 2K --ratio 3:2
+$eva-foton advanced ugc auto --openai --gpt2.6-flare --cases 2 --res 4K --ratio 9:16
+```
+
+OpenAI offers 1K, 2K, and 4K with exact pixel sizes, and no 8K. The same evidence, reservation, audit, and v00-v03 rules apply. See [OpenAI API](references/openai-api.md).
 
 ## Advanced execution
 
@@ -78,7 +89,7 @@ Original photographs and measured hashes
   -> description_audit.json and descriptions_conform=true
   -> adaptive surface/material analysis and contextual optical/lighting selection
   -> cross-view detail references, six-block prompt, and anti-prior / exact-logo check
-  -> reserved native generation or visual-first Gemini API call
+  -> reserved native generation, or a visual-first Gemini or OpenAI API call
   -> two-pass visual audit (exact_mark_fidelity + mark_isolated_structure 100% crops)
   -> incremental manifest selection and REPORT.md
 ```
@@ -105,7 +116,7 @@ Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/i
 - [Fidelity JSON](references/fidelity-json.md), [art direction](references/art-direction.md), [output contract](references/output-contract.md), and [verifiable audit](references/verifiable-audit.md): evidence, generation, auditing, and resume requirements.
 - `scripts/request_contract.py`: local parameter normalization; no AI translation, scene authorship, or generation calls.
 - `scripts/inspect_files.py`, `scripts/evidence.py`: read-only inventory/integrity, surface-scoped mark/prompt anti-prior validation, and evidence validation using Python 3.11+ standard library.
-- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: optional Gemini API integration (anchoring reference pixels before prompt text) and protected personal configuration.
+- `scripts/generate_image.py`, `scripts/configuration.py`, `scripts/install.py`: optional Gemini API integration (anchoring reference pixels before prompt text), optional OpenAI Image API integration, and protected personal configuration.
 - `scripts/audit_regions.py`, `scripts/benchmark.py`: optional Pillow region comparisons, atomic 100% native-pixel isolated crop extraction under `sys/RUN/`, and seven-case synthetic checks. No automatic dependency installation, OCR, or C2PA.
 - `examples/`: English Advanced request templates. Their null creative fields are intentionally editable.
 - [Documented showcase](docs/showcase/case-001/README.md): authorized original/result JPEGs, complete normalized run records, independent file checks, and the correction history; documentation only, not a resumable run.
@@ -118,8 +129,8 @@ The canonical package, public contracts, filenames, and operational documentatio
 
 - **Photos and images:** they stay in your project folder. The skill has no sign-up and does not collect usage data.
 - **Antigravity or Codex:** the agent that runs the skill reads the photos in the folder to create the images. The use of this data follows the rules of each one.
-- **Gemini API:** with `--api`, the reference photos and the request are also sent to Google. Without `--api`, the skill's scripts send nothing.
-- **API key:** it is stored outside the skill, in `~/.config/eva-foton/settings.json`. On Windows it is encrypted for your user (DPAPI); on other systems the file is readable only by its owner but is not encrypted. To remove it, delete that file. To cancel the key at Google as well, delete it in Google AI Studio.
+- **Gemini API:** with `--api`, the reference photos and the request are also sent to Google. **OpenAI API:** with `--openai`, they are sent to OpenAI. Without either flag, the skill's scripts send nothing.
+- **API keys:** they are stored outside the skill, in `~/.config/eva-foton/settings.json` (Gemini) and `~/.config/eva-foton/openai-settings.json` (OpenAI). On Windows they are encrypted for your user (DPAPI); on other systems the files are readable only by their owner but are not encrypted. To remove a key, delete its file. To cancel it at the provider as well, delete it in Google AI Studio or in the OpenAI API dashboard.
 - **Metadata:** the created images carry the command and the options used, including the text you wrote for the scene. Keep this in mind when sharing.
 
 This software was developed with the aid of artificial intelligence and was supervised by the author at every layer. Artificial intelligence can make mistakes. Follow the procedures and check the results after each generation of images in the projects folder, token consumption and the spending shown in your API key dashboard. More accurate results come from source images with 2K resolution or higher, with good definition and fewer compression artifacts.

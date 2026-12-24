@@ -2,6 +2,19 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [3.0.0] - 2026-12-24
+
+### Added
+- OpenAI Image API as a second, optional API provider. `--openai` selects and authorizes it for the current request, as `--api` does for Gemini; the two flags are mutually exclusive. The backend is `openai_api`.
+- OpenAI model catalog `references/openai-models.json` with `--gpt2.6-sunburst` (automatic, `gpt-image-2.6-sunburst`), `--gpt2.6-flare`, `--gpt2.5-sunburst` and `--gpt2.5-flare`, checked against the official documentation on 2026-12-24. A cataloged model of one provider is refused with the other.
+- OpenAI delivery table: 1K, 2K and 4K with exact pixel sizes inside the provider limits (edges multiple of 16, at most 3840 pixels, at most 8,294,400 pixels). There is no OpenAI 8K.
+- `scripts/generate_image.py` sends one synchronous request to `/v1/images/edits` with the references as data URLs, the exact size and PNG output; no polling and no second call. Evidence, ownership, reservation, metadata, audits and v00-v03 are unchanged.
+- Separate personal key file `~/.config/eva-foton/openai-settings.json`, protected like the Gemini key. `scripts/install.py --configure --provider openai` and `scripts/generate_image.py --check --provider openai`.
+- `references/openai-api.md`.
+
+### Unchanged
+- `--api`, Gemini models, the Gemini key file and native generation behave as in 2.0.6. A Gemini key saved by 2.0.6 keeps working.
+
 ## [2.0.6] - 2026-12-24
 
 ### Fixed

@@ -30,6 +30,7 @@ FILES = (
     "references/scene-modes.md", "examples/advanced-studio.json",
     "examples/advanced-ugc.json", "examples/autonomous-ugc.json", "examples/advanced-lifestyle.json",
     "references/gemini-models.json", "references/gemini-model-selection.md",
+    "references/openai-api.md", "references/openai-models.json",
 )
 
 # Explicitly include the authorized documentation snapshot; no directory discovery.
@@ -72,17 +73,21 @@ FILES += (
 )
 
 
-def ask_key() -> str:
+LABELS = {"gemini": "Gemini / Nano Banana API key", "openai": "OpenAI API key"}
+
+
+def ask_key(provider: str = "gemini") -> str:
     if not sys.stdin.isatty():
         raise ValueError('Open the installer in an interactive terminal to enter the key privately.')
     with warnings.catch_warnings():
         warnings.simplefilter("error", getpass.GetPassWarning)
-        return config.valid_key(getpass.getpass('Gemini / Nano Banana API key (hidden input): ').strip())
+        return config.valid_key(getpass.getpass(LABELS[provider] + ' (hidden input): ').strip(), provider)
 
 
 def install(source: Path, destination: Path, directory: Path, *, configure_only: bool = False,
-            resolution: str = config.DEFAULT_RESOLUTION, ratio: str = "3:2", key_reader=ask_key) -> None:
-    config.dimensions(resolution, ratio)
+            resolution: str = config.DEFAULT_RESOLUTION, ratio: str = "3:2", key_reader=ask_key,
+            provider: str = "gemini") -> None:
+    config.dimensions(resolution, ratio, provider)
     config.no_links(destination)
     if configure_only:
         if not (destination / "SKILL.md").is_file():
@@ -95,7 +100,7 @@ def install(source: Path, destination: Path, directory: Path, *, configure_only:
         config.no_links(path)
         content[name] = path.read_bytes()
     # Validate destination and sources before reading the key.
-    key = config.valid_key(key_reader())
+    key = config.valid_key(key_reader(provider), provider)
     destination.parent.mkdir(parents=True, exist_ok=True)
     lock = destination.parent / ("." + destination.name + ".install.lock")
     with lock.open("x", encoding="ascii") as stream:
@@ -113,7 +118,7 @@ def install(source: Path, destination: Path, directory: Path, *, configure_only:
                 target.write_bytes(data)
                 if hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(data).digest():
                     raise ValueError('Skill copy integrity check failed.')
-        config.save(directory, key, resolution, ratio)
+        config.save(directory, key, resolution, ratio, provider)
         if staging is not None:
             staging.rename(destination)
     finally:
@@ -130,6 +135,8 @@ def main() -> int:
     parser.add_argument('--resolution', choices=config.RESOLUTIONS, default=config.DEFAULT_RESOLUTION)
     parser.add_argument('--aspect-ratio', choices=tuple(config.SIZES), default="3:2")
     parser.add_argument('--configure', action="store_true", help='Request the key again without replacing the skill')
+    parser.add_argument('--provider', choices=config.PROVIDERS, default="gemini",
+                        help='Image API whose key is entered: gemini (default) or openai')
     args = parser.parse_args()
     try:
         source = Path(__file__).resolve().parents[1]
@@ -141,12 +148,13 @@ def main() -> int:
         else:
             print('The key will be stored in a personal file with mode 0600; this mode is not encrypted.')
         install(source, destination, args.config_dir.absolute(), configure_only=configure_only,
-                resolution=args.resolution, ratio=args.aspect_ratio)
+                resolution=args.resolution, ratio=args.aspect_ratio, provider=args.provider)
         print('Skill installed/configured: ' + str(destination))
         print('Default: ' + args.resolution + ', aspect ratio ' + args.aspect_ratio + '. Credential not tested with a paid call.')
-        print('In your assistant or IDE, use $eva-foton studio --api --res 4K --ratio 3:2 for Gemini API generation.')
-        print('Without --api, the skill uses the native image generator.')
-        print('For the expected EVA Foton quality, prefer 2K or higher with a configured API key and --api.')
+        print('In your assistant or IDE, use $eva-foton studio --api --res 4K --ratio 3:2 for Gemini API generation,')
+        print('or $eva-foton studio --openai --res 4K --ratio 3:2 for OpenAI Image API generation.')
+        print('Without --api or --openai, the skill uses the native image generator.')
+        print('For the expected EVA Foton quality, prefer 2K or higher with a configured API key.')
         return 0
     except (OSError, ValueError, getpass.GetPassWarning, EOFError):
         print('Installation incomplete. Check the destination and configuration and use an interactive terminal; no secret was displayed.')

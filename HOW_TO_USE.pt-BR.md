@@ -4,7 +4,7 @@ EVA Foton é uma única skill white label. `standard` e `advanced` são perfis d
 
 ## 1. Execução standard automática
 
-**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api`). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
+**Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api` para Gemini ou `--openai` para OpenAI). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
 
 Acione a skill com as entradas do produto. Nenhuma configuração ou parâmetro adicional é necessário:
 
@@ -30,13 +30,13 @@ Os dois perfis aplicam exatamente o mesmo rigor de evidências, preservação ex
 |---|---|---|
 | Finalidade | Fotos limpas de estúdio com fundo neutro (sem ambiente, adereços ou pessoas). | Controle criativo de estúdio (`advanced studio`) ou cenários/uso real (`scene`, `ugc`, `lifestyle`). |
 | Quantidade de saídas | Sempre **1 saída por foto original** enviada. | Segue `scene.json` ou `--cases N` nos modos com cenário; 1 por original em `advanced studio`. |
-| Opções criativas | Recusadas: aceita apenas entrega (`--res`, `--ratio`) e gerador (`--api` / modelo). | Libera `--lighting`, `--style`, `--framing`, `--camera-*`, `--people`, `--action`, `--config`, `--scene` e `auto`/`custom`. |
+| Opções criativas | Recusadas: aceita apenas entrega (`--res`, `--ratio`) e gerador (`--api` ou `--openai` / modelo). | Libera `--lighting`, `--style`, `--framing`, `--camera-*`, `--people`, `--action`, `--config`, `--scene` e `auto`/`custom`. |
 | Atalho de chamada | `$eva-foton` ou `$eva-foton studio` | Chamar `scene`, `ugc` ou `lifestyle` ativa `advanced` automaticamente. |
-| Gerador (`--api`) | Independente: nativo por padrão, API Gemini com `--api`. | Independente: nativo por padrão, API Gemini com `--api`. |
+| Gerador (`--api`, `--openai`) | Independente: nativo por padrão, API Gemini com `--api`, API de imagens da OpenAI com `--openai`. | Independente: nativo por padrão, API Gemini com `--api`, API de imagens da OpenAI com `--openai`. |
 
 ## 2. Gramática completa dos comandos e famílias válidas
 
-O gerador é uma escolha independente em todas as famílias de comandos: sem `--api`, use o gerador nativo; com `--api`, use a API Gemini configurada. Isso também se aplica ao estúdio standard e às duas estratégias auto/custom. `--api` sozinho não seleciona Advanced. Uma chave salva ou um valor de gerador no JSON não ativa a API sem a opção na chamada atual.
+O gerador é uma escolha independente em todas as famílias de comandos: sem `--api` ou `--openai`, use o gerador nativo; com `--api`, use a API Gemini configurada; com `--openai`, use a API de imagens da OpenAI configurada. Isso também se aplica ao estúdio standard e às duas estratégias auto/custom. `--api` sozinho não seleciona Advanced. Uma chave salva ou um valor de gerador no JSON não ativa a API sem a opção na chamada atual.
 
 ```text
 $eva-foton [standard|advanced] [studio|scene|ugc|lifestyle] [auto|custom] [OPTIONS]
@@ -66,7 +66,9 @@ As opções podem ser combinadas entre os grupos a seguir, respeitando as regras
 | `--api` | Sem valor | Seleciona e autoriza a API Gemini configurada para esta solicitação, incluindo o envio das referências. Sem ela, usa o gerador nativo. |
 | `--nano3` | Sem valor | Seleciona explicitamente Nano Banana 3; é o modelo automático quando `--api` não recebe outra escolha. Exige `--api`. |
 | `--nano2.1`, `--nano2`, `--nanopro` | Sem valor | Seleciona o modelo Gemini correspondente no catálogo editável. Exige `--api`. |
-| `--model` | ID oficial de modelo Gemini ou alias do catálogo | Seleciona outro modelo compatível sem editar Python. Exige `--api`; não pode ser combinado com os atalhos de modelo. |
+| `--model` | ID oficial de modelo Gemini ou alias do catálogo | Seleciona outro modelo compatível sem editar Python. Exige `--api`; não pode ser combinado com os atalhos de modelo. Com `--openai`, recebe um ID de modelo da OpenAI ou um alias do catálogo da OpenAI. |
+| `--openai` | Sem valor | Seleciona e autoriza a API de imagens da OpenAI configurada para esta solicitação, incluindo o envio das referências. Não pode ser combinada com `--api`. |
+| `--gpt2.6-sunburst`, `--gpt2.6-flare`, `--gpt2.5-sunburst`, `--gpt2.5-flare` | Sem valor | Seleciona o modelo de imagens da OpenAI correspondente no catálogo editável; `--gpt2.6-sunburst` é o automático. Exige `--openai`. |
 | `--resolution`, `--res` | `1K`, `2K`, `4K`, `8K` | Classe de resolução de entrega. |
 | `--aspect-ratio`, `--ratio` | `1:1`, `3:2`, `2:3`, `16:9`, `9:16` | Proporção de entrega. |
 | `--config` | Caminho para um objeto JSON de execução em inglês | Carrega parâmetros editáveis; opções explícitas os substituem. |
@@ -276,6 +278,18 @@ $eva-foton studio --api --model gemini-3-pro-image --res 4K
 ```
 
 Com `--api`, a escolha automática é `--nano3`. O JSON de execução pode definir `generation_model`; uma opção explícita de modelo substitui esse valor. Sem `--api`, um modelo salvo é removido do contrato resolvido e passa a null; opções explícitas de modelo são recusadas. Escolher um modelo não seleciona Advanced. O arquivo público `references/gemini-models.json` define os atalhos e as resoluções conhecidas; `--model` aceita IDs atuais/futuros diretamente, sem uma lista fechada em Python. O ID completo selecionado é enviado, registrado e congelado. Aceitar um ID desconhecido não garante compatibilidade nem acesso da conta; falhas nunca provocam troca de modelo. Preserve modelo e contrato na retomada. Detalhes e fontes oficiais: [seleção de modelos Gemini](references/gemini-model-selection.md).
+
+## API de imagens da OpenAI
+
+`--openai` seleciona e autoriza a API de imagens da OpenAI configurada, com a chave da própria pessoa, nas mesmas famílias de comandos do `--api`; as duas opções não podem ser combinadas. Configure a chave uma vez com `python scripts/install.py --configure --provider openai` e confira com `python scripts/generate_image.py --check --provider openai`.
+
+```text
+$eva-foton studio --openai --res 2K --ratio 3:2
+$eva-foton advanced scene custom --openai --gpt2.5-sunburst --scene "scene.json" --res 4K --ratio 16:9
+$eva-foton advanced ugc auto --openai --gpt2.6-flare --cases 2 --res 4K --ratio 9:16
+```
+
+O modelo automático é `gpt-image-2.6-sunburst`. A OpenAI aceita 1K, 2K e 4K nos cinco formatos, sem 8K; os tamanhos exatos em pixels estão em [OpenAI API](references/openai-api.md#delivery). Evidências, congelamento, reserva, as duas auditorias e v00-v03 não mudam.
 
 ## 13. Retomada, auditoria e entrega
 

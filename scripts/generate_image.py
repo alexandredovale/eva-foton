@@ -27,6 +27,10 @@ from request_contract import validate_contract
 from generation_artifacts import annotate_png, generation_configuration, received_png, write_audit, write_copy
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
+OPENAI_ENDPOINT = "https://api.openai.com/v1/images/edits"
+API_BACKENDS = tuple(config.BACKENDS)
+OPENAI_PROMPT_LIMIT = 32000
+OPENAI_IMAGE_URL_LIMIT = 20971520
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -62,7 +66,31 @@ def api_call(key: str, payload: dict | None, timeout: int, interaction: str | No
         raise ValueError('API connection or response failure. Outcome may be unknown; do not resend the reservation.') from None
 
 
-def resolve_job(root: Path, request_path: Path, *, backend: str | None = "gemini_api") -> dict:
+def openai_call(key: str, payload: dict, timeout: int) -> dict:
+    'One synchronous OpenAI Image API edit with reference images; no polling and no second request.'
+    request = urllib.request.Request(
+        OPENAI_ENDPOINT, data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + key}, method="POST")
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=timeout) as response:
+            raw = response.read(256 * 1024 * 1024 + 1)
+            if len(raw) > 256 * 1024 * 1024:
+                raise ValueError('Response exceeds the local limit.')
+            result = json.loads(raw)
+            if not isinstance(result, dict):
+                raise ValueError('Invalid response.')
+            return result
+    except urllib.error.HTTPError as exc:
+        if exc.code in {401, 403}:
+            raise ValueError('API refused authentication, organization verification, or model access; reconfigure locally.') from None
+        if exc.code == 429:
+            raise ValueError('API quota or rate limit reached; no retry was made.') from None
+        raise ValueError('API returned HTTP ' + str(exc.code) + '; no retry was made.') from None
+    except (OSError, ValueError):
+        raise ValueError('API connection or response failure. Outcome may be unknown; do not resend the reservation.') from None
+
+
+def resolve_job(root: Path, request_path: Path, *, backend: tuple | None = API_BACKENDS) -> dict:
     request_path = confined(root, request_path)
     request_data = stable_bytes(request_path)
     request = json.loads(request_data.decode("utf-8-sig"))
@@ -90,8 +118,8 @@ def resolve_job(root: Path, request_path: Path, *, backend: str | None = "gemini
             raise ValueError("Execution contract must belong to this run.")
         execution_data = stable_bytes(execution_path)
         execution = validate_contract(json.loads(execution_data.decode("utf-8-sig")), require_ready=True)
-        if backend is not None and execution["generation_backend"] != backend:
-            raise ValueError("This request selects the native generator. Use --api to select the Gemini API.")
+        if backend is not None and execution["generation_backend"] not in backend:
+            raise ValueError("This request selects the native generator. Use --api or --openai to select an image API.")
         if execution["mode"] != mode:
             raise ValueError("Item mode does not match the execution contract.")
         execution_hash = hashlib.sha256(execution_data).hexdigest()
@@ -137,7 +165,7 @@ def resolve_job(root: Path, request_path: Path, *, backend: str | None = "gemini
         raise ValueError("Raster parameters conflict with the execution contract.")
     if request.get('model', execution['generation_model']) != execution['generation_model']:
         raise ValueError('Raster model conflicts with the resolved execution contract.')
-    width, height = config.dimensions(resolution, ratio)
+    width, height = config.dimensions(resolution, ratio, config.provider_of(execution["generation_backend"]))
     tag = item + "_v" + f"{version:02d}"
     return {
         "sku": sku, "support": support, "run": run, "owner": owner,
@@ -346,6 +374,14 @@ def save_attempt(job: dict, info: dict) -> None:
     config.atomic_json(job['metadata'], info)
 
 
+def openai_image(result: dict) -> dict:
+    'The Image API returns base64 in data[0].b64_json for GPT Image models.'
+    images = result.get("data")
+    if isinstance(images, list) and images and isinstance(images[0], dict) and images[0].get("b64_json"):
+        return {"data": images[0]["b64_json"]}
+    raise ValueError('API returned no image file.')
+
+
 def image_part(result: dict) -> dict:
     if isinstance(result.get("output_image"), dict) and result["output_image"].get("data"):
         return result["output_image"]
@@ -357,11 +393,15 @@ def image_part(result: dict) -> dict:
     raise ValueError('API returned no image file.')
 
 
-def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> dict:
+def generate(root: Path, request_path: Path, directory: Path, call=None) -> dict:
     # Resolve backend intent before reading configuration or decrypting a credential.
     job = resolve_job(root, request_path)
     verify_ownership(job)
-    public, _ = config.load(directory, credentials=False)
+    provider = config.provider_of(job['execution']['generation_backend'])
+    call = call or (openai_call if provider == "openai" else api_call)
+    if provider == "openai" and len(job["prompt"]) > OPENAI_PROMPT_LIMIT:
+        raise ValueError('Prompt exceeds the OpenAI Image API limit of 32,000 characters; no call was reserved.')
+    public, _ = config.load(directory, credentials=False, provider=provider)
     model = job['execution']['generation_model']
     key = None
     lock = job["sku"] / "sys" / "raster-api.lock"
@@ -390,21 +430,38 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             if source in job["input_hashes"] and digest != job["input_hashes"][source]:
                 raise ValueError('Reference changed after inventory verification.')
             references.append({"source": source, "sha256": digest})
-            payload_images.append({"type": "image", "mime_type": mimetypes.guess_type(path.name)[0], "data": base64.b64encode(data).decode("ascii")})
+            encoded = base64.b64encode(data).decode("ascii")
+            if provider == "openai":
+                url = "data:" + mimetypes.guess_type(path.name)[0] + ";base64," + encoded
+                if len(url) > OPENAI_IMAGE_URL_LIMIT:
+                    raise ValueError('A reference is too large for the OpenAI Image API; no call was reserved.')
+                payload_images.append({"image_url": url})
+            else:
+                payload_images.append({"type": "image", "mime_type": mimetypes.guess_type(path.name)[0], "data": encoded})
         for source, digest in job["evidence_hashes"].items():
             if hashlib.sha256(stable_bytes(confined(job["sku"], source))).hexdigest() != digest:
                 raise ValueError('Documentary evidence changed before reservation.')
-        authenticated_settings, key = config.load(directory)
+        authenticated_settings, key = config.load(directory, provider=provider)
         if authenticated_settings != public:
             raise ValueError("API configuration changed during preparation; no call was reserved.")
         verify_ownership(job)
-        payload = {
-            "model": model,
-            "input": payload_images + [{"type": "text", "text": job["prompt"]}],
-            "response_format": {"type": "image", "mime_type": "image/png", "image_size": job["resolution"], "aspect_ratio": job["aspect_ratio"]},
-        }
+        if provider == "openai":
+            # Explicit pixel size from the adapter table; quality stays at the provider default (auto).
+            size = str(job["minimum_width"]) + "x" + str(job["minimum_height"])
+            payload = {"model": model, "prompt": job["prompt"], "images": payload_images,
+                       "size": size, "output_format": "png", "n": 1}
+            sent = {"model": model, "size": size, "output_format": "png", "n": 1,
+                    "endpoint": "images/edits", "input_ordering": "reference_images_field"}
+        else:
+            payload = {
+                "model": model,
+                "input": payload_images + [{"type": "text", "text": job["prompt"]}],
+                "response_format": {"type": "image", "mime_type": "image/png", "image_size": job["resolution"], "aspect_ratio": job["aspect_ratio"]},
+            }
+            sent = {"model": payload["model"], "response_format": payload["response_format"],
+                    "api_revision": "2026-05-20", "input_ordering": "references_before_prompt"}
         info = {
-            "provider": "gemini", "model": model, "version": job["version"],
+            "provider": provider, "model": model, "version": job["version"],
             "generation_backend": job["execution"]["generation_backend"],
             "item_id": job["item_id"], "resolution": job["resolution"], "aspect_ratio": job["aspect_ratio"],
             "minimum_width": job["minimum_width"], "minimum_height": job["minimum_height"],
@@ -417,8 +474,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             "execution_sha256": job["execution_sha256"], "mode": job["mode"],
             "scene_case_id": job["scene_case_id"],
             "evidence_document_hashes": job["evidence_hashes"],
-            "parameters_sent": {"model": payload["model"], "response_format": payload["response_format"],
-                                "api_revision": "2026-05-20", "input_ordering": "references_before_prompt"},
+            "parameters_sent": sent,
             "payload_sha256": hashlib.sha256(json.dumps(payload).encode("utf-8")).hexdigest(),
             "seed": None, "seed_supported_by_adapter": False, "exact_reproduction_guaranteed": False,
             "generation_configuration": generation_configuration(job),
@@ -450,7 +506,7 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             verify_ownership(job)
             result = call(key, None, remaining, info["interaction_id"])
         verify_ownership(job)
-        part = image_part(result)
+        part = openai_image(result) if provider == "openai" else image_part(result)
         data = base64.b64decode(part["data"], validate=True)
         if not data.startswith(b"\x89PNG\r\n\x1a\n"):
             mismatch = job["support"] / 'returns' / (job["tag"] + ".bin")
@@ -533,11 +589,13 @@ def main() -> int:
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--request", type=Path)
     parser.add_argument('--root', type=Path)
+    parser.add_argument("--provider", choices=config.PROVIDERS, default="gemini",
+                        help="personal settings read by --check")
     parser.add_argument("--config-dir", type=Path, default=config.config_directory())
     args = parser.parse_args()
     try:
         if args.check:
-            public, _ = config.load(args.config_dir, credentials=False)
+            public, _ = config.load(args.config_dir, credentials=False, provider=args.provider)
             print(json.dumps(public, ensure_ascii=True, indent=2))
         else:
             if not args.root:

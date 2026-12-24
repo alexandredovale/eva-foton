@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-24",
+  "models": {
+    "gpt2.6-sunburst": {
+      "model": "gpt-image-2.6-sunburst",
+      "resolutions": ["1K", "2K", "4K"],
+      "source": "https://developers.openai.com/api/reference/resources/images/methods/edit"
+    },
+    "gpt2.6-flare": {
+      "model": "gpt-image-2.6-flare",
+      "resolutions": ["1K", "2K", "4K"],
+      "source": "https://developers.openai.com/api/docs/models"
+    },
+    "gpt2.5-sunburst": {
+      "model": "gpt-image-2.5-sunburst",
+      "resolutions": ["1K", "2K", "4K"],
+      "source": "https://developers.openai.com/api/docs/models"
+    },
+    "gpt2.5-flare": {
+      "model": "gpt-image-2.5-flare",
+      "resolutions": ["1K", "2K", "4K"],
+      "source": "https://developers.openai.com/api/docs/models"
+    }
+  }
+}

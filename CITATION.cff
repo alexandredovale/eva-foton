@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-version: 2.0.6
+version: 3.0.0
 date-released: "2026-12-24"
 message: "If you use EVA Foton in your work, please cite it using this metadata."
 type: software
@@ -15,7 +15,8 @@ abstract: >-
   primary visual evidence, extracts and reconciles descriptive
   information across multiple views, and audits generated images
   against the original physical object. It supports native image
-  generation environments and an optional Gemini API integration.
+  generation environments and optional Gemini API and OpenAI Image API
+  integrations.
 keywords:
   - Artificial Intelligence
   - Computer Vision

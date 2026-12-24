@@ -10,15 +10,15 @@ The agent handles natural language, translation, reference inspection, scene aut
 
 ## Normalized fields
 
-Backend selection is independent of profile, mode, strategy, and delivery: `--api` in the current invocation resolves `generation_backend="gemini_api"`; its absence resolves `"native"`. A configured key, saved JSON, or natural-language scene instruction cannot activate the API. The flag itself authorizes this request's Gemini calls/reference uploads; no extra authorization sentence is required. The agent must carry that resolved field into the saved contract and route to the selected executor.
+Backend selection is independent of profile, mode, strategy, and delivery: `--api` in the current invocation resolves `generation_backend="gemini_api"` and `--openai` resolves `"openai_api"`; the two are mutually exclusive, and the absence of both resolves `"native"`. A configured key, saved JSON, or natural-language scene instruction cannot activate an API. The flag itself authorizes this request's calls/reference uploads to the selected provider; no extra authorization sentence is required. The agent must carry that resolved field into the saved contract and route to the selected executor.
 
 | Field | Contract |
 |---|---|
 | `contract_version` | Integer `1`. |
 | `profile` | `standard` or `advanced`. |
 | `mode` | `studio`, `scene`, `ugc`, or `lifestyle`. |
-| `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`. Derived at intake, overriding any saved configuration value. |
-| `generation_model` | Full Gemini API model ID when using `gemini_api`; default `gemini-nano-banana-3`. Null for native. Set through one catalog flag (`--nano3`, `--nano2.1`, etc.), `--model`, or execution JSON; explicit options override JSON. |
+| `generation_backend` | `native` by default; `gemini_api` only when the current invocation includes `--api`; `openai_api` only when it includes `--openai`. Derived at intake, overriding any saved configuration value. |
+| `generation_model` | Full API model ID: default `gemini-nano-banana-3` for `gemini_api` and `gpt-image-2.6-sunburst` for `openai_api`. Null for native. Set through one catalog flag of the selected provider (`--nano3`, `--nano2.1`, `--gpt2.6-flare`, etc.), `--model`, or execution JSON; explicit options override JSON. |
 | `delivery.resolution` | `1K` by default; `2K`, `4K`, or `8K` when explicitly selected. |
 | `delivery.aspect_ratio` | `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`. |
 | `direction.scene.type`, `description` | Optional English scene direction. Not product truth. |
@@ -34,11 +34,11 @@ Backend selection is independent of profile, mode, strategy, and delivery: `--ap
 | `user_input` | Original wording/language, English operational wording, translation status, and protected user literals. |
 | `semantic_review_required` | Boolean; must be false before raster execution. |
 
-Unknown fields and invalid types are refused. Null optional direction fields add no explicit instruction. Defaults are 1K/3:2 for direct native Antigravity/Codex execution. Saved API preferences do not replace the native default. Recommend 2K or higher with an API key and explicit `--api` for the expected EVA Foton quality; the recommendation does not change routing or delivery automatically. JSON configuration overrides defaults; explicit options override JSON. Ambiguous contradictions involving prose remain pending rather than being silently overridden. Never use a scene's embedded delivery suggestions as an automatic settings override.
+Unknown fields and invalid types are refused. Null optional direction fields add no explicit instruction. Defaults are 1K/3:2 for direct native Antigravity/Codex execution. Saved API preferences do not replace the native default. Recommend 2K or higher with an API key and explicit `--api` or `--openai` for the expected EVA Foton quality; the recommendation does not change routing or delivery automatically. JSON configuration overrides defaults; explicit options override JSON. Ambiguous contradictions involving prose remain pending rather than being silently overridden. Never use a scene's embedded delivery suggestions as an automatic settings override.
 
 ## Multilingual processing
 
-For model selection and future aliases read [Gemini model selection](gemini-model-selection.md). Model choice does not imply Advanced or authorize an API call without current `--api`. Known delivery restrictions are checked locally. The resolved full model ID, rather than an alias whose meaning can later change, is sent and frozen for the run.
+For model selection and future aliases read [Gemini model selection](gemini-model-selection.md) and [OpenAI API](openai-api.md#models). Model choice does not imply Advanced or authorize an API call without current `--api` or `--openai`. Known delivery restrictions are checked locally. The resolved full model ID, rather than an alias whose meaning can later change, is sent and frozen for the run.
 
 1. Capture the exact original request and identify its language in `user_input.original_text` and `original_language`.
 2. Prepare `user_input.english_text` for the operational layer. Translate instructions only; preserve identifiers, paths, filenames, exact quantities/units, negation, camera relationships, and quoted literals. This is an agent responsibility, not an automatic Python translation feature.
@@ -113,7 +113,7 @@ Select exactly the case named by the item's `scene_case_id`. Its populated `dire
 
 Freeze the reviewed execution contract through the existing start-of-run mechanism. On resume, reuse the frozen case and reserved prompt; do not backfill new fields, re-author decisions, or rewrite an existing plan. Permitted corrections reinforce the same case decisions and address recorded defects within v01-v03, without changing frozen direction. A requested change to the plan follows the existing new-run authorization rules, never a reset to bypass pending outcomes or consumed attempts. Standard/Advanced studio and custom requests retain their existing direction workflow.
 
-Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning; only `--api` selects and authorizes the Gemini backend.
+Each raster item uses `type="ugc"`, `"scene"`, or `"lifestyle"`, a matching ID such as `ugc_001`, and a `scene_case_id` matching exactly one planned case. The raster request also includes that case ID and the path to the resolved execution request. Plan item count and case IDs must match the autonomous plan exactly. All originals retain source descriptions independently of output count. Creating or normalizing a plan does not reserve a raster attempt; calling/reserving does. Auto delegates creative planning; only `--api` selects and authorizes the Gemini backend, and only `--openai` the OpenAI backend.
 
 ## Custom scene file direction
 

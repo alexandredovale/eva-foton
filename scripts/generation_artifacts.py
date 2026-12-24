@@ -24,7 +24,7 @@ from evidence import stable_bytes
 IDENTITY = "EVA Foton - Evidence Algorithm"
 COPYRIGHT = "Copyright (c) 2026 EVA Foton - Evidence Algorithm"
 QUALITY_NOTICE = ("For the expected EVA Foton quality, prefer 2K or higher with a configured API key "
-                  "and --api. The native Antigravity/Codex default is 1K.")
+                  "and --api or --openai. The native Antigravity/Codex default is 1K.")
 PRIVATE_FIELD = re.compile(r"(?:api.?key|credential|password|secret|token|authorization|headers)", re.I)
 SECRET_VALUE = re.compile(r"AIza[A-Za-z0-9_-]{20,}|\bsk-[A-Za-z0-9_-]{16,}|\bBearer\s+\S+", re.I)
 OWNED_KEYS = {b"EVA Foton", b"EVA Foton Copyright"}
@@ -47,8 +47,9 @@ def generation_configuration(job: dict) -> dict:
     command = "$eva-foton " + execution["profile"] + " " + execution["mode"]
     if execution["mode"] != "studio":
         command += " auto" if execution["autonomous_scene"]["enabled"] else " custom"
-    if execution["generation_backend"] == "gemini_api":
-        command += " --api --model " + execution["generation_model"]
+    if execution["generation_backend"] in config.BACKENDS:
+        switch = " --openai" if execution["generation_backend"] == "openai_api" else " --api"
+        command += switch + " --model " + execution["generation_model"]
     command += " --res " + job["resolution"] + " --ratio " + job["aspect_ratio"]
     result = {
         "command_equivalent": command,
@@ -512,7 +513,7 @@ def deliver(sku: Path, run: str, item: str, version: int, received: Path, comman
         raise Refused("An original photograph cannot be delivered as a generated image.")
     # The local folder names the Windows user; it does not belong in a file that will be shared.
     command = re.sub(r"\s*--root(?:\s+|=)(?:\"[^\"]*\"|'[^']*'|\S+)", "", command).strip()
-    if re.search(r"(?:^|\s)--api(?:\s|$)", command):
+    if re.search(r"(?:^|\s)--(?:api|openai)(?:\s|$)", command):
         raise Refused("API generations are finished by scripts/generate_image.py.")
     contract = {}
     for name in ("execution_request.json", "request_contract.json"):

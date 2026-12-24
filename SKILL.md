@@ -2,14 +2,14 @@
 name: eva-foton
 license: Apache-2.0
 metadata:
-  version: "2.0.6"
+  version: "3.0.0"
 description: >-
-  White-label visual evidence workflow for faithful product photography. Extract and reconcile original-photo evidence, propagate details across views, preserve exact original logos and inscriptions on their physical surfaces without pretrained brand-prior drift, generate audited studio images by default, or use Advanced parameters for custom scenes and autonomous premium advertising UGC. Understand user requests in any language through a reviewed English operational layer. Use the native image generator by default or the configured Gemini API when --api is present.
+  White-label visual evidence workflow for faithful product photography. Extract and reconcile original-photo evidence, propagate details across views, preserve exact original logos and inscriptions on their physical surfaces without pretrained brand-prior drift, generate audited studio images by default, or use Advanced parameters for custom scenes and autonomous premium advertising UGC. Understand user requests in any language through a reviewed English operational layer. Use the native image generator by default, the configured Gemini API when --api is present, or the configured OpenAI Image API when --openai is present.
 ---
 
 # EVA Foton: Algorithmic Evidence for Images
 
-Version: 2.0.6. License: [Apache 2.0](LICENSE). Copyright (c) 2026 Alexandre do Vale Brostel. See [NOTICE](NOTICE).
+Version: 3.0.0. License: [Apache 2.0](LICENSE). Copyright (c) 2026 Alexandre do Vale Brostel. See [NOTICE](NOTICE).
 
 Treat original photographs as primary visual evidence. This white-label skill has no fixed product brand, model, or category. Public instructions, examples, and contracts use generic identifiers. Actual product identity belongs only to authorized execution artifacts and explicitly authorized documentation samples. The [Case 001 showcase](docs/showcase/case-001/README.md) is a normalized archival example, not a resumable run, default reference set, or source of facts for another SKU. Never automatically attach its images or inherit its product or cosmetic-restoration choices. Execution contracts, filenames, parameters, documentation, and operational prompts are in English.
 
@@ -25,7 +25,7 @@ It accepts PNG, JPEG, and WEBP and writes the three deliverables: `ITEM_vNN.png`
 
 ## Standard: automatic operation
 
-**Recommended quality:** For the expected EVA Foton quality, prefer **2K or higher using your API key** (`--api`). The default remains **1K** for direct native generation in Antigravity/Codex, where an image tool is available. Example: `$eva-foton studio --api --res 2K --ratio 3:2`. This recommendation does not automatically enable API calls or change an explicit request.
+**Recommended quality:** For the expected EVA Foton quality, prefer **2K or higher using your API key** (`--api` for Gemini or `--openai` for OpenAI). The default remains **1K** for direct native generation in Antigravity/Codex, where an image tool is available. Example: `$eva-foton studio --api --res 2K --ratio 3:2` or `$eva-foton studio --openai --res 2K --ratio 3:2`. This recommendation does not automatically enable API calls or change an explicit request.
 
 Before the first generation, tell the user in their language that 2K or higher with an API key is recommended for the expected EVA Foton quality. Keep the notice informational: do not block native 1K, ask an optional question, activate the API, or change delivery without their request.
 
@@ -61,7 +61,9 @@ Translate instructions ABOUT the product, never the product's literal content. L
 
 Gemini image-model selection is independent of profile/mode. With `--api`, use `--nano3` automatically unless the user selects `--nano2.1`, another catalog flag, or `--model OFFICIAL_MODEL_ID` (or sets `generation_model` in the execution JSON). Read [model selection](references/gemini-model-selection.md) and the editable [model catalog](references/gemini-models.json). Resolve and save the full ID as `generation_model`; native contracts use null. Model options alone do not authorize API calls. Refuse conflicting selectors and known unsupported delivery pairs before reserving, including 8K with Nano Banana 2.1. Never substitute models or downgrade delivery on failure. Freeze the resolved model for the whole run and preserve it on resume. A future direct ID is not proof of API/capability compatibility; confirm its provider documentation.
 
-Without `--api` in the current invocation, use the native/local image generation tool available in the user's environment. No installer or API key is required for this path. With `--api`, use the configured Gemini API; the flag authorizes its calls and transmission of the supplied references for this request without an additional natural-language authorization phrase. For example: `$eva-foton studio --api --res 4K --ratio 3:2`. The flag works with standard and every Advanced mode/strategy and does not itself select Advanced. Resolve `generation_backend="gemini_api"` only from the current flag; otherwise resolve `"native"`, even when a key is configured or a saved JSON requests the API. See [Gemini API](references/gemini-api.md).
+OpenAI is a second, independent API provider. `--openai` selects the configured OpenAI Image API with `gpt-image-2.6-sunburst` automatically, or a model chosen with `--gpt2.6-flare`, another OpenAI catalog flag, or `--model OFFICIAL_MODEL_ID`; it resolves `generation_backend="openai_api"`. `--api` and `--openai` are mutually exclusive, and a cataloged model of one provider is refused with the other. OpenAI has no 8K class. Read [OpenAI API](references/openai-api.md) and the editable [OpenAI model catalog](references/openai-models.json). Every rule below that names `--api` or the Gemini API applies equally to `--openai` and the OpenAI Image API.
+
+Without `--api` or `--openai` in the current invocation, use the native/local image generation tool available in the user's environment. No installer or API key is required for this path. With `--api`, use the configured Gemini API; the flag authorizes its calls and transmission of the supplied references for this request without an additional natural-language authorization phrase. For example: `$eva-foton studio --api --res 4K --ratio 3:2`. The flag works with standard and every Advanced mode/strategy and does not itself select Advanced. Resolve `generation_backend="gemini_api"` only from the current flag; otherwise resolve `"native"`, even when a key is configured or a saved JSON requests the API. See [Gemini API](references/gemini-api.md).
 
 After one-time private API configuration, the agent prepares and executes the internal scripts automatically; users need only invoke the skill with `--api` and product inputs. Check public configuration before starting API work. Missing configuration or an unavailable selected generator is a blocker, never a reason to switch providers. Configuration alone does not authorize spending or uploading photographs. Never ask for keys in chat, inspect personal secret files, print credentials, install dependencies automatically, switch providers on failure, or resend an uncertain operation.
 

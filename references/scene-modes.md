@@ -32,7 +32,7 @@ Custom files are consumed directly, with their original bytes/path and hash free
 
 Original inventoried photos, individual descriptions, and `product_truth.json` continue to control product geometry, components, color, textures, literal inscriptions, logos, symbols, and permitted states. Generated studio images do not replace primary sources. Creative direction controls surroundings, people when allowed, action, camera, lighting, atmosphere, and visual restrictions. Resolve conflicts in favor of supported identity rather than rewriting truth to fit the scene; document unresolved use/state limitations.
 
-The execution request owns resolution/ratio. The scene JSON needs no width, height, or delivery resolution. Embedded scene suggestions do not override explicit execution parameters. The package starts at 1K/3:2 for native Antigravity/Codex generation; a case delivered in 4K/2:3 does not redefine that default. For the expected EVA Foton quality, prefer 2K or higher with an API key and `--api`. Actual pixels are measured.
+The execution request owns resolution/ratio. The scene JSON needs no width, height, or delivery resolution. Embedded scene suggestions do not override explicit execution parameters. The package starts at 1K/3:2 for native Antigravity/Codex generation; a case delivered in 4K/2:3 does not redefine that default. For the expected EVA Foton quality, prefer 2K or higher with an API key and `--api` or `--openai`. Actual pixels are measured.
 
 ## Execution and audit
 

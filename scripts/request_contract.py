@@ -9,7 +9,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from configuration import DEFAULT_RESOLUTION, dimensions, model_catalog, resolve_model, validate_model_delivery, RESOLUTIONS, SIZES
+from configuration import (BACKENDS, DEFAULT_RESOLUTION, dimensions, model_catalog, provider_of, resolve_model,
+                           validate_model_delivery, RESOLUTIONS, SIZES)
 from inspect_files import confined
 
 MODES = ("studio", "scene", "ugc", "lifestyle")
@@ -87,15 +88,16 @@ def validate_contract(contract: dict, *, require_ready: bool = False) -> dict:
         raise ValueError("Unsupported execution contract version.")
     if result["profile"] not in {"standard", "advanced"} or result["mode"] not in MODES:
         raise ValueError("Invalid profile or mode.")
-    if result["generation_backend"] not in {"native", "gemini_api"}:
+    if result["generation_backend"] not in {"native", *BACKENDS}:
         raise ValueError("Invalid generation backend.")
     delivery = result["delivery"]
-    dimensions(delivery["resolution"], delivery["aspect_ratio"])
-    if result['generation_backend'] == 'gemini_api':
-        result['generation_model'] = resolve_model(result['generation_model'])
-        validate_model_delivery(result['generation_model'], delivery['resolution'], delivery['aspect_ratio'])
+    provider = provider_of(result["generation_backend"])
+    dimensions(delivery["resolution"], delivery["aspect_ratio"], provider)
+    if result['generation_backend'] in BACKENDS:
+        result['generation_model'] = resolve_model(result['generation_model'], provider)
+        validate_model_delivery(result['generation_model'], delivery['resolution'], delivery['aspect_ratio'], provider)
     elif result['generation_model'] is not None:
-        raise ValueError('Gemini model selection requires the API backend.')
+        raise ValueError('Model selection requires an API backend.')
     validate_direction(result["direction"])
     if result["scene_file"] is not None and (not isinstance(result["scene_file"], str) or not result["scene_file"].strip()):
         raise ValueError("Scene file must be a nonempty path or null.")
@@ -175,13 +177,16 @@ def parse_request(argv: list[str] | None = None) -> dict:
     parser.add_argument("strategy", nargs="?", choices=("auto", "custom"))
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--config")
-    parser.add_argument("--api", action="store_true", help="Select the configured Gemini API for this request")
+    backends = parser.add_mutually_exclusive_group()
+    backends.add_argument("--api", action="store_true", help="Select the configured Gemini API for this request")
+    backends.add_argument("--openai", action="store_true", help="Select the configured OpenAI Image API for this request")
     models = parser.add_mutually_exclusive_group()
     models.add_argument('--model', dest='generation_model', action=ConsistentOption,
-                        help='Gemini API model ID or public catalog alias; requires --api')
-    for alias, entry in model_catalog().items():
-        models.add_argument('--' + alias, dest='generation_model', action='store_const',
-                            const=entry['model'], help='Select ' + entry['model'] + '; requires --api')
+                        help='API model ID or public catalog alias; requires --api or --openai')
+    for provider, switch in (("gemini", "--api"), ("openai", "--openai")):
+        for alias, entry in model_catalog(provider).items():
+            models.add_argument('--' + alias, dest='generation_model', action='store_const',
+                                const=entry['model'], help='Select ' + entry['model'] + '; requires ' + switch)
     parser.add_argument("--resolution", "--res", choices=RESOLUTIONS, action=ConsistentOption)
     parser.add_argument("--aspect-ratio", "--ratio", choices=tuple(SIZES), action=ConsistentOption)
     parser.add_argument("--scene")
@@ -206,12 +211,13 @@ def parse_request(argv: list[str] | None = None) -> dict:
         content = json.loads(confined(args.root, args.config).read_text(encoding="utf-8-sig"))
         contract = merge_contract(contract, content)
         contract["profile"] = "advanced"
-    # Only the current invocation flag selects the paid API, never a saved config.
-    contract["generation_backend"] = "gemini_api" if args.api else "native"
-    if args.generation_model is not None and not args.api:
-        raise ValueError('Model options require --api in the current invocation.')
+    # Only the current invocation flag selects a paid API, never a saved config.
+    paid = args.api or args.openai
+    contract["generation_backend"] = "gemini_api" if args.api else "openai_api" if args.openai else "native"
+    if args.generation_model is not None and not paid:
+        raise ValueError('Model options require --api or --openai in the current invocation.')
     contract['generation_model'] = (args.generation_model if args.generation_model is not None
-                                    else contract['generation_model']) if args.api else None
+                                    else contract['generation_model']) if paid else None
     selection = args.profile_or_mode
     strategy = None
     if selection in {"standard", "advanced"}:
