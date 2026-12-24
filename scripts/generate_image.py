@@ -24,7 +24,7 @@ from evidence import (
     audit_complete, audit_ready, read_json, stable_bytes, validate_evidence, validate_prompt_prior_guard,
 )
 from request_contract import validate_contract
-from generation_artifacts import annotate_png, generation_configuration, write_audit, write_copy
+from generation_artifacts import annotate_png, generation_configuration, received_png, write_audit, write_copy
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
@@ -458,7 +458,12 @@ def generate(root: Path, request_path: Path, directory: Path, call=api_call) -> 
             mismatch.parent.mkdir(parents=True, exist_ok=True)
             with mismatch.open("xb") as stream:
                 stream.write(data)
-            raise ValueError('API returned another format; bytes were preserved in support without renaming them to PNG.')
+            # The paid result is converted when possible; the received bytes stay in support.
+            info.update(received_file=mismatch.relative_to(job["sku"]).as_posix(),
+                        received_sha256=hashlib.sha256(data).hexdigest())
+            save_attempt(job, info)
+            data = received_png(data)
+            info["converted_to_png"] = True
         info["completed_at"] = datetime.now(timezone.utc).isoformat()
         # Add provenance without decoding/re-encoding pixels, before the final hash/audit binding.
         try:

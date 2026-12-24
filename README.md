@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Version:** 2.0.5. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Version:** 2.0.6. **License:** [Apache 2.0](LICENSE). **Ecosystem:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton is a white-label application and skill for extracting, reconciling, and auditing product evidence across original photographs. Photographs define the object; the generator creates pixels under an evidence-driven workflow. The operational skill has no fixed product brand, model, or category. An authorized documentation sample is included separately; no credentials are embedded.
 
@@ -95,7 +95,7 @@ The [Case 001 showcase](docs/showcase/case-001/README.md) contains five original
 
 ## Generation audit and image metadata
 
-Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/img/RUN/`, listing generated filenames, the command description, complete resolved configuration (including custom scene settings), backend/model, timestamps, measured dimensions, requested resolution/ratio, and final image SHA-256. PNGs embed `EVA Foton - Evidence Algorithm` copyright and the same configuration in UTF-8 iTXt metadata before hash measurement and visual auditing; pixels and existing provider metadata are preserved. PNGs also carry EXIF and XMP. Because Windows Explorer documents title, author, and copyright properties for JPEG and TIFF but not for PNG, each PNG receives an `ITEM_vNN.jpg` copy with title, subject, tags, comments, authors, date, program, and copyright: right-click it, then **Properties > Details**. The copy needs Pillow; without it the generation finishes normally and the audit records the reason. The PNG remains the audited original. The native agent runs `scripts/generation_artifacts.py`; API finalization is automatic. This provenance does not grant visual approval or invent DPI/physical camera data. See [generation artifacts](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
+Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/img/RUN/`, listing generated filenames, the command description, complete resolved configuration (including custom scene settings), backend/model, timestamps, measured dimensions, requested resolution/ratio, and final image SHA-256. PNGs embed `EVA Foton - Evidence Algorithm` copyright and the same configuration in UTF-8 iTXt metadata before hash measurement and visual auditing; pixels and existing provider metadata are preserved. PNGs also carry EXIF and XMP. Because Windows Explorer documents title, author, and copyright properties for JPEG and TIFF but not for PNG, each PNG receives an `ITEM_vNN.jpg` copy with title, subject, tags, comments, authors, date, program, and copyright: right-click it, then **Properties > Details**. The copy needs Pillow; without it the generation finishes normally and the audit records the reason. The PNG remains the audited original. The native agent runs `scripts/generation_artifacts.py` on the file returned by the tool, in PNG, JPEG, or WEBP; API finalization is automatic. This provenance does not grant visual approval or invent DPI/physical camera data. See [generation artifacts](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
 
 ## Package and verification
 
@@ -113,6 +113,16 @@ Every generation writes a separate `ITEM_vNN.md` audit next to its PNG in `SKU/i
 Maintainer regression checks are run locally with isolated directories, mocked calls, and no personal credentials or external APIs; their test directory is excluded from the published version. The user-facing synthetic comparator benchmark does not measure performance on real photographs. The evaluation reference describes real-photo cases, repeated blinded audits, coverage, false positives/negatives, and agreement.
 
 The canonical package, public contracts, filenames, and operational documentation are English; Brazilian Portuguese reading editions [README.pt-BR.md](README.pt-BR.md) and [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) mirror README and HOW_TO_USE while preserving executable commands. Product literals and original multilingual user inputs remain unchanged as evidence.
+
+## Privacy and use of AI
+
+- **Photos and images:** they stay in your project folder. The skill has no sign-up and does not collect usage data.
+- **Antigravity or Codex:** the agent that runs the skill reads the photos in the folder to create the images. The use of this data follows the rules of each one.
+- **Gemini API:** with `--api`, the reference photos and the request are also sent to Google. Without `--api`, the skill's scripts send nothing.
+- **API key:** it is stored outside the skill, in `~/.config/eva-foton/settings.json`. On Windows it is encrypted for your user (DPAPI); on other systems the file is readable only by its owner but is not encrypted. To remove it, delete that file. To cancel the key at Google as well, delete it in Google AI Studio.
+- **Metadata:** the created images carry the command and the options used, including the text you wrote for the scene. Keep this in mind when sharing.
+
+This software was developed with the aid of artificial intelligence and was supervised by the author at every layer. Artificial intelligence can make mistakes. Follow the procedures and check the results after each generation of images in the projects folder, token consumption and the spending shown in your API key dashboard. More accurate results come from source images with 2K resolution or higher, with good definition and fewer compression artifacts.
 
 ## License
 

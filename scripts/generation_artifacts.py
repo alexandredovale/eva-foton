@@ -22,7 +22,7 @@ from inspect_files import confined, PNG_SIGNATURE
 from evidence import stable_bytes
 
 IDENTITY = "EVA Foton - Evidence Algorithm"
-COPYRIGHT = "Copyright (c) 2026 EVA Foton - Evidence Algorithm; Alexandre do Vale Brostel"
+COPYRIGHT = "Copyright (c) 2026 EVA Foton - Evidence Algorithm"
 QUALITY_NOTICE = ("For the expected EVA Foton quality, prefer 2K or higher with a configured API key "
                   "and --api. The native Antigravity/Codex default is 1K.")
 PRIVATE_FIELD = re.compile(r"(?:api.?key|credential|password|secret|token|authorization|headers)", re.I)
@@ -70,6 +70,49 @@ def generation_configuration(job: dict) -> dict:
     return public_value(result)
 
 
+class Refused(ValueError):
+    """A refusal whose fixed message is safe to print."""
+
+
+def received_png(data: bytes) -> bytes:
+    """Native tools may return JPEG or WEBP. Decode once into PNG; the received bytes are kept separately."""
+    if data.startswith(PNG_SIGNATURE):
+        return data
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        raise Refused("The generator returned a JPEG or WEBP and Pillow is not installed. Install Pillow, then run "
+                      "this same command again; do not generate again.") from None
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format not in {"JPEG", "WEBP"}:
+                raise ValueError
+            profile = image.info.get("icc_profile") if image.mode in {"RGB", "RGBA"} else None
+            image = ImageOps.exif_transpose(image)
+            if image.mode not in {"RGB", "RGBA", "L"}:
+                image = image.convert("RGB")
+            memory = io.BytesIO()
+            image.save(memory, "PNG", icc_profile=profile)
+    except Exception:
+        raise Refused("The received file is not a readable PNG, JPEG or WEBP image.") from None
+    return memory.getvalue()
+
+
+def keep_received(job: dict, data: bytes) -> dict:
+    """Preserve a non-PNG return byte for byte, including any provider provenance, before converting it."""
+    if data.startswith(PNG_SIGNATURE):
+        return {}
+    suffix = ".jpg" if data.startswith(b"\xff\xd8") else ".webp" if data[8:12] == b"WEBP" else ".bin"
+    path = job["support"] / "returns" / (job["tag"] + suffix)
+    if path.exists():
+        if stable_bytes(path) != data:
+            raise Refused("Another received file is already stored for this version; use the next version.")
+    else:
+        atomic_bytes(path, data)
+    return {"received_file": path.relative_to(job["sku"]).as_posix(),
+            "received_sha256": hashlib.sha256(data).hexdigest(), "converted_to_png": True}
+
+
 def png_chunks(data: bytes) -> list[tuple[bytes, bytes, bytes]]:
     """Validate the container; retain every original non-EVA chunk byte for byte."""
     if not data.startswith(PNG_SIGNATURE):
@@ -109,6 +152,21 @@ def raw_chunk(kind: bytes, body: bytes) -> bytes:
     return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xffffffff)
 
 
+def request_summary(settings: dict) -> str:
+    """Profile, mode and strategy, such as "standard studio" or "advanced scene custom", without options."""
+    words = settings["command_equivalent"].split()
+    if words and words[0].startswith(("$", "/")):
+        words = words[1:]
+    end = next((index for index, word in enumerate(words) if word.startswith("--")), len(words))
+    words = words[:end] or ["studio"]
+    if words[0] not in {"standard", "advanced"}:
+        contract = settings.get("execution_request")
+        profile = contract.get("profile") if isinstance(contract, dict) else None
+        words.insert(0, profile if profile in {"standard", "advanced"} else
+                     "standard" if words[0] == "studio" else "advanced")
+    return " ".join(words)
+
+
 def property_fields(job: dict, info: dict, width: int, height: int) -> dict:
     """Readable values for the file properties shown by Windows and photo applications."""
     execution = job["execution"]
@@ -127,10 +185,9 @@ def property_fields(job: dict, info: dict, width: int, height: int) -> dict:
     else:
         comment += "\nComplete configuration: EVA Foton field of " + job["tag"] + ".png and " + job["tag"] + ".md"
     return public_value({
-        "title": "EVA Foton - " + job["sku"].name + " - " + job["tag"],
-        "subject": settings["command_equivalent"], "comment": comment,
-        "keywords": ["EVA Foton", execution["mode"], execution["generation_backend"],
-                     job["resolution"], job["aspect_ratio"]],
+        "title": "EVA Foton - " + job["tag"],
+        "subject": request_summary(settings), "comment": comment,
+        "keywords": ["EVA Algorithm"],
         "software": "EVA Foton " + config.VERSION,
         "taken": datetime.fromisoformat(info["completed_at"]).astimezone()})
 
@@ -304,6 +361,8 @@ def write_audit(job: dict, info: dict) -> str:
     path = job["output"].parent / filename
     lines = ["# " + IDENTITY + " - Generation audit", "", COPYRIGHT, "", QUALITY_NOTICE, "",
              "Run: " + job["run"] + "; attempt: " + job["tag"] + ".", "",
+             *(["Finished directly: the run has no reservation or evidence records for this image.", ""]
+               if safe.get("finalization") == "direct" else []),
              "Technical status: " + safe["status"] + ". Visual approval is recorded separately in sys/RUN/audit.", "",
              "## Generated files", ""]
     if safe.get("image"):
@@ -335,7 +394,7 @@ def write_audit(job: dict, info: dict) -> str:
     return path.relative_to(job["sku"]).as_posix()
 
 
-def finalize(root: Path, request: Path) -> dict:
+def finalize(root: Path, request: Path, received: Path | None = None) -> dict:
     # Imported only for this CLI, avoiding circular imports in the API adapter.
     from generate_image import resolve_job, verify_ownership
     job = resolve_job(root, request, backend=None)
@@ -351,7 +410,13 @@ def finalize(root: Path, request: Path) -> dict:
     try:
         verify_ownership(job)
         info = json.loads(stable_bytes(confined(job["sku"], job["metadata"])).decode("utf-8-sig"))
-        data = stable_bytes(confined(job["sku"], job["output"]))
+        if received is not None and not info.get("embedded_metadata"):
+            incoming = received_bytes(received)
+            if job["output"].exists() and stable_bytes(job["output"]) != incoming:
+                raise Refused("This version already has another image.")
+        else:
+            incoming = stable_bytes(confined(job["sku"], job["output"]))
+        data = incoming
         if (info.get("prompt_sha256") != job["prompt_sha256"] or
                 info.get("execution_sha256") != job["execution_sha256"]):
             raise ValueError("Reservation must bind the unchanged prompt and execution contract.")
@@ -397,6 +462,8 @@ def finalize(root: Path, request: Path) -> dict:
         # parameters_sent may contain the exact native tool arguments saved by the orchestrator.
         # Absence stays null; the requested contract is never presented as proof of tool support.
         info = public_value(info)
+        info.update(keep_received(job, data))
+        data = received_png(data)
         data, measured = annotate_png(data, job, info)
         verify_ownership(job)
         atomic_bytes(job["output"], data)
@@ -420,14 +487,120 @@ def finalize(root: Path, request: Path) -> dict:
                 lock.unlink()
 
 
+def received_bytes(path: Path) -> bytes:
+    config.no_links(path.absolute())
+    if not path.is_file() or path.stat().st_size > 256 * 1024 * 1024:
+        raise Refused("The received image was not found or is too large.")
+    return stable_bytes(path)
+
+
+def deliver(sku: Path, run: str, item: str, version: int, received: Path, command: str) -> dict:
+    """Finish one native image when the run has no raster request. Never claims evidence or visual approval."""
+    config.no_links(sku.absolute())
+    sku = sku.resolve(strict=True)
+    if not sku.is_dir() or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) for name in (run, item)):
+        raise Refused("Provide an existing --sku folder and simple --run and --item names, such as run_001 and scene_001.")
+    if not 0 <= version <= 3:
+        raise Refused("Version outside 0-3.")
+    support, tag = sku / "sys" / run, item + "_v" + f"{version:02d}"
+    if (support / "requests" / (tag + ".json")).exists():
+        raise Refused("This attempt has a raster request: use --root and --request, with --received.")
+    for path in (sku / "img" / run, support / "returns", support / "attempts"):
+        config.no_links(path)
+    received = received.absolute()
+    if received.resolve().parent == sku:
+        raise Refused("An original photograph cannot be delivered as a generated image.")
+    # The local folder names the Windows user; it does not belong in a file that will be shared.
+    command = re.sub(r"\s*--root(?:\s+|=)(?:\"[^\"]*\"|'[^']*'|\S+)", "", command).strip()
+    if re.search(r"(?:^|\s)--api(?:\s|$)", command):
+        raise Refused("API generations are finished by scripts/generate_image.py.")
+    contract = {}
+    for name in ("execution_request.json", "request_contract.json"):
+        if (support / name).is_file():
+            contract = json.loads(stable_bytes(confined(sku, support / name)).decode("utf-8-sig"))
+            break
+    if not isinstance(contract, dict):
+        contract = {}
+    delivery = contract.get("delivery") if isinstance(contract.get("delivery"), dict) else {}
+    modes = ("studio", "scene", "ugc", "lifestyle")
+    mode = next((word for word in command.split() if word in modes), contract.get("mode"))
+    mode = mode if mode in modes else "studio"
+    option = lambda names: next(iter(re.findall(r"--(?:" + names + r")(?:\s+|=)(\S+)", command)), None)
+    resolution = option("resolution|res") or delivery.get("resolution") or config.DEFAULT_RESOLUTION
+    ratio = option("aspect-ratio|ratio") or delivery.get("aspect_ratio") or "3:2"
+    width, height = config.dimensions(resolution, ratio)
+    if not command:
+        command = " ".join(str(word) for word in (contract.get("profile"), mode) if word)
+        if mode != "studio" and isinstance(contract.get("autonomous_scene"), dict):
+            command += " auto" if contract["autonomous_scene"].get("enabled") else " custom"
+        command += " --res " + resolution + " --ratio " + ratio
+    if not command.startswith(("$", "/")):
+        command = "$eva-foton " + command
+    job = {"sku": sku, "support": support, "run": run, "item_id": item, "version": version, "tag": tag,
+           "output": sku / "img" / run / (tag + ".png"), "metadata": support / "attempts" / (tag + ".json"),
+           "execution": {"mode": mode, "generation_backend": "native"}, "resolution": resolution,
+           "aspect_ratio": ratio, "minimum_width": width, "minimum_height": height, "request_sha256": None}
+    if job["metadata"].exists():
+        info = json.loads(stable_bytes(job["metadata"]).decode("utf-8-sig"))
+        if (info.get("finalization") != "direct" or not job["output"].is_file()
+                or hashlib.sha256(stable_bytes(job["output"])).hexdigest() != info.get("sha256")
+                or received.resolve() != job["output"].resolve()
+                and hashlib.sha256(received_bytes(received)).hexdigest() != info.get("source_sha256")):
+            raise Refused("This version already has a record; use the next --version.")
+        data = stable_bytes(job["output"])  # Same image again: only recreate a missing copy or report.
+    else:
+        incoming = received_bytes(received)
+        digest = hashlib.sha256(incoming).hexdigest()
+        if job["output"].exists() and stable_bytes(job["output"]) != incoming:
+            raise Refused("This version already has another image; use the next --version.")
+        converted = received_png(incoming)
+        info = {"finalization": "direct", "generation_backend": "native", "model": None, "item_id": item,
+                "version": version, "resolution": resolution, "aspect_ratio": ratio, "source_sha256": digest,
+                "completed_at": datetime.now(timezone.utc).isoformat(), "evidence_validation": "not_recorded",
+                "local_upscale_applied": False, "native_resolution_verified": False,
+                "generation_configuration": public_value({
+                    "command_equivalent": command,
+                    "command_description": "Equivalent command, without the local folder.",
+                    "execution_request": contract or None, "custom_scene": None}),
+                # The raw file may already sit under the name of the copy; its bytes are kept in sys/RUN/returns.
+                "metadata_copy": {"file": None, "sha256": digest, "reason": None}}
+        info.update(keep_received(job, incoming))
+        data, measured = annotate_png(converted, job, info)
+        atomic_bytes(job["output"], data)
+        info.update(measured, image=job["output"].relative_to(sku).as_posix(),
+                    sha256=hashlib.sha256(data).hexdigest())
+    info["metadata_copy"] = write_copy(job, data, info)
+    info["generation_audit"] = write_audit(job, info)
+    config.atomic_json(job["metadata"], info)
+    return info
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--request", required=True, type=Path)
+    parser.add_argument("--received", type=Path, help="image file returned by the native tool: PNG, JPEG or WEBP")
+    parser.add_argument("--root", type=Path)
+    parser.add_argument("--request", type=Path)
+    parser.add_argument("--sku", type=Path, help="folder with the original photographs")
+    parser.add_argument("--run")
+    parser.add_argument("--item")
+    parser.add_argument("--version", type=int, default=0)
+    parser.add_argument("--command", default="")
     args = parser.parse_args()
+    if args.request:
+        if not args.root or args.sku or args.run or args.item:
+            parser.error("--request needs --root and does not accept --sku, --run or --item")
+    elif not (args.received and args.sku and args.run and args.item):
+        parser.error("provide --received, --sku, --run and --item, or --root and --request")
     try:
-        print(json.dumps(public_value(finalize(args.root.resolve(strict=True), args.request)), ensure_ascii=True, indent=2))
+        if args.request:
+            result = finalize(args.root.resolve(strict=True), args.request, args.received)
+        else:
+            result = deliver(args.sku, args.run, args.item, args.version, args.received, args.command)
+        print(json.dumps(public_value(result), ensure_ascii=True, indent=2))
         return 0
+    except Refused as exc:
+        print(json.dumps({"error": str(exc)}))
+        return 1
     except (OSError, ValueError, KeyError, TypeError):
         print(json.dumps({"error": "Artifact finalization refused; check ownership, reservation, frozen settings and PNG. "
                                    "Preserve returned bytes and repair locally; never regenerate to repair an audit."}))

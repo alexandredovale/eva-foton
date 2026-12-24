@@ -2,6 +2,20 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [2.0.6] - 2026-12-24
+
+### Fixed
+- Native generations returned as JPEG or WEBP are now finalized. Version 2.0.5 accepted only PNG, so an Antigravity result, which is a JPEG, could not receive metadata. The received bytes are preserved in `sys/RUN/returns` and decoded once into the PNG deliverable; the JPEG copy with the file properties follows as before. Requires Pillow for these formats.
+- The Gemini API adapter converts another returned format in the same way instead of ending a paid attempt without an image.
+
+### Added
+- `scripts/generation_artifacts.py --received FILE --sku SKU --run RUN --item ITEM` finishes one native image without a raster request, for agents that skip the reservation steps. The record states that evidence was not recorded; nothing is approved. The local folder is removed from the embedded command.
+- `SKILL.md` opens with the mandatory finishing command and forbids copying the raw file into `img/RUN`.
+- README: "Privacy and use of AI" explains what stays on the computer, what is sent and by whom, how the key is stored and removed, and the author's notice on the use of artificial intelligence.
+
+### Changed
+- File property fields: the title is `EVA Foton - ITEM_vNN`, without the project folder name; the subject is only the profile, mode, and strategy, such as `standard studio`; the single tag is `EVA Algorithm`; and the copyright reads `Copyright (c) 2026 EVA Foton - Evidence Algorithm`. Comments, authors, program, and date are unchanged. Finished images keep their metadata.
+
 ## [2.0.5] - 2026-12-24
 
 ### Added

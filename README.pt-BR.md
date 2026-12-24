@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 2.0.5. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 2.0.6. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
@@ -95,7 +95,7 @@ A [demonstração Case 001](docs/showcase/case-001/README.pt-BR.md) contém cinc
 
 ## Auditoria de geração e metadados das imagens
 
-Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/`, com nomes dos arquivos gerados, descrição do comando, configuração resolvida completa (incluindo cenas custom), gerador/modelo, horários, dimensões medidas, resolução/proporção solicitadas e SHA-256 final da imagem. Os PNGs incorporam copyright `EVA Foton - Evidence Algorithm` e a mesma configuração em metadados UTF-8 iTXt antes da medição do hash e da auditoria visual; pixels e metadados existentes do provedor são preservados. Os PNGs também levam EXIF e XMP. Como o Windows documenta as propriedades de título, autor e direitos para JPEG e TIFF, mas não para PNG, cada PNG recebe uma cópia `ITEM_vNN.jpg` com título, assunto, marcas, comentários, autores, data, programa e direitos autorais: clique nela com o botão direito e abra **Propriedades > Detalhes**. A cópia precisa do Pillow; sem ele a geração termina normalmente e a auditoria registra o motivo. O PNG continua sendo o original auditado. O agente nativo executa `scripts/generation_artifacts.py`; a API finaliza automaticamente. Esse registro não concede aprovação visual nem inventa DPI ou dados de câmera física. Consulte [artefatos de geração](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
+Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/`, com nomes dos arquivos gerados, descrição do comando, configuração resolvida completa (incluindo cenas custom), gerador/modelo, horários, dimensões medidas, resolução/proporção solicitadas e SHA-256 final da imagem. Os PNGs incorporam copyright `EVA Foton - Evidence Algorithm` e a mesma configuração em metadados UTF-8 iTXt antes da medição do hash e da auditoria visual; pixels e metadados existentes do provedor são preservados. Os PNGs também levam EXIF e XMP. Como o Windows documenta as propriedades de título, autor e direitos para JPEG e TIFF, mas não para PNG, cada PNG recebe uma cópia `ITEM_vNN.jpg` com título, assunto, marcas, comentários, autores, data, programa e direitos autorais: clique nela com o botão direito e abra **Propriedades > Detalhes**. A cópia precisa do Pillow; sem ele a geração termina normalmente e a auditoria registra o motivo. O PNG continua sendo o original auditado. O agente nativo executa `scripts/generation_artifacts.py` no arquivo entregue pelo gerador, em PNG, JPEG ou WEBP; a API finaliza automaticamente. Esse registro não concede aprovação visual nem inventa DPI ou dados de câmera física. Consulte [artefatos de geração](references/output-contract.md#per-generation-markdown-and-embedded-metadata).
 
 ## Pacote e verificação
 
@@ -113,6 +113,16 @@ Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/
 As verificações de regressão dos mantenedores são executadas localmente com diretórios isolados, chamadas simuladas e nenhuma credencial pessoal ou API externa; seu diretório de testes é excluído da versão publicada. O benchmark do comparador sintético disponível ao usuário não mede desempenho em fotografias reais. A referência de avaliação descreve casos com fotos reais, auditorias repetidas sem identificação da condição de geração, cobertura, falsos positivos e negativos e concordância.
 
 O pacote canônico, os contratos públicos, os nomes de arquivos e a documentação operacional estão em inglês; as edições de leitura em português brasileiro [README.pt-BR.md](README.pt-BR.md) e [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) espelham README e HOW_TO_USE, preservando os comandos executáveis. Os textos literais do produto e as entradas originais do usuário em diferentes idiomas permanecem inalterados como evidência.
+
+## Privacidade e uso de IA
+
+- **Fotos e imagens:** ficam na pasta do seu projeto. A skill não tem cadastro nem coleta dados de uso.
+- **Antigravity ou Codex:** o agente que executa a skill lê as fotos da pasta para criar as imagens. O uso desses dados segue as regras de cada um deles.
+- **API do Gemini:** com `--api`, as fotos de referência e o pedido também são enviados ao Google. Sem `--api`, os scripts da skill não enviam nada.
+- **Chave de API:** fica fora da skill, em `~/.config/eva-foton/settings.json`. No Windows, é criptografada para o seu usuário (DPAPI); em outros sistemas, o arquivo só pode ser lido pelo dono, mas não é criptografado. Para removê-la, apague esse arquivo. Para cancelar a chave também no Google, exclua-a no Google AI Studio.
+- **Metadados:** as imagens criadas levam o comando e as opções usadas, inclusive o texto que você escreveu para a cena. Lembre disso ao compartilhar.
+
+Este software foi desenvolvido com auxílio de inteligência artificial e foi supervisionado pelo autor em todas as camadas. A inteligência artificial pode cometer erros. Acompanhe procedimentos e confira os resultados após cada geração de imagens na pasta de projetos, consumos de tokens e gastos do seu painel de chave API. Resultados com melhor acurácia são encontrados a partir de fontes de imagem com resolução 2K ou superior, com qualidade de definição e menos artefatos de compressão.
 
 ## Licença
 
