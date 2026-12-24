@@ -2,14 +2,14 @@
 name: eva-foton
 license: Apache-2.0
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 description: >-
   White-label visual evidence workflow for faithful product photography. Extract and reconcile original-photo evidence, propagate details across views, preserve exact original logos and inscriptions on their physical surfaces without pretrained brand-prior drift, generate audited studio images by default, or use Advanced parameters for custom scenes and autonomous premium advertising UGC. Understand user requests in any language through a reviewed English operational layer. Use the native image generator by default, the configured Gemini API when --api is present, or the configured OpenAI Image API when --openai is present.
 ---
 
 # EVA Foton: Algorithmic Evidence for Images
 
-Version: 3.0.0. License: [Apache 2.0](LICENSE). Copyright (c) 2026 Alexandre do Vale Brostel. See [NOTICE](NOTICE).
+Version: 3.0.1. License: [Apache 2.0](LICENSE). Copyright (c) 2026 Alexandre do Vale Brostel. See [NOTICE](NOTICE).
 
 Treat original photographs as primary visual evidence. This white-label skill has no fixed product brand, model, or category. Public instructions, examples, and contracts use generic identifiers. Actual product identity belongs only to authorized execution artifacts and explicitly authorized documentation samples. The [Case 001 showcase](docs/showcase/case-001/README.md) is a normalized archival example, not a resumable run, default reference set, or source of facts for another SKU. Never automatically attach its images or inherit its product or cosmetic-restoration choices. Execution contracts, filenames, parameters, documentation, and operational prompts are in English.
 
@@ -27,7 +27,7 @@ It accepts PNG, JPEG, and WEBP and writes the three deliverables: `ITEM_vNN.png`
 
 **Recommended quality:** For the expected EVA Foton quality, prefer **2K or higher using your API key** (`--api` for Gemini or `--openai` for OpenAI). The default remains **1K** for direct native generation in Antigravity/Codex, where an image tool is available. Example: `$eva-foton studio --api --res 2K --ratio 3:2` or `$eva-foton studio --openai --res 2K --ratio 3:2`. This recommendation does not automatically enable API calls or change an explicit request.
 
-Before the first generation, tell the user in their language that 2K or higher with an API key is recommended for the expected EVA Foton quality. Keep the notice informational: do not block native 1K, ask an optional question, activate the API, or change delivery without their request.
+Before the first generation, tell the user in their language that 2K or higher with an API key is recommended for the expected EVA Foton quality. When native generation is requested at 2K, 4K, or 8K, also tell them that only 1K is assured with the native generator and that checking whether Antigravity or Codex creates the requested size natively is their responsibility; the delivered size is measured and reported. Keep the notice informational: do not block native 1K, ask an optional question, activate the API, or change delivery without their request.
 
 Invoking `$eva-foton` with the authorized product sources is sufficient. Do not require a mode, configuration file, installer, API key, or parameter questionnaire. Automatically use standard studio processing: one output per original, neutral background, faithful materials, premium photographic presentation, and both audit passes. Defaults are 1K and 3:2 unless the current request explicitly specifies otherwise. Saved API preferences must not replace the native 1K default. The explicit equivalent is `$eva-foton studio --res 1K --ratio 3:2`.
 

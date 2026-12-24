@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129443.svg)](https://doi.org/10.5281/zenodo.25129443)
 
-**Versão:** 3.0.0. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
+**Versão:** 3.0.1. **Licença:** [Apache 2.0](LICENSE). **Ecossistema:** [EVA: Evidence Algorithm](https://github.com/alexandredovale/eva).
 
 EVA Foton é um aplicativo e uma skill white label para extrair, reconciliar e auditar evidências de produtos entre fotografias originais. As fotografias definem o objeto; o gerador cria os pixels em um fluxo de trabalho baseado em evidências. A skill operacional não possui marca, modelo ou categoria fixa. Uma amostra documental autorizada está incluída separadamente; não há credenciais incorporadas.
 
@@ -124,6 +124,14 @@ Cada geração grava uma auditoria `ITEM_vNN.md` ao lado do PNG em `SKU/img/RUN/
 As verificações de regressão dos mantenedores são executadas localmente com diretórios isolados, chamadas simuladas e nenhuma credencial pessoal ou API externa; seu diretório de testes é excluído da versão publicada. O benchmark do comparador sintético disponível ao usuário não mede desempenho em fotografias reais. A referência de avaliação descreve casos com fotos reais, auditorias repetidas sem identificação da condição de geração, cobertura, falsos positivos e negativos e concordância.
 
 O pacote canônico, os contratos públicos, os nomes de arquivos e a documentação operacional estão em inglês; as edições de leitura em português brasileiro [README.pt-BR.md](README.pt-BR.md) e [HOW_TO_USE.pt-BR.md](HOW_TO_USE.pt-BR.md) espelham README e HOW_TO_USE, preservando os comandos executáveis. Os textos literais do produto e as entradas originais do usuário em diferentes idiomas permanecem inalterados como evidência.
+
+## Custos, resultados e responsabilidade
+
+- **Custos de API:** os custos de uma chave de API do Gemini ou da OpenAI são de responsabilidade do usuário. O Google ou a OpenAI cobram na conta da chave usada; acompanhe os gastos no painel da sua chave de API.
+- **Mais de uma imagem por execução:** o EVA Foton pode gerar mais de uma imagem durante a execução. Cada imagem planejada recebe uma primeira versão, `v00`, e pode receber até três correções, de `v01` a `v03`. Cada tentativa é uma geração e pode ser cobrada, inclusive uma tentativa que termina em erro.
+- **Possíveis erros:** o EVA Foton é uma inteligência artificial e pode cometer erros. Confira cada imagem gerada na pasta do projeto antes de usá-la.
+- **Tamanhos com o gerador nativo:** sem `--api` ou `--openai`, só 1K é garantido. Antes de pedir 2K, 4K ou 8K com o gerador nativo, verifique se o gerador nativo do Antigravity ou do Codex cria esse tamanho no próprio provedor; essa escolha é de responsabilidade do usuário. O tamanho entregue é medido e registrado.
+- **Correções no objeto precisam ser explícitas:** a skill segue as fotografias originais. Uma correção no objeto só acontece quando a solicitação pede essa correção antes de o comando ser gerado. Exemplo: se as fotografias originais mostram um fone de ouvido com a almofada rasgada, escreva na direção da cena, ou no texto do pedido em `--config`, que a almofada deve aparecer inteira e corrigida. Sem essa solicitação explícita, o modelo não tem a instrução para entregar essa correção.
 
 ## Privacidade e uso de IA
 

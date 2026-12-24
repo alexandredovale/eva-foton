@@ -11,7 +11,7 @@ import re
 import secrets
 
 NAME = "eva-foton"
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 DEFAULT_RESOLUTION = "1K"
 MODEL = "gemini-nano-banana-3"
 OPENAI_MODEL = "gpt-image-2.6-sunburst"

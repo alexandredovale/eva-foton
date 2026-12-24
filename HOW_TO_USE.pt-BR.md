@@ -6,6 +6,8 @@ EVA Foton é uma única skill white label. `standard` e `advanced` são perfis d
 
 **Qualidade recomendada:** Para obter a qualidade esperada do EVA Foton, prefira **2K ou maior usando sua chave de API** (`--api` para Gemini ou `--openai` para OpenAI). O padrão permanece em **1K** para geração nativa direta no Antigravity/Codex, quando houver ferramenta de imagem disponível. Exemplo: `$eva-foton studio --api --res 2K --ratio 3:2`. O aviso não ativa chamadas de API nem altera solicitações explícitas automaticamente.
 
+**Custos, tamanhos e correções:** os custos da chave de API são de responsabilidade do usuário, e uma execução pode gerar mais de uma imagem (`v00` e até três correções, cada uma uma geração que pode ser cobrada). O EVA Foton pode cometer erros; confira cada imagem. Com o gerador nativo, só 1K é garantido: antes de pedir 2K, 4K ou 8K sem `--api` ou `--openai`, verifique se o Antigravity ou o Codex criam esse tamanho no gerador nativo, sob sua responsabilidade. Correções no objeto precisam ser pedidas explicitamente antes de o comando ser gerado; por exemplo, um fone de ouvido fotografado com a almofada rasgada só é entregue com a almofada corrigida quando a solicitação pede isso. Veja [Custos, resultados e responsabilidade](README.pt-BR.md#custos-resultados-e-responsabilidade).
+
 Acione a skill com as entradas do produto. Nenhuma configuração ou parâmetro adicional é necessário:
 
 ```text

@@ -2,6 +2,17 @@
 
 All notable changes to EVA Foton are documented here.
 
+## [3.0.1] - 2026-12-24
+
+### Added
+- README and HOW_TO_USE, in English and Portuguese: "Costs, results, and responsibility". API key costs are the user's responsibility; a run can generate more than one image (`v00` plus up to three corrections, each one a generation that can be charged); EVA Foton can make mistakes.
+- The same section states that only 1K is assured with the native generator. 2K, 4K, and 8K remain available without `--api` or `--openai`, and checking whether Antigravity or Codex creates that size natively is the user's responsibility.
+- Corrections to the object must be explicit in the request before the command is made, with an example: headphones photographed with a torn ear cushion are delivered with a repaired cushion only when the request asks for it.
+- `SKILL.md`: the pre-generation notice also tells the user, when native generation is requested at 2K, 4K, or 8K, that only 1K is assured natively.
+
+### Unchanged
+- Scripts (only the version number changed), contracts, Gemini and OpenAI behavior, models, and delivery tables are as in 3.0.0. Native 2K, 4K, and 8K requests are still accepted.
+
 ## [3.0.0] - 2026-12-24
 
 ### Added
